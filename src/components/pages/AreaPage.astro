@@ -4,7 +4,7 @@ import { Icon } from 'astro-icon/components';
 import { getProductsByArea, getProductTypeMeta } from '~/data/product-helpers';
 import ProductCard from '~/components/inquiry/ProductCard.astro';
 import type { System, SystemArea } from '~/data/inquiry-types';
-import { useTranslations, defaultLang, localeLink, getSystemName, getAreaName, getAreaShortDesc, getProductTypeName } from '~/i18n/utils';
+import { useTranslations, defaultLang, localeLink, getSystemName, getAreaName, getAreaShortDesc, getProductTypeName, getProductName, getSpecValue } from '~/i18n/utils';
 
 export interface Props {
   system: System;
@@ -72,6 +72,14 @@ const selectProductType = locale === 'es' ? 'Seleccione un tipo para ver repuest
 
 const productTypes = await getProductTypeMeta(system.slug, area.slug);
 const allProducts = await getProductsByArea(system.slug, area.slug);
+const pumpModels = system.slug === 'water-system' && area.slug === 'water-pump-power'
+  ? allProducts.filter(({ slug }) => ['replacement-water-pump-110v', 'replacement-water-pump-220v'].includes(slug))
+  : [];
+const pumpCopy = {
+  en: ['Compare replacement water pumps', 'Check thread standard, electrical connector and mounting dimensions before ordering. Matching voltage alone does not guarantee fit.'],
+  es: ['Compare bombas de agua de repuesto', 'Compruebe la rosca, el conector eléctrico y las dimensiones de montaje antes de pedir. El voltaje por sí solo no garantiza la compatibilidad.'],
+  ar: ['قارن مضخات المياه البديلة', 'تحقق من معيار اللولب والموصل الكهربائي وأبعاد التثبيت قبل الطلب. تطابق الجهد وحده لا يضمن التوافق.'],
+}[locale];
 const relatedAreas = system.areas.filter((a) => a.slug !== area.slug).slice(0, 4);
 ---
 
@@ -109,6 +117,28 @@ const relatedAreas = system.areas.filter((a) => a.slug !== area.slug).slice(0, 4
       </p>
     </div>
   </section>
+
+  {pumpModels.length > 0 && (
+    <section class="border-b border-gray-100 bg-white dark:border-slate-800 dark:bg-slate-900">
+      <div class="mx-auto max-w-7xl px-6 py-5">
+        <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{pumpCopy[0]}</h2>
+        <p class="mt-2 text-sm text-muted">{pumpCopy[1]}</p>
+        <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+          {pumpModels.map((product) => (
+            <li class="rounded-lg border border-gray-200 p-3 dark:border-slate-700">
+              <a href={L(`/products/${product.slug}`)} class="font-semibold text-teal-700 underline dark:text-teal-300">
+                {getProductName(product, locale)}
+              </a>
+              <p class="mt-1 text-sm text-gray-700 dark:text-gray-300">
+                {product.specs.filter(({ label }) => ['Voltage', 'Inlet/Outlet'].includes(label))
+                  .map(({ value }) => getSpecValue(value, locale)).join(' · ')}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <!-- Product Types -->
   <section class="bg-white dark:bg-slate-900">
