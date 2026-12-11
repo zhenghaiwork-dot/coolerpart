@@ -160,12 +160,12 @@ export function getProductTypeName(typeSlug: string, locale: string = defaultLan
 
 /** Get translated blog post title (falls back to English). */
 export function getBlogTitle(slug: string, defaultTitle: string, locale: string = defaultLang): string {
-  return t(`blog.title.${slug}`, locale) || defaultTitle;
+  return optionalTranslation(`blog.title.${slug}`, locale) || defaultTitle;
 }
 
 /** Get translated blog post description (falls back to English). */
 export function getBlogDesc(slug: string, defaultDesc: string, locale: string = defaultLang): string {
-  return t(`blog.desc.${slug}`, locale) || defaultDesc;
+  return optionalTranslation(`blog.desc.${slug}`, locale) || defaultDesc;
 }
 
 /** Get translated guide title (falls back to English). */
