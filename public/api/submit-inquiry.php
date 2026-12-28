@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 $dataDir = getenv('EVAPFIT_DATA_DIR') ?: __DIR__ . '/../../data';
 $notifyEmail = getenv('EVAPFIT_NOTIFY_EMAIL') ?: 'rfq@aircoolerparts.com';
 
-if (!ensureDirectory($dataDir) || !ensureDirectory($dataDir . '/inquiries')) {
+if (!ensureDirectory($dataDir) || !ensureDirectory($dataDir . '/inquiries') || !ensureDirectory($dataDir . '/ratelimit')) {
     error_log('EVAPFit: inquiry data directory is unavailable');
     fail(503, 'The inquiry service is temporarily unavailable. Please try again.');
 }
@@ -81,7 +81,7 @@ if ($linkCount >= 4) {
 }
 
 $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
-enforceRateLimit($dataDir . '/ratelimit.json', $ip);
+enforceRateLimit($dataDir . '/ratelimit', $ip);
 
 $inquiry = array_merge([
     'schema_version' => 2,
@@ -102,12 +102,26 @@ $headers = [
     'Content-Type: text/plain; charset=UTF-8',
 ];
 
+// Respond to the visitor immediately after the durable NDJSON append succeeds,
+// then send the notification email asynchronously on LiteSpeed / PHP-FPM so
+// slow SMTP/MTA handshakes never block the browser redirect.
+ignore_user_abort(true);
+sendRedirectResponse();
+
+if (function_exists('litespeed_finish_request')) {
+    litespeed_finish_request();
+} elseif (function_exists('fastcgi_finish_request')) {
+    fastcgi_finish_request();
+} elseif (ob_get_level() > 0) {
+    @ob_end_flush();
+    @flush();
+}
+
 if (!@mail($notifyEmail, $subject, buildEmailBody($inquiry), implode("\r\n", $headers))) {
     // The durable record is the source of truth. Monitoring should alert on this log.
     error_log('EVAPFit: mail notification failed for ' . $inquiry['id']);
 }
-
-redirectSuccess();
+exit;
 
 function stringField(string $name, int $maxLength): string
 {
@@ -128,8 +142,17 @@ function ensureDirectory(string $directory): bool
     return is_dir($directory) ? is_writable($directory) : @mkdir($directory, 0750, true);
 }
 
-function enforceRateLimit(string $file, string $ip): void
+function enforceRateLimit(string $rateLimitDir, string $ip): void
 {
+    // O(1) per-IP hash-bucket file so concurrent requests never contend on one
+    // global lock and historical bot IPs never force an O(N) JSON rewrite.
+    $hash = hash('sha256', $ip);
+    $bucketDir = $rateLimitDir . '/' . substr($hash, 0, 2);
+    if (!ensureDirectory($bucketDir)) {
+        fail(503, 'Server busy. Please try again.');
+    }
+
+    $file = $bucketDir . '/' . $hash . '.json';
     $handle = @fopen($file, 'c+');
     if ($handle === false || !flock($handle, LOCK_EX)) {
         if (is_resource($handle)) fclose($handle);
@@ -137,40 +160,43 @@ function enforceRateLimit(string $file, string $ip): void
     }
 
     $raw = stream_get_contents($handle);
-    $data = json_decode($raw ?: '{}', true);
-    if (!is_array($data)) $data = [];
+    $timestamps = json_decode($raw ?: '[]', true);
+    if (!is_array($timestamps)) $timestamps = [];
 
     $now = time();
-    foreach ($data as $key => $entry) {
-        $day = is_array($entry['day'] ?? null) ? $entry['day'] : [];
-        $day = array_values(array_filter($day, static fn($time): bool => is_int($time) && $time > $now - 86400));
-        if ($day === []) {
-            unset($data[$key]);
-            continue;
-        }
-        $data[$key] = [
-            'hour' => array_values(array_filter($day, static fn($time): bool => $time > $now - 3600)),
-            'day' => $day,
-        ];
-    }
+    $day = array_values(array_filter($timestamps, static fn($time): bool => is_int($time) && $time > $now - 86400));
+    $hour = array_values(array_filter($day, static fn($time): bool => $time > $now - 3600));
 
-    $entry = $data[$ip] ?? ['hour' => [], 'day' => []];
-    if (count($entry['hour']) >= 5 || count($entry['day']) >= 20) {
+    if (count($hour) >= 5 || count($day) >= 20) {
         flock($handle, LOCK_UN);
         fclose($handle);
         fail(429, 'Submission limit reached. Please try again later.');
     }
 
-    $entry['hour'][] = $now;
-    $entry['day'][] = $now;
-    $data[$ip] = $entry;
+    $day[] = $now;
     rewind($handle);
     ftruncate($handle, 0);
-    $written = fwrite($handle, json_encode($data, JSON_UNESCAPED_SLASHES));
+    $written = fwrite($handle, json_encode($day, JSON_UNESCAPED_SLASHES));
     fflush($handle);
     flock($handle, LOCK_UN);
     fclose($handle);
     if ($written === false) fail(503, 'Unable to process the inquiry. Please try again.');
+
+    // Opportunistic bounded cleanup: 1% chance to prune stale files in a single
+    // hex shard (~1/256th of the keyspace), keeping disk bounded without stalls.
+    if (random_int(1, 100) === 1) {
+        $shard = sprintf('%02x', random_int(0, 255));
+        $shardDir = $rateLimitDir . '/' . $shard;
+        if (is_dir($shardDir)) {
+            $staleFiles = @glob($shardDir . '/*.json') ?: [];
+            foreach ($staleFiles as $staleFile) {
+                $mtime = @filemtime($staleFile);
+                if ($mtime !== false && $mtime < $now - 86400) {
+                    @unlink($staleFile);
+                }
+            }
+        }
+    }
 }
 
 function appendRecord(string $file, array $record): void
@@ -188,9 +214,16 @@ function appendRecord(string $file, array $record): void
     if ($written !== strlen($line)) fail(503, 'Unable to save the inquiry. Please try again.');
 }
 
-function redirectSuccess(): never
+function sendRedirectResponse(): void
 {
     header('Location: /inquiry?success=1', true, 303);
+    header('Content-Length: 0');
+    header('Connection: close');
+}
+
+function redirectSuccess(): never
+{
+    sendRedirectResponse();
     exit;
 }
 

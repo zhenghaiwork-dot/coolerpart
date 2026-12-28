@@ -1,8 +1,8 @@
 ---
 import Layout from '~/layouts/InquiryLayout.astro';
 import { Icon } from 'astro-icon/components';
+import { getAllProducts } from '~/data/product-helpers';
 import { useTranslations, defaultLang, getProductTypeName } from '~/i18n/utils';
-import { systemsData } from '~/data/systems';
 
 export interface Props {
   locale?: 'en' | 'ar' | 'es';
@@ -13,12 +13,11 @@ const { locale = defaultLang } = Astro.props;
 const __ = useTranslations(locale);
 
 // Build a typeSlug → localized name map for client-side basket display
+const allProducts = await getAllProducts();
 const productTypeNames: Record<string, string> = {};
-for (const sys of systemsData) {
-  for (const area of sys.areas) {
-    for (const pt of (area as any).productTypes || []) {
-      productTypeNames[pt.slug] = getProductTypeName(pt.slug, locale);
-    }
+for (const product of allProducts) {
+  if (!productTypeNames[product.productTypeSlug]) {
+    productTypeNames[product.productTypeSlug] = getProductTypeName(product.productTypeSlug, locale);
   }
 }
 ---
@@ -423,6 +422,7 @@ for (const sys of systemsData) {
         const systemMap: Record<string, string> = {
           "Water Pump & Power": "water-system",
           "Filtration & Anti-clogging": "water-system",
+          "Water Hygiene & Treatment": "water-system",
           "Valves & Water Control": "water-system",
           "Water Distribution & Level Protection": "water-system",
           "Piping & Connections": "water-system",

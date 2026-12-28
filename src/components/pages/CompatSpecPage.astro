@@ -86,7 +86,7 @@ const keyLabel = key.replace(/-/g, ' ').replace(/\b\w/g, (c: string) => c.toUppe
       {filtered.length > 0 ? (
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filtered.map((product) => (
-            <ProductCard product={product} />
+            <ProductCard product={product} locale={locale} />
           ))}
         </div>
       ) : (

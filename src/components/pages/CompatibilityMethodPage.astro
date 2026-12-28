@@ -141,7 +141,7 @@ const body = __(bodyKey);
         <p class="text-sm text-muted mb-6">{matchingProducts.length} {__('compatibility_method.products_with')} {specTypeLabels[method] || specTypeLabels['cross-reference']}</p>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {matchingProducts.map((product) => (
-            <ProductCard product={product} />
+            <ProductCard product={product} locale={locale} />
           ))}
         </div>
       </div>
