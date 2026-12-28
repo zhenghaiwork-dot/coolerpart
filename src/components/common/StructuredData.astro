@@ -69,12 +69,17 @@ if (type === 'BreadcrumbList' && items) {
 }
 
 if (type === 'Product' && product) {
+  const absoluteImage = product.image
+    ? /^https?:\/\//.test(product.image)
+      ? product.image
+      : `${baseUrl}${product.image.startsWith('/') ? '' : '/'}${product.image}`
+    : undefined;
   jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
     description: product.description,
-    image: product.image,
+    image: absoluteImage,
     sku: product.sku,
     category: product.category,
     brand: product.brand ? { '@type': 'Brand', name: product.brand } : undefined,

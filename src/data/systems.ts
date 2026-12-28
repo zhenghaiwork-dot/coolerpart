@@ -66,6 +66,7 @@ export const systemsData: System[] = [
   {
     slug: 'evaporation-system',
     name: 'Evaporation System',
+    heroImage: '/images/banners/evaporation-system.webp',
     shortDesc: 'Cooling Pads, Distribution & Anti-clogging',
     description:
       'Evaporation system components including cooling pads, frames, water distributors, spray nozzles, and anti-clogging solutions for efficient evaporative cooling.',
@@ -106,6 +107,7 @@ export const systemsData: System[] = [
   {
     slug: 'air-system',
     name: 'Air System',
+    heroImage: '/images/banners/air-system.webp',
     shortDesc: 'Fans, Blowers, Guards & Mounting',
     description:
       'Air system components including fans, blowers, guards, mounting brackets, and centrifugal fan parts for air movement and ventilation.',
@@ -139,6 +141,7 @@ export const systemsData: System[] = [
   {
     slug: 'electrical-controls',
     name: 'Electrical & Controls',
+    heroImage: '/images/banners/electrical-controls.webp',
     shortDesc: 'Motors, Capacitors, Control Boards & Sensors',
     description:
       'Electrical and control components including replacement motors, capacitors, speed controllers, control boards, contactors, sensors, and wiring.',
@@ -179,6 +182,7 @@ export const systemsData: System[] = [
   {
     slug: 'structure-mounting',
     name: 'Structure & Mounting',
+    heroImage: '/images/banners/structure-mounting.webp',
     shortDesc: 'Panels, Seals, Brackets & Hardware',
     description:
       'Structural and mounting components including cabinet panels, seals, gaskets, mounting brackets, caster wheels, and fasteners for assembly and installation.',
@@ -226,6 +230,7 @@ export const systemsData: System[] = [
   {
     slug: 'maintenance-consumables',
     name: 'Maintenance & Consumables',
+    heroImage: '/images/banners/maintenance-consumables.webp',
     shortDesc: 'Filters, Wear Parts & Cleaning Replacements',
     description:
       'Maintenance and consumable items including replacement filter elements, cleaning kit parts, and common wear parts for ongoing cooler upkeep.',

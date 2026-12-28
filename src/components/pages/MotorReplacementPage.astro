@@ -1,5 +1,6 @@
 ---
 import Layout from '~/layouts/InquiryLayout.astro';
+import { Icon } from 'astro-icon/components';
 import { getAllProducts } from '~/data/product-helpers';
 import { useTranslations, defaultLang, localeLink, getProductName, getProductDescription } from '~/i18n/utils';
 
@@ -28,7 +29,14 @@ const motors = allProducts.filter(p => p.systemSlug === 'electrical-controls' &&
       <h2 class="mb-8 text-2xl font-bold">{__('motor.available')} ({motors.length})</h2>
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {motors.map(p => (
-          <a href={L(`/products/${p.slug}`)} class="group rounded-xl border p-5 hover:shadow-md transition-all dark:border-slate-700">
+          <a href={L(`/products/${p.slug}`)} class="group flex flex-col overflow-hidden rounded-xl border p-5 hover:shadow-md transition-all dark:border-slate-700">
+            <div class="mb-3 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg bg-slate-50 dark:bg-slate-800">
+              {p.image ? (
+                <img src={p.image} alt={getProductName(p, locale)} class="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-105" loading="lazy" />
+              ) : (
+                <Icon name="tabler:package" class="h-8 w-8 text-slate-300 dark:text-slate-600" />
+              )}
+            </div>
             <h3 class="font-semibold text-gray-900 group-hover:text-teal-600 dark:text-white">{getProductName(p, locale)}</h3>
             <p class="mt-1 text-sm text-muted line-clamp-2">{getProductDescription(p, locale)}</p>
             <div class="mt-2 flex flex-wrap gap-1">{p.specs.slice(0,4).map(s=><span class="rounded bg-gray-100 px-2 py-0.5 text-xs text-muted dark:bg-slate-700">{s.value}</span>)}</div>

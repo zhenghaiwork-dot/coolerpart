@@ -260,7 +260,13 @@ const systemLabelMap: Record<string, string> = {
     <div class="divide-y divide-gray-100 overflow-hidden rounded-lg border border-gray-200 dark:divide-slate-700 dark:border-slate-700">
       {popularParts.slice(0, 6).map((product) => (
         <a href={L(`/products/${product.slug}`)} class="flex min-h-14 items-center gap-3 bg-white px-3 py-2.5 active:bg-gray-50 dark:bg-slate-900 dark:active:bg-slate-800">
-          <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md bg-teal-50 text-teal-600 dark:bg-teal-500/10 dark:text-teal-400"><Icon name="tabler:package" class="h-4 w-4" /></span>
+          <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-md border border-gray-100 bg-white dark:border-slate-700 dark:bg-slate-800">
+            {product.image ? (
+              <img src={product.image} alt={getProductName(product, locale)} class="h-full w-full object-contain p-0.5" loading="lazy" />
+            ) : (
+              <Icon name="tabler:package" class="h-4 w-4 text-teal-600 dark:text-teal-400" />
+            )}
+          </span>
           <span class="min-w-0 flex-1">
             <span class="block truncate text-sm font-semibold text-gray-900 dark:text-white">{getProductName(product, locale)}</span>
             <span class="block truncate text-xs text-gray-500 dark:text-gray-400">{getAreaName(product.areaSlug, locale)}</span>
@@ -499,10 +505,19 @@ const systemLabelMap: Record<string, string> = {
             href={L(`/products/${p.slug}`)}
             class="group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all hover:border-teal-500 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 dark:hover:border-teal-400"
           >
-            <div class="product-placeholder relative aspect-[4/3] overflow-hidden">
-              <div class="absolute inset-0 flex items-center justify-center transition-transform duration-500 group-hover:scale-105">
-                <Icon name="tabler:package" class="h-10 w-10 text-teal-500/40" />
-              </div>
+            <div class={`relative aspect-[4/3] overflow-hidden ${p.image ? 'bg-white dark:bg-slate-800' : 'product-placeholder'}`}>
+              {p.image ? (
+                <img
+                  src={p.image}
+                  alt={getProductName(p, locale)}
+                  class="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+              ) : (
+                <div class="absolute inset-0 flex items-center justify-center transition-transform duration-500 group-hover:scale-105">
+                  <Icon name="tabler:package" class="h-10 w-10 text-teal-500/40" />
+                </div>
+              )}
               <span class="absolute top-2.5 left-2.5 rounded bg-slate-950/70 px-2 py-0.5 font-mono text-[10px] font-semibold text-teal-400/80">
                 {__(systemLabelMap[p.systemSlug] || 'product.sku_prefix_water')}
               </span>
