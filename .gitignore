@@ -25,3 +25,4 @@ data/
 pnpm-lock.yaml
 
 .astro
+.deploy-manifest.json

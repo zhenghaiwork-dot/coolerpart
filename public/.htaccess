@@ -13,6 +13,12 @@
   # data dir is also moved outside web root in submit-inquiry.php)
   RewriteRule ^data/ - [F,L]
 
+  # Legacy /systems/* taxonomy redirects (true HTTP 301, replaces static meta-refresh HTML)
+  RewriteRule ^(ar/|es/)?systems/(water-system|evaporation-system|air-system|electrical-controls|structure-mounting|maintenance-consumables|compatibility)(/[a-z0-9-]+)?/?$ /$1$2$3 [R=301,L,NE]
+
+  # Legacy 4-level product URL redirects -> canonical /products/<slug> (true HTTP 301)
+  RewriteRule ^(ar/|es/)?(?:water-system|evaporation-system|air-system|electrical-controls|structure-mounting|maintenance-consumables)/[a-z0-9-]+/[a-z0-9-]+/([a-z0-9-]+)/?$ /$1products/$2 [R=301,L,NE]
+
   # Clean URLs: /water-system → /water-system/index.html
   # If request is not a file and not a directory,
   # try appending /index.html

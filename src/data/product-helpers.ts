@@ -111,29 +111,102 @@ function toProduct(entry: { data: Record<string, unknown>; body?: string }): Pro
   };
 }
 
-export async function getAllProducts(): Promise<Product[]> {
+interface ProductCatalog {
+  all: Product[];
+  bySlug: Map<string, Product>;
+  bySystem: Map<string, Product[]>;
+  byArea: Map<string, Product[]>;
+  byType: Map<string, Product[]>;
+  typesByArea: Map<string, string[]>;
+  typeMetaByArea: Map<string, ProductTypeMeta[]>;
+}
+
+let cachedCatalogPromise: Promise<ProductCatalog> | null = null;
+
+function appendToMap<T>(map: Map<string, T[]>, key: string, item: T): void {
+  const existing = map.get(key);
+  if (existing) {
+    existing.push(item);
+  } else {
+    map.set(key, [item]);
+  }
+}
+
+async function buildCatalog(): Promise<ProductCatalog> {
   const entries = await getCollection('products');
-  return entries.map(toProduct);
+  const all = entries.map(toProduct);
+  const bySlug = new Map<string, Product>();
+  const bySystem = new Map<string, Product[]>();
+  const byArea = new Map<string, Product[]>();
+  const byType = new Map<string, Product[]>();
+
+  for (const product of all) {
+    bySlug.set(product.slug, product);
+    appendToMap(bySystem, product.systemSlug, product);
+    appendToMap(byArea, `${product.systemSlug}/${product.areaSlug}`, product);
+    appendToMap(byType, `${product.systemSlug}/${product.areaSlug}/${product.productTypeSlug}`, product);
+  }
+
+  const typesByArea = new Map<string, string[]>();
+  const typeMetaByArea = new Map<string, ProductTypeMeta[]>();
+
+  for (const [areaKey, products] of byArea.entries()) {
+    const typeCounts = new Map<string, number>();
+    for (const product of products) {
+      typeCounts.set(product.productTypeSlug, (typeCounts.get(product.productTypeSlug) ?? 0) + 1);
+    }
+
+    typesByArea.set(areaKey, [...typeCounts.keys()]);
+    typeMetaByArea.set(
+      areaKey,
+      [...typeCounts.entries()].map(([slug, count]) => {
+        const meta = typeNameMap[slug] || {
+          name: slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+          nameAr: slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+          nameEs: slug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+          description: 'Replacement parts for evaporative cooler systems.',
+        };
+        return {
+          slug,
+          ...meta,
+          productCount: count,
+        };
+      }),
+    );
+  }
+
+  return { all, bySlug, bySystem, byArea, byType, typesByArea, typeMetaByArea };
+}
+
+function getCatalog(): Promise<ProductCatalog> {
+  // Always reload in dev so MDX edits appear immediately without restarting.
+  if (import.meta.env.DEV) {
+    return buildCatalog();
+  }
+  if (!cachedCatalogPromise) {
+    cachedCatalogPromise = buildCatalog();
+  }
+  return cachedCatalogPromise;
+}
+
+export async function getAllProducts(): Promise<Product[]> {
+  return (await getCatalog()).all;
 }
 
 export async function getProductsBySystem(systemSlug: string): Promise<Product[]> {
-  const all = await getAllProducts();
-  return all.filter((p) => p.systemSlug === systemSlug);
+  return (await getCatalog()).bySystem.get(systemSlug) ?? [];
 }
 
 export async function getProductsByArea(systemSlug: string, areaSlug: string): Promise<Product[]> {
-  const all = await getAllProducts();
-  return all.filter((p) => p.systemSlug === systemSlug && p.areaSlug === areaSlug);
+  return (await getCatalog()).byArea.get(`${systemSlug}/${areaSlug}`) ?? [];
 }
 
 export async function getProductBySlug(slug: string): Promise<Product | undefined> {
-  const all = await getAllProducts();
-  return all.find((p) => p.slug === slug);
+  return (await getCatalog()).bySlug.get(slug);
 }
 
 export async function getProductTypesByArea(systemSlug: string, areaSlug: string): Promise<string[]> {
-  const products = await getProductsByArea(systemSlug, areaSlug);
-  return [...new Set(products.map((p) => p.productTypeSlug))];
+  return (await getCatalog()).typesByArea.get(`${systemSlug}/${areaSlug}`) ?? [];
 }
 
 export async function getProductsByType(
@@ -141,35 +214,9 @@ export async function getProductsByType(
   areaSlug: string,
   typeSlug: string,
 ): Promise<Product[]> {
-  const all = await getAllProducts();
-  return all.filter(
-    (p) => p.systemSlug === systemSlug && p.areaSlug === areaSlug && p.productTypeSlug === typeSlug,
-  );
+  return (await getCatalog()).byType.get(`${systemSlug}/${areaSlug}/${typeSlug}`) ?? [];
 }
 
 export async function getProductTypeMeta(systemSlug: string, areaSlug: string): Promise<ProductTypeMeta[]> {
-  const products = await getProductsByArea(systemSlug, areaSlug);
-  const typeMap = new Map<string, { name: string; nameAr: string; nameEs: string; description: string; count: number }>();
-
-  for (const product of products) {
-    const type = product.productTypeSlug;
-    const existing = typeMap.get(type);
-    if (existing) {
-      existing.count++;
-    } else {
-      const meta = typeNameMap[type] || {
-        name: type.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
-        nameAr: type.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
-        nameEs: type.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
-        description: 'Replacement parts for evaporative cooler systems.',
-      };
-      typeMap.set(type, { ...meta, count: 1 });
-    }
-  }
-
-  return [...typeMap.entries()].map(([slug, meta]) => ({
-    slug,
-    ...meta,
-    productCount: meta.count,
-  }));
+  return (await getCatalog()).typeMetaByArea.get(`${systemSlug}/${areaSlug}`) ?? [];
 }

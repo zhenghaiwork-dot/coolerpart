@@ -10,7 +10,6 @@ import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import partytown from '@astrojs/partytown';
 import icon from 'astro-icon';
-import compress from 'astro-compress';
 import type { AstroIntegration } from 'astro';
 
 import astrowind from './vendor/integration';
@@ -42,7 +41,10 @@ export default defineConfig({
       filter: (page) => {
         const pathname = new URL(page).pathname;
         const isLegacySystemPath = /^\/(?:ar\/|es\/)?systems\//.test(pathname);
-        const isLegacyProductPath = /^\/(?:ar\/|es\/)?(?:water-system|evaporation-system|air-system|electrical-controls|structure-mounting|maintenance-consumables)\/[^/]+\/[^/]+\/[^/]+\/?$/.test(pathname);
+        const isLegacyProductPath =
+          /^\/(?:ar\/|es\/)?(?:water-system|evaporation-system|air-system|electrical-controls|structure-mounting|maintenance-consumables)\/[^/]+\/[^/]+\/[^/]+\/?$/.test(
+            pathname
+          );
         return !isLegacySystemPath && !isLegacyProductPath && !pathname.startsWith('/decapcms');
       },
       // Generate hreflang alternate links so search engines know that
@@ -70,9 +72,7 @@ export default defineConfig({
         if (item.links && item.links.length > 0) {
           const enLink = item.links.find((l) => l.lang === 'en');
           if (enLink) {
-            const hasXDefault = item.links.some(
-              (l) => l.lang === 'x-default' || l.hreflang === 'x-default'
-            );
+            const hasXDefault = item.links.some((l) => l.lang === 'x-default' || l.hreflang === 'x-default');
             if (!hasXDefault) {
               item.links.push({ lang: 'x-default', url: enLink.url });
             }
@@ -83,18 +83,93 @@ export default defineConfig({
     }),
     mdx(),
     icon({
+      // Only bundle icons referenced in src/ (83 of 6,194 Tabler icons).
+      // Unused flat-color-icons collection has been removed.
       include: {
-        tabler: ['*'],
-        'flat-color-icons': [
-          'template',
-          'gallery',
-          'approval',
-          'document',
-          'advertising',
-          'currency-exchange',
-          'voice-presentation',
-          'business-contact',
-          'database',
+        tabler: [
+          'activity',
+          'arrow-autofit-down',
+          'arrow-back-up',
+          'arrow-left',
+          'arrow-right',
+          'arrows-exchange',
+          'article',
+          'bolt',
+          'book',
+          'books',
+          'box',
+          'brackets-angle',
+          'brand-facebook',
+          'brand-instagram',
+          'brand-linkedin',
+          'brand-whatsapp',
+          'brand-x',
+          'brush',
+          'bucket',
+          'calendar',
+          'car',
+          'chart-bar',
+          'check',
+          'chevron-down',
+          'chevron-left',
+          'chevron-right',
+          'circle-check',
+          'clipboard-list',
+          'clipboard-plus',
+          'clock',
+          'coin',
+          'components',
+          'cpu',
+          'droplet',
+          'droplet-off',
+          'droplets',
+          'engine',
+          'filter',
+          'gauge',
+          'grid-dots',
+          'info-square',
+          'layout-grid',
+          'mail',
+          'mail-fast',
+          'map-pin',
+          'package',
+          'pencil',
+          'phone',
+          'plane',
+          'plug',
+          'plug-connected',
+          'plus',
+          'propeller',
+          'refresh',
+          'reload',
+          'rotate',
+          'rotate-clockwise',
+          'rss',
+          'ruler',
+          'ruler-measure',
+          'search',
+          'search-off',
+          'send',
+          'settings',
+          'shield',
+          'shield-check',
+          'ship',
+          'shovel',
+          'sparkles',
+          'spray',
+          'square',
+          'sun',
+          'tag',
+          'thermometer',
+          'tool',
+          'tools',
+          'truck',
+          'truck-delivery',
+          'user',
+          'wind',
+          'windmill',
+          'world',
+          'x',
         ],
       },
     }),
@@ -104,24 +179,6 @@ export default defineConfig({
         config: { forward: ['dataLayer.push'] },
       })
     ),
-
-    compress({
-      // Tailwind CSS v4 emits modern range media queries (for example,
-      // `@media (width >= 48rem)`). The CSS optimizer used by
-      // astro-compress currently drops those queries in production, which
-      // removes every responsive utility and leaves the site in its
-      // mobile-first layout. Vite already minifies the generated CSS.
-      CSS: false,
-      HTML: {
-        'html-minifier-terser': {
-          removeAttributeQuotes: false,
-        },
-      },
-      Image: false,
-      JavaScript: true,
-      SVG: false,
-      Logger: 1,
-    }),
 
     astrowind({
       config: './src/config.yaml',

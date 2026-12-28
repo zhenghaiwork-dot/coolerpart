@@ -9,8 +9,10 @@ Before every deployment:
 1. Work from a reviewed Git commit and keep the previous working commit/tag.
 2. Use Node.js `22.12.0` and run `npm ci`, `npm run check`, `npm run check:prettier`, and `npm run build`.
 3. Confirm that `dist/api/submit-inquiry.php`, `dist/api/health.php`, and `dist/.htaccess` exist.
-4. Deploy the complete `dist` output without deleting the private `data` directory.
-5. Check the URLs listed below. Do not perform a real inquiry POST unless the recipient has approved the test email.
+4. Deploy the `dist` output without deleting the private `data` directory. Prefer incremental transfer (only changed files) over full re-uploads:
+   - **With SSH (`rsync`)**: `rsync -avzc --delete --exclude '/data/' dist/ user@host:/path/to/public_html/` (transfers only files whose checksum changed — typically 1–3 files instead of all 700+ build artifacts).
+   - **With SFTP / Hostinger panel (no `rsync`)**: keep the previous release manifest outside `dist/` (e.g. `.deploy-manifest.json`). Run `node scripts/deploy-diff.mjs diff .deploy-manifest.json dist` to list the exact `filesToUpload` and `filesToDelete`, upload/remove only those paths, then run `node scripts/deploy-diff.mjs snapshot dist .deploy-manifest.json`.
+5. Check the URLs listed below, including HTTP 301 status on legacy `/systems/*` and 4-level product URLs (now served by `public/.htaccess` instead of static meta-refresh HTML). Do not perform a real inquiry POST unless the recipient has approved the test email.
 
 Rollback means redeploying the previous known-good `dist` artifact. Never roll back or overwrite the private `data` directory.
 
@@ -46,7 +48,7 @@ The stored record is the source of truth. A mail failure is logged and must not 
 Back up both of these independently:
 
 - Git repository and the exact deployed `dist` artifact
-- Private `data` directory, including legacy `inquiries.json`, monthly NDJSON files, and rate-limit state
+- Private `data` directory, including legacy `inquiries.json`, monthly NDJSON files, legacy `ratelimit.json`, and hashed per-IP `ratelimit/` buckets
 
 Recommended retention: daily backups for 30 days, monthly backups for 12 months, and one encrypted offline copy. Keep customer inquiry data access-restricted because it contains personal information.
 
