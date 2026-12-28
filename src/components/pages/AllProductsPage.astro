@@ -214,7 +214,22 @@ const totalTypes = new Set(productsData.map((p) => p.productTypeSlug)).size;
       });
 
       if (countEl) {
-        countEl.innerHTML = `Showing <span class="font-semibold text-gray-900 dark:text-white">${visible}</span> of <span class="font-semibold text-gray-900 dark:text-white">${totalCards}</span> parts matching "<span class="font-semibold text-gray-900 dark:text-white">${q}</span>"`;
+        countEl.textContent = '';
+        const makeNum = (val: string) => {
+          const span = document.createElement('span');
+          span.className = 'font-semibold text-gray-900 dark:text-white';
+          span.textContent = val;
+          return span;
+        };
+        countEl.append(
+          'Showing ',
+          makeNum(String(visible)),
+          ' of ',
+          makeNum(String(totalCards)),
+          ' parts matching "',
+          makeNum(q),
+          '"',
+        );
       }
       if (searchMeta) searchMeta.classList.toggle('hidden', visible === 0);
       if (noResults) noResults.classList.toggle('hidden', visible > 0);

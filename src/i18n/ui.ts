@@ -3780,13 +3780,13 @@ const ui: TranslationDict = {
   // ── Misc UI String Translations ──
   'product.meta_title_suffix': { en: 'Evaporative Air Cooler Replacement Part', ar: 'قطعة غيار بديلة لمبرد الهواء التبخيري', es: 'Repuesto para Enfriador de Aire Evaporativo' },
   'product.view_image': { en: 'View image {n}', ar: 'عرض الصورة {n}', es: 'Ver imagen {n}' },
-  'type.meta_title_suffix': { en: 'for Evaporative Air Coolers | Replacement Parts', ar: 'لمبردات الهواء التبخيرية | قطع غيار بديلة', es: 'para Enfriadores de Aire Evaporativos | Repuestos' },
+  'type.meta_title_suffix': { en: '| EVAPFit Parts', ar: '| قطع غيار EVAPFit', es: '| Repuestos EVAPFit' },
   'type.h1_suffix': { en: 'for Evaporative Air Coolers', ar: 'لمبردات الهواء التبخيرية', es: 'para Enfriadores de Aire Evaporativos' },
   'type.fallback_desc': { en: 'Browse compatible {name} for evaporative cooler systems.', ar: 'تصفح {name} المتوافقة لأنظمة مبردات الهواء التبخيرية.', es: 'Explore {name} compatibles para sistemas de enfriadores evaporativos.' },
   'type.product_count_one': { en: '{count} product', ar: '{count} منتج', es: '{count} producto' },
   'type.product_count_multi': { en: '{count} products', ar: '{count} منتجات', es: '{count} productos' },
   'type.products_heading': { en: '{name} Products', ar: 'منتجات {name}', es: 'Productos de {name}' },
-  'type.meta_desc': { en: 'Browse compatible {name} for evaporative air cooler replacement and repair. Compare interface, dimensions and electrical specifications, then request a bulk RFQ.', ar: 'تصفح {name} المتوافقة لاستبدال وإصلاح مبردات الهواء التبخيرية. قارن الواجهة والأبعاد والمواصفات الكهربائية، ثم اطلب عرض سعر جملة.', es: 'Explore {name} compatibles para reemplazo y reparación de enfriadores de aire evaporativos. Compare interfaz, dimensiones y especificaciones eléctricas, luego solicite una cotización al por mayor.' },
+  'type.meta_desc': { en: 'Compare {name} for evaporative coolers by interface, size and electrical specs. Request a bulk RFQ.', ar: 'قارن {name} لمبردات الهواء التبخيرية حسب الواجهة والمقاس والمواصفات الكهربائية واطلب عرض سعر.', es: 'Compare {name} para enfriadores evaporativos por interfaz, medida y specs eléctricas. Solicite cotización.' },
   // ── Product Count & Misc Translations ──
   'area.product_count': { en: '{count} products', ar: '{count} منتجات', es: '{count} productos' },
   'area.product_count_one': { en: '{count} product', ar: '{count} منتج', es: '{count} producto' },
@@ -3796,6 +3796,10 @@ const ui: TranslationDict = {
   'compat_spec.matching_count': { en: '{count} matching products found', ar: '{count} منتجات مطابقة', es: '{count} productos coincidentes encontrados' },
 
   // ── Blog Post Titles ──
+  'blog.title.evaporative-cooler-parts-identification': { en: 'Evaporative Cooler Parts: Identify 10 Common Components', ar: 'قطع غيار المبرد التبخيري: تعرف على 10 مكونات شائعة', es: 'Piezas de Enfriador Evaporativo: Identifique 10 Componentes' },
+  'blog.desc.evaporative-cooler-parts-identification': { en: 'Identify ten common swamp cooler parts by location and function, and learn what to measure before ordering a replacement.', ar: 'تعرف على 10 قطع شائعة للمبرد الصحراوي حسب الموقع والوظيفة، وتعلم ما يجب قياسه قبل طلب البديل.', es: 'Identifique diez piezas comunes de enfriadores evaporativos por ubicación y función, y qué medir antes de pedir.' },
+  'blog.title.how-to-measure-evaporative-cooler-pads': { en: 'How to Measure Evaporative Cooler Pads for Replacement', ar: 'كيفية قياس وسادات التبريد التبخيري للاستبدال', es: 'Cómo Medir Paneles de Enfriamiento Evaporativo' },
+  'blog.desc.how-to-measure-evaporative-cooler-pads': { en: 'Measure cooler pad height, width and thickness, check the frame opening, and record each panel before ordering replacement media.', ar: 'قس ارتفاع وعرض وسماكة وسادة التبريد وتحقق من فتحة الإطار وسجل كل لوح قبل طلب وسائد بديلة.', es: 'Mida el alto, ancho y grosor del panel evaporativo, revise el marco y registre cada lado antes de pedir.' },
   'blog.title.how-to-choose-replacement-water-pump': { en: 'How to Choose the Right Replacement Water Pump for Your Evaporative Cooler', ar: 'كيفية اختيار مضخة المياه البديلة المناسبة لمبرد الهواء التبخيري', es: 'Cómo Elegir la Bomba de Agua de Repuesto Correcta para su Enfriador Evaporativo' },
   'blog.desc.how-to-choose-replacement-water-pump': { en: 'A practical guide to selecting a compatible water pump — match by interface type, power rating, flow rate, and head height to find the exact replacement.', ar: 'دليل عملي لاختيار مضخة مياه متوافقة — طابق حسب نوع الواجهة وتصنيف القدرة ومعدل التدفق وارتفاع الضخ لإيجاد البديل المطابق.', es: 'Una guía práctica para seleccionar una bomba de agua compatible — coincida por tipo de interfaz, potencia nominal, caudal y altura para encontrar el reemplazo exacto.' },
   'guide.title.nozzle-clogging': { en: 'Nozzle Clogging: Causes and How to Fix It', ar: 'انسداد الفوهات: الأسباب وكيفية إصلاحها', es: 'Obstrucción de Boquillas: Causas y Cómo Solucionarlo' },

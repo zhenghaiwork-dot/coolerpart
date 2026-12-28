@@ -2,6 +2,7 @@
 import Layout from '~/layouts/InquiryLayout.astro';
 import { Icon } from 'astro-icon/components';
 import { getAllProducts } from '~/data/product-helpers';
+import { filterProductsForCompat } from '~/data/compatibility';
 import ProductCard from '~/components/inquiry/ProductCard.astro';
 import { useTranslations, defaultLang, localeLink } from '~/i18n/utils';
 
@@ -16,41 +17,65 @@ const __ = useTranslations(locale);
 const L = (path: string) => localeLink(path, locale);
 
 const productsData = await getAllProducts();
-const filtered = productsData.filter((p) => {
-  const specs = p.specs.map((s) => `${s.label}:${s.value}`.toLowerCase());
-  const compat = p.compatibility.map((c) => c.toLowerCase());
-  const all = [...specs, ...compat, p.name.toLowerCase(), p.description.toLowerCase()];
+const filtered = filterProductsForCompat(productsData, method, key);
 
-  if (method === 'interface') {
-    const term = key.replace(/-/g, ' ');
-    return all.some((s) => s.includes(term));
-  }
-  if (method === 'dimensions') {
-    const term = key.replace(/-/g, ' ');
-    return all.some((s) => s.includes(term));
-  }
-  if (method === 'electrical') {
-    const [v, p, r] = key.split('-');
-    const norm = specs.map((s) => s.replace(/\s+/g, ''));
-    const hasV = norm.some((s) => s.includes(v));
-    const hasP = norm.some((s) => s.includes(p));
-    const hasR = norm.some((s) => s.includes(r));
-    return hasV && hasP && hasR;
-  }
-  if (method === 'cross-reference') {
-    const term = key.replace(/-/g, ' ');
-    return all.some((s) => s.includes(term));
-  }
-  return false;
-});
+const methodLabelsByLocale: Record<string, Record<string, string>> = {
+  en: { interface: 'Interface', dimensions: 'Dimensions', electrical: 'Electrical', 'cross-reference': 'Cross-reference' },
+  ar: { interface: 'الواجهة والتوصيل', dimensions: 'الأبعاد والمقاسات', electrical: 'المواصفات الكهربائية', 'cross-reference': 'المرجع البديل' },
+  es: { interface: 'Interfaz', dimensions: 'Dimensiones', electrical: 'Eléctrico', 'cross-reference': 'Referencia Cruzada' },
+};
+const keyLabelsAr: Record<string, string> = {
+  'threaded-connection': 'توصيل ملولب',
+  'flange-mount': 'تثبيت فلانش',
+  '600mm-pad': 'وسادة 600 مم',
+  '12mm-shaft': 'عمود 12 مم',
+  '250mm-wheel': 'مروحة 250 مم',
+  'pump-seal': 'مانع تسرب مضخة',
+  'motor-capacitor': 'مكثف محرك',
+  'pad-frame': 'إطار وسادة',
+  'fan-guard': 'واقي مروحة',
+};
+const keyLabelsEs: Record<string, string> = {
+  'threaded-connection': 'Conexión Roscada',
+  'flange-mount': 'Montaje por Brida',
+  '600mm-pad': 'Panel 600 mm',
+  '12mm-shaft': 'Eje 12 mm',
+  '250mm-wheel': 'Rueda 250 mm',
+  'pump-seal': 'Sello de Bomba',
+  'motor-capacitor': 'Capacitor de Motor',
+  'pad-frame': 'Marco de Panel',
+  'fan-guard': 'Protector de Ventilador',
+};
+const methodLabel = methodLabelsByLocale[locale]?.[method] || methodLabelsByLocale.en[method] || method;
+const fallbackKeyLabel = key.replace(/-/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase());
+const keyLabel = locale === 'ar'
+  ? (keyLabelsAr[key] || fallbackKeyLabel)
+  : locale === 'es'
+    ? (keyLabelsEs[key] || fallbackKeyLabel)
+    : fallbackKeyLabel;
 
-const methodLabels: Record<string, string> = { interface: 'Interface', dimensions: 'Dimensions', electrical: 'Electrical', 'cross-reference': 'Cross-reference' };
-const keyLabel = key.replace(/-/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase());
+const pageTitle = locale === 'ar'
+  ? `${keyLabel} (${methodLabel}) | EVAPFit`
+  : locale === 'es'
+    ? `${keyLabel} (${methodLabel}) | EVAPFit`
+    : `${keyLabel} (${methodLabel} Match) | EVAPFit`;
+const pageDesc = locale === 'ar'
+  ? `قارن ${filtered.length} من قطع غيار المبردات التبخيرية المتوافقة مع ${keyLabel}. تحقق من المواصفات واطلب عرض سعر.`
+  : locale === 'es'
+    ? `Compare ${filtered.length} repuestos para enfriadores evaporativos compatibles con ${keyLabel}. Verifique especificaciones y solicite cotización.`
+    : filtered.length > 0
+      ? `Compare ${filtered.length} evaporative cooler parts matching ${keyLabel}. Verify specs and request a bulk RFQ.`
+      : `No verified evaporative cooler parts currently match ${keyLabel}. Contact EVAPFit for a specification review.`;
+const matchEyebrow = locale === 'ar'
+  ? `تطابق ${methodLabel}`
+  : locale === 'es'
+    ? `Coincidencia por ${methodLabel}`
+    : `${methodLabel} Match`;
 ---
 
 <Layout metadata={{
-  title: `Compatible by ${methodLabels[method]}: ${keyLabel} — EVAPFit`,
-  description: filtered.length > 0 ? `Compare ${filtered.length} evaporative cooler replacement parts matching ${keyLabel}. Verify specifications and request a bulk RFQ.` : `No verified evaporative cooler replacement parts currently match ${keyLabel}. Contact EVAPFit for a specification review.`,
+  title: pageTitle,
+  description: pageDesc,
   robots: { index: filtered.length > 0, follow: true },
   ignoreTitleTemplate: true,
 }} locale={locale}>
@@ -60,7 +85,7 @@ const keyLabel = key.replace(/-/g, ' ').replace(/\b\w/g, (c: string) => c.toUppe
       <span class="mx-1.5 text-gray-300 dark:text-slate-600">/</span>
       <a href={L('/compatibility')} class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">{__('nav.compatibility')}</a>
       <span class="mx-1.5 text-gray-300 dark:text-slate-600">/</span>
-      <a href={L(`/compatibility/${method}`)} class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">{methodLabels[method]}</a>
+      <a href={L(`/compatibility/${method}`)} class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">{methodLabel}</a>
       <span class="mx-1.5 text-gray-300 dark:text-slate-600">/</span>
       <span class="text-gray-700 dark:text-gray-300">{keyLabel}</span>
     </div>
@@ -69,7 +94,7 @@ const keyLabel = key.replace(/-/g, ' ').replace(/\b\w/g, (c: string) => c.toUppe
   <section class="border-b border-gray-100 bg-white dark:border-slate-800 dark:bg-slate-900">
     <div class="mx-auto max-w-7xl px-6 py-12 lg:py-16">
       <div data-reveal>
-        <p class="text-sm font-medium text-teal-600 dark:text-teal-400">{methodLabels[method]} Match</p>
+        <p class="text-sm font-medium text-teal-600 dark:text-teal-400">{matchEyebrow}</p>
         <h1
           class="mt-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-3xl"
           style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.02em;"

@@ -10,6 +10,8 @@ areaSlug: "motors-drive"
 tags: ["motor", "fan", "replacement", "repair"]
 ---
 
+import { localeLink } from '~/i18n/utils';
+
 <div class="rounded-xl border border-teal-200 bg-teal-50 p-6 dark:border-teal-800 dark:bg-teal-900/10">
 <p class="text-sm text-teal-800 dark:text-teal-300"><strong>Before you start:</strong> Disconnect power completely. Verify the replacement motor matches your existing unit's voltage, power, RPM, and mounting type (B3/B5/B14). Have the capacitor value ready if applicable.</p>
 </div>
@@ -47,7 +49,7 @@ Restore power and test at all speed settings. Listen for unusual noise. Check th
 <div class="mt-10 rounded-xl bg-teal-50 p-6 text-center dark:bg-teal-900/20">
 <h3 class="text-lg font-semibold text-teal-800 dark:text-teal-200">Need a replacement motor?</h3>
 <p class="mt-2 text-sm text-teal-700 dark:text-teal-400">Find your motor by voltage, power, RPM, and mounting type.</p>
-<a href="/electrical-controls/motors-drive" class="mt-4 inline-flex items-center gap-2 rounded-xl bg-teal-600 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-700">
+<a href={localeLink('/electrical-controls/motors-drive', props.locale)} class="mt-4 inline-flex items-center gap-2 rounded-xl bg-teal-600 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-700">
 Browse Motors →
 </a>
 </div>

@@ -60,51 +60,70 @@ const metaDescription = locale === 'es'
   description: metaDescription,
   ignoreTitleTemplate: true,
 }} locale={locale}>
-  <!-- Hero Banner -->
-  {system.heroImage && (
-    <section class="relative hidden xl:block">
+  <!-- Hero Banner (single semantic H1 across mobile & desktop) -->
+  <section
+    class:list={[
+      'relative overflow-hidden',
+      system.heroImage
+        ? 'border-b border-gray-100 bg-white dark:border-slate-800 dark:bg-slate-900 xl:border-slate-800 xl:bg-slate-950'
+        : 'border-b border-gray-100 bg-white dark:border-slate-800 dark:bg-slate-900',
+    ]}
+  >
+    {system.heroImage && (
       <img
         src={system.heroImage}
         alt=""
-        class="w-full h-auto block"
+        width="1600"
+        height="280"
+        class="pointer-events-none hidden h-full w-full object-cover object-right xl:absolute xl:inset-0 xl:block"
         loading="eager"
+        fetchpriority="high"
       />
-      <div class="absolute inset-0 flex items-center">
-        <div class="mx-auto max-w-7xl px-6 w-full">
-          <div class="max-w-xl">
-            <div class="flex items-center gap-2.5 mb-3">
-              <span class="flex h-7 w-7 items-center justify-center rounded-md bg-teal-500/30 ring-1 ring-teal-400/30">
-                <Icon name={system.icon} class="h-3.5 w-3.5 text-teal-300" />
-              </span>
-              <p class="text-[11px] font-medium uppercase tracking-[0.15em] text-teal-300">{sysName}</p>
-            </div>
-            <h1 class="text-xl font-bold tracking-tight text-white sm:text-2xl lg:text-3xl" style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.03em;">
-              {pageHeading}
-            </h1>
-            <p class="mt-2 max-w-lg text-sm text-slate-400 leading-relaxed">{sysDesc}</p>
-            <div class="mt-3 flex items-center gap-2.5 text-xs">
-              <span class="inline-flex items-center gap-1 rounded-md bg-white/10 px-2 py-0.5 text-slate-300 ring-1 ring-white/10">
-                <span class="font-semibold tabular-nums">{system.areas.length}</span> {__('system.sub_categories')}
-              </span>
-              <span class="inline-flex items-center gap-1 rounded-md bg-white/5 px-2 py-0.5 text-slate-500 ring-1 ring-white/5">
-                <span class="font-semibold tabular-nums">{products.length}</span> {__('system.products_count')}
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  )}
-
-  {/* Text-only header */}
-  <section class:list={['border-b border-gray-100 bg-white dark:border-slate-800 dark:bg-slate-900', { 'xl:hidden': !!system.heroImage }]}>
-    <div class="mx-auto max-w-7xl px-6 py-8 sm:py-10">
-      <div class="flex items-center gap-3">
-        <Icon name={system.icon} class="h-7 w-7 text-teal-600 dark:text-teal-400 flex-shrink-0" />
+    )}
+    <div class:list={['relative mx-auto max-w-7xl px-6', system.heroImage ? 'py-8 sm:py-10 xl:flex xl:min-h-[280px] xl:items-center xl:py-12' : 'py-8 sm:py-10']}>
+      <div class:list={['flex items-start gap-3', system.heroImage ? 'xl:max-w-xl xl:flex-col xl:gap-0' : '']}>
+        <span
+          class:list={[
+            'flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md',
+            system.heroImage
+              ? 'text-teal-600 dark:text-teal-400 xl:mb-3 xl:h-7 xl:w-7 xl:bg-teal-500/30 xl:text-teal-300 xl:ring-1 xl:ring-teal-400/30'
+              : 'text-teal-600 dark:text-teal-400',
+          ]}
+        >
+          <Icon name={system.icon} class="h-6 w-6 xl:h-4 xl:w-4" />
+        </span>
         <div>
-          <h1 class="text-xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-2xl">{pageHeading}</h1>
-          <p class="mt-1.5 max-w-2xl text-sm text-muted leading-relaxed">{sysDesc}</p>
-          <p class="mt-2 text-xs text-muted">{system.areas.length} {__('system.sub_categories')} · {products.length} {__('system.products_count')}</p>
+          <h1
+            class:list={[
+              'text-xl font-bold tracking-tight sm:text-2xl',
+              system.heroImage ? 'text-gray-900 dark:text-white xl:text-3xl xl:text-white' : 'text-gray-900 dark:text-white',
+            ]}
+            style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.03em;"
+          >
+            {pageHeading}
+          </h1>
+          <p
+            class:list={[
+              'mt-1.5 max-w-2xl text-sm leading-relaxed',
+              system.heroImage ? 'text-muted xl:mt-2 xl:max-w-lg xl:text-slate-300' : 'text-muted',
+            ]}
+          >
+            {sysDesc}
+          </p>
+          <p
+            class:list={[
+              'mt-2 flex flex-wrap items-center gap-2 text-xs',
+              system.heroImage ? 'text-muted xl:mt-3 xl:text-slate-300' : 'text-muted',
+            ]}
+          >
+            <span class:list={[system.heroImage ? 'xl:rounded-md xl:bg-white/10 xl:px-2 xl:py-0.5 xl:ring-1 xl:ring-white/10' : '']}>
+              <strong class="font-semibold tabular-nums">{system.areas.length}</strong> {__('system.sub_categories')}
+            </span>
+            <span class="xl:hidden">·</span>
+            <span class:list={[system.heroImage ? 'xl:rounded-md xl:bg-white/10 xl:px-2 xl:py-0.5 xl:ring-1 xl:ring-white/10' : '']}>
+              <strong class="font-semibold tabular-nums">{products.length}</strong> {__('system.products_count')}
+            </span>
+          </p>
         </div>
       </div>
     </div>

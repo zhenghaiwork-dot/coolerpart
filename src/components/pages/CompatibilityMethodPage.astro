@@ -2,6 +2,7 @@
 import Layout from '~/layouts/InquiryLayout.astro';
 import { Icon } from 'astro-icon/components';
 import { getAllProducts } from '~/data/product-helpers';
+import { getValidCompatKeysByMethod } from '~/data/compatibility';
 import ProductCard from '~/components/inquiry/ProductCard.astro';
 import { useTranslations, defaultLang, localeLink } from '~/i18n/utils';
 
@@ -63,16 +64,29 @@ const matchingProducts = allProducts.filter((p) => {
 
 const heading = __(headingKey);
 const body = __(bodyKey);
+const localizedMethodTitles: Record<string, Record<string, string>> = {
+  en: { interface: 'By Interface', dimensions: 'By Dimensions', electrical: 'By Electrical', 'cross-reference': 'Cross-reference' },
+  ar: { interface: 'حسب الواجهة والتوصيل', dimensions: 'حسب الأبعاد والمقاسات', electrical: 'حسب المواصفات الكهربائية', 'cross-reference': 'المرجع البديل' },
+  es: { interface: 'Por Interfaz', dimensions: 'Por Dimensiones', electrical: 'Por Eléctrico', 'cross-reference': 'Referencia Cruzada' },
+};
+const displayTitle = localizedMethodTitles[locale]?.[method] || title;
+const validKeys = await getValidCompatKeysByMethod(method);
+const metaTitle = locale === 'ar'
+  ? `التوافق ${displayTitle} | EVAPFit`
+  : locale === 'es'
+    ? `Compatibilidad ${displayTitle} | EVAPFit`
+    : `Compatibility ${displayTitle} | EVAPFit`;
+const metaDesc = body.slice(0, 158);
 ---
 
-<Layout metadata={{ title: `Compatibility ${title} — EVAPFit`, ignoreTitleTemplate: true }} locale={locale}>
+<Layout metadata={{ title: metaTitle, description: metaDesc, ignoreTitleTemplate: true }} locale={locale}>
   <div class="border-b border-gray-100 bg-white dark:border-slate-800 dark:bg-slate-900">
     <div class="mx-auto max-w-7xl px-6 py-3 text-sm text-muted flex items-center breadcrumb-scroll">
       <a href={L('/')} class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">{__('compatibility_method.home')}</a>
       <span class="mx-1.5 text-gray-300 dark:text-slate-600">/</span>
       <a href={L('/compatibility')} class="hover:text-teal-600 dark:hover:text-teal-400 transition-colors">{__('compatibility_method.compatibility')}</a>
       <span class="mx-1.5 text-gray-300 dark:text-slate-600">/</span>
-      <span class="text-gray-700 dark:text-gray-300">{title}</span>
+      <span class="text-gray-700 dark:text-gray-300">{displayTitle}</span>
     </div>
   </div>
 
@@ -81,7 +95,7 @@ const body = __(bodyKey);
       <div data-reveal>
         <div class="flex items-center gap-3">
           <Icon name={icon} class="h-6 w-6 text-teal-600 dark:text-teal-400" />
-          <span class="text-sm font-medium text-teal-600 dark:text-teal-400">{title}</span>
+          <span class="text-sm font-medium text-teal-600 dark:text-teal-400">{displayTitle}</span>
         </div>
         <h1
           class="mt-3 text-2xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-3xl"
@@ -125,10 +139,11 @@ const body = __(bodyKey);
       <div data-reveal class="mt-10">
         <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">{__('compatibility_method.quick_lookup')}</h3>
         <div class="flex flex-wrap gap-2">
-          {method === 'interface' && (<><a href={L('/compatibility/interface/threaded-connection')} class="rounded-md border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:border-teal-300 hover:text-teal-600 dark:border-slate-600 dark:text-gray-400 dark:hover:border-teal-700 transition-colors">Threaded</a><a href={L('/compatibility/interface/push-fit')} class="rounded-md border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:border-teal-300 hover:text-teal-600 dark:border-slate-600 dark:text-gray-400 dark:hover:border-teal-700 transition-colors">Push-fit</a><a href={L('/compatibility/interface/flange-mount')} class="rounded-md border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:border-teal-300 hover:text-teal-600 dark:border-slate-600 dark:text-gray-400 dark:hover:border-teal-700 transition-colors">Flange</a><a href={L('/compatibility/interface/hose-barb')} class="rounded-md border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:border-teal-300 hover:text-teal-600 dark:border-slate-600 dark:text-gray-400 dark:hover:border-teal-700 transition-colors">Hose Barb</a></>)}
-          {method === 'dimensions' && (<><a href={L('/compatibility/dimensions/600mm-pad')} class="rounded-md border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:border-teal-300 hover:text-teal-600 dark:border-slate-600 dark:text-gray-400 dark:hover:border-teal-700 transition-colors">600mm Pad</a><a href={L('/compatibility/dimensions/12mm-shaft')} class="rounded-md border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:border-teal-300 hover:text-teal-600 dark:border-slate-600 dark:text-gray-400 dark:hover:border-teal-700 transition-colors">12mm Shaft</a><a href={L('/compatibility/dimensions/10mm-pipe')} class="rounded-md border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:border-teal-300 hover:text-teal-600 dark:border-slate-600 dark:text-gray-400 dark:hover:border-teal-700 transition-colors">10mm Pipe</a><a href={L('/compatibility/dimensions/250mm-wheel')} class="rounded-md border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:border-teal-300 hover:text-teal-600 dark:border-slate-600 dark:text-gray-400 dark:hover:border-teal-700 transition-colors">250mm Wheel</a></>)}
-          {method === 'electrical' && (<><a href={L('/compatibility/electrical/110v-250w-1400rpm')} class="rounded-md border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:border-teal-300 hover:text-teal-600 dark:border-slate-600 dark:text-gray-400 dark:hover:border-teal-700 transition-colors">110V / 250W</a><a href={L('/compatibility/electrical/220v-550w-1400rpm')} class="rounded-md border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:border-teal-300 hover:text-teal-600 dark:border-slate-600 dark:text-gray-400 dark:hover:border-teal-700 transition-colors">220V / 550W</a><a href={L('/compatibility/electrical/220v-750w-1400rpm')} class="rounded-md border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:border-teal-300 hover:text-teal-600 dark:border-slate-600 dark:text-gray-400 dark:hover:border-teal-700 transition-colors">220V / 750W</a></>)}
-          {method === 'cross-reference' && (<><a href={L('/compatibility/cross-reference/pump-seal')} class="rounded-md border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:border-teal-300 hover:text-teal-600 dark:border-slate-600 dark:text-gray-400 dark:hover:border-teal-700 transition-colors">Pump Seal</a><a href={L('/compatibility/cross-reference/motor-capacitor')} class="rounded-md border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:border-teal-300 hover:text-teal-600 dark:border-slate-600 dark:text-gray-400 dark:hover:border-teal-700 transition-colors">Motor Capacitor</a><a href={L('/compatibility/cross-reference/pad-frame')} class="rounded-md border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:border-teal-300 hover:text-teal-600 dark:border-slate-600 dark:text-gray-400 dark:hover:border-teal-700 transition-colors">Pad Frame</a><a href={L('/compatibility/cross-reference/fan-guard')} class="rounded-md border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:border-teal-300 hover:text-teal-600 dark:border-slate-600 dark:text-gray-400 dark:hover:border-teal-700 transition-colors">Fan Guard</a></>)}
+          {validKeys.map((k) => (
+            <a href={L(`/compatibility/${method}/${k}`)} class="rounded-md border border-gray-200 px-3 py-1.5 text-xs font-medium text-gray-600 hover:border-teal-300 hover:text-teal-600 dark:border-slate-600 dark:text-gray-400 dark:hover:border-teal-700 transition-colors">
+              {k.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())}
+            </a>
+          ))}
         </div>
       </div>
     </div>

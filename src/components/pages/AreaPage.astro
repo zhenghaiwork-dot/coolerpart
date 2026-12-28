@@ -53,15 +53,15 @@ const areaHeading = locale === 'en' && englishSeo
   : `${areaName} ${__('product.for_evap_coolers')}`;
 
 const areaMetaTitle = locale === 'es'
-  ? `${areaName}: Repuestos para Enfriadores Evaporativos | EVAPFit`
+  ? `${areaName} | EVAPFit`
   : locale === 'ar'
-    ? `${areaName}: قطع غيار مبرد صحراوي | EVAPFit`
-    : englishSeo?.title || `${areaName} Replacement Parts for Evaporative & Swamp Coolers | EVAPFit`;
+    ? `${areaName} | EVAPFit`
+    : englishSeo?.title || `${areaName} — Cooler Parts | EVAPFit`;
 const areaMetaDescription = locale === 'es'
-  ? `Encuentre ${areaName.toLowerCase()} y piezas de repuesto compatibles para enfriadores evaporativos. Compare medidas, conexiones y especificaciones y solicite precio mayorista.`
+  ? `Encuentre ${areaName.toLowerCase()} compatibles para enfriadores evaporativos. Compare medidas, conexiones y specs y solicite cotización.`
   : locale === 'ar'
-    ? `اعثر على ${areaName} وقطع غيار متوافقة للمبردات الصحراوية. طابق المقاسات والتوصيلات والمواصفات واطلب سعر الجملة.`
-    : englishSeo?.description || `Find compatible ${areaName.toLowerCase()} replacement parts for evaporative and swamp coolers. Compare dimensions, connections and specifications, then request bulk pricing.`;
+    ? `اعثر على ${areaName} متوافقة للمبردات التبخيرية. طابق المقاسات والتوصيلات والمواصفات واطلب عرض سعر.`
+    : englishSeo?.description || `Find compatible ${areaName.toLowerCase()} for evaporative coolers. Compare dimensions, connections and specs, then request bulk pricing.`;
 const areaSeoLead = locale === 'es'
   ? `Busque ${areaName.toLowerCase()} por tipo de conexión, dimensiones clave o especificaciones eléctricas, incluso si no conoce el número de modelo del enfriador.`
   : locale === 'ar'

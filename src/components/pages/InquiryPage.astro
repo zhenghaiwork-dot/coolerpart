@@ -25,6 +25,7 @@ for (const product of allProducts) {
 <Layout
   metadata={{
     title: __('inquiry.page_title'),
+    description: __('inquiry.header_desc'),
     ignoreTitleTemplate: true,
   }}
   locale={locale}
@@ -328,6 +329,19 @@ for (const product of allProducts) {
 
     const t = (window as any).__i18n || {};
 
+    function escapeHtml(value: unknown): string {
+      return String(value ?? '').replace(/[&<>"']/g, (ch) => {
+        switch (ch) {
+          case '&': return '&amp;';
+          case '<': return '&lt;';
+          case '>': return '&gt;';
+          case '"': return '&quot;';
+          case "'": return '&#39;';
+          default: return ch;
+        }
+      });
+    }
+
     function renderBasket() {
       const items = getBasket() as BasketItem[];
       const container = document.getElementById("sidebar-basket-items") as HTMLElement | null;
@@ -361,7 +375,14 @@ for (const product of allProducts) {
         return;
       }
 
-      container.innerHTML = items.map((item) => `
+      container.innerHTML = items.map((item) => {
+        const safeName = escapeHtml(item.name);
+        const safeCat = escapeHtml((t.product_type_names && item.typeSlug && t.product_type_names[item.typeSlug]) || item.category);
+        const safeMoq = escapeHtml(item.moq);
+        const safePrice = escapeHtml(item.priceRange);
+        const safeSlug = escapeHtml(item.slug);
+        const safeRemoveTitle = escapeHtml(t.remove_label || "Remove");
+        return `
         <div class="flex items-start gap-3 px-5 py-3">
           <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-gray-100 dark:bg-slate-700">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none">
@@ -369,25 +390,26 @@ for (const product of allProducts) {
             </svg>
           </div>
           <div class="flex-1 min-w-0">
-            <p class="text-sm font-medium text-gray-900 dark:text-white truncate">${item.name}</p>
-            <p class="text-xs text-muted truncate">${(t.product_type_names && item.typeSlug && t.product_type_names[item.typeSlug]) || item.category}</p>
+            <p class="text-sm font-medium text-gray-900 dark:text-white truncate">${safeName}</p>
+            <p class="text-xs text-muted truncate">${safeCat}</p>
             <div class="mt-1 flex items-center gap-2 text-xs text-muted">
-              <span>${item.moq}</span>
-              ${item.priceRange ? `<span>·</span><span>${item.priceRange}</span>` : ''}
+              <span>${safeMoq}</span>
+              ${item.priceRange ? `<span>·</span><span>${safePrice}</span>` : ''}
             </div>
           </div>
           <button
             class="remove-item-btn flex-shrink-0 rounded-lg p-1.5 text-gray-400 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-900/20"
-            data-slug="${item.slug}"
-            data-name="${item.name}"
-            title="${t.remove_label || "Remove"}"
+            data-slug="${safeSlug}"
+            data-name="${safeName}"
+            title="${safeRemoveTitle}"
           >
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none">
               <path stroke="none" d="M0 0h24v24H0z"/><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" fill="none"/>
             </svg>
           </button>
         </div>
-      `).join("");
+      `;
+      }).join("");
 
       if (footer) footer.classList.remove("hidden");
 

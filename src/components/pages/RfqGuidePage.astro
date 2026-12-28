@@ -12,7 +12,7 @@ const __ = useTranslations(locale);
 const L = (path: string) => localeLink(path, locale);
 ---
 
-<Layout metadata={{ title: __('rfq_guide.title'), ignoreTitleTemplate: true }} locale={locale}>
+<Layout metadata={{ title: __('rfq_guide.title'), description: __('rfq_guide.desc'), ignoreTitleTemplate: true }} locale={locale}>
   <section class="bg-slate-950 text-white">
     <div class="mx-auto max-w-3xl px-6 py-14 lg:py-18 text-center">
       <p class="text-sm font-medium text-teal-400">{__('rfq_guide.subtitle')}</p>

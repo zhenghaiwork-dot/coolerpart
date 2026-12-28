@@ -17,7 +17,7 @@ pnpm-debug.log*
 .env.production
 
 # private inquiry storage (must be backed up outside Git)
-data/
+/data/
 
 # macOS-specific files
 .DS_Store
