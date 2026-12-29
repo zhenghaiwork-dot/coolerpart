@@ -152,9 +152,8 @@
   padding: 0 0 env(safe-area-inset-bottom, 0px);
 }
 
-.dropdown:focus .dropdown-menu,
-.dropdown:focus-within .dropdown-menu,
-.dropdown:hover .dropdown-menu {
+.dropdown[data-open='true'] > .dropdown-menu,
+.dropdown:hover > .dropdown-menu {
   display: block;
 }
 

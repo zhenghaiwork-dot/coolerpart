@@ -581,11 +581,19 @@ for (const product of allProducts) {
       toastTimer = setTimeout(() => toast.classList.add("hidden"), 3000);
     }
 
-    document.addEventListener("astro:page-load", renderBasket);
+    const runWhenReady = (fn: () => void) => {
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", fn, { once: true });
+      } else {
+        fn();
+      }
+    };
+
+    runWhenReady(renderBasket);
     window.addEventListener("inquiry-basket:update", renderBasket);
     window.addEventListener("pageshow", (e) => { if (e.persisted) renderBasket(); });
 
-    document.addEventListener("astro:page-load", () => {
+    runWhenReady(() => {
       const productNameInput = document.getElementById("product_name") as HTMLInputElement | null;
       if (productNameInput) {
         productNameInput.addEventListener("input", () => {
@@ -594,7 +602,7 @@ for (const product of allProducts) {
       }
     });
 
-    document.addEventListener('astro:page-load', () => {
+    runWhenReady(() => {
     if (new URLSearchParams(location.search).get('success') === '1') {
       try {
         const submitted = sessionStorage.getItem('evapfit-submitted');
@@ -715,7 +723,7 @@ for (const product of allProducts) {
   </script>
 
   <script>
-    document.addEventListener('astro:page-load', () => {
+    const initInquirySubmit = () => {
       const form = document.getElementById("inquiry-form") as HTMLFormElement | null;
       if (!form) return;
 
@@ -806,6 +814,11 @@ for (const product of allProducts) {
           section.innerHTML = '<div class="mx-auto max-w-2xl px-4 py-20 text-center"><div class="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[#EAF2FA] dark:bg-sky-900/30"><svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#0B5FA5]" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"><path d="M5 12l5 5l10-10"/></svg></div><h2 class="text-2xl font-bold text-[#1B2430] dark:text-white mb-3">' + ((window.__i18n as any)?.success_title || "Inquiry Submitted") + '</h2><p class="text-[#4E5D6C] dark:text-slate-300 mb-6">' + ((window.__i18n as any)?.success_msg || "Thank you.") + '</p><div class="flex flex-wrap justify-center gap-3"><a href="' + homeHref + '" class="inline-flex h-10 items-center gap-2 rounded-[4px] bg-[#1B2430] px-5 text-sm font-semibold text-white hover:bg-[#121820]">' + ((window.__i18n as any)?.back_home || "Back to Home") + '</a><a href="' + catHref + '" class="inline-flex h-10 items-center gap-2 rounded-[4px] border border-[#BCC5CF] bg-white px-5 text-sm font-semibold text-[#1B2430] hover:bg-[#F5F7F9]">' + catLabel + '</a></div></div>';
         }
       }
-    });
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initInquirySubmit, { once: true });
+    } else {
+      initInquirySubmit();
+    }
   </script>
 </Layout>

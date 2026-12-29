@@ -11,8 +11,7 @@ import Analytics from '~/components/common/Analytics.astro';
 import BasicScripts from '~/components/common/BasicScripts.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 
-// Comment the line below to disable View Transitions
-import { ClientRouter } from 'astro:transitions';
+// ClientRouter disabled so static catalog pages navigate natively with zero View Transition stalls or CSP data: errors.
 
 import type { MetaData as MetaDataType } from '~/types';
 import { getDirection, getLangAttribute, supportedLocales, defaultLang, localePath, siteUrl } from '~/i18n/utils';
@@ -50,8 +49,7 @@ const baseSiteUrl = siteUrl(Astro.site);
     })}
     <link rel="alternate" hreflang="x-default" href={`${baseSiteUrl}${Astro.url.pathname.replace(/^\/(ar|es)\//, '/').replace(/^\/(ar|es)$/, '/')}`} />
 
-    <!-- Comment the line below to disable View Transitions -->
-    <ClientRouter fallback="swap" />
+    <!-- View Transitions intentionally disabled for fast, reliable static MPA navigation -->
   </head>
 
   <body class="antialiased text-default bg-page tracking-tight">

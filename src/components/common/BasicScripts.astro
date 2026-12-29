@@ -38,18 +38,22 @@ import { UI } from 'astrowind:config';
     }
   }
 
-  const onLoad = function () {
-    let lastKnownScrollPosition = window.scrollY;
-    let ticking = true;
+  let listenersBound = false;
 
-    attachEvent('#header nav', 'click', function () {
+  const onLoad = function () {
+    if (listenersBound) return;
+    listenersBound = true;
+
+    let lastKnownScrollPosition = window.scrollY;
+    let ticking = false;
+
+    attachEvent('#header nav', 'click', function (e) {
+      if (window.innerWidth >= 768) return;
+      if (!(e.target instanceof Element) || !e.target.closest('a')) return;
       document.querySelector('[data-aw-toggle-menu]')?.classList.remove('expanded');
       document.body.classList.remove('overflow-hidden');
-      document.getElementById('header')?.classList.remove('h-screen');
-      document.getElementById('header')?.classList.remove('expanded');
-      document.getElementById('header')?.classList.remove('bg-page');
+      document.getElementById('header')?.classList.remove('h-screen', 'expanded', 'bg-page');
       document.querySelector('#header nav')?.classList.add('hidden');
-      document.querySelector('#header > div > div:last-child')?.classList.add('hidden');
     });
 
     attachEvent('[data-aw-toggle-menu]', 'click', function (_, elem) {
@@ -59,7 +63,6 @@ import { UI } from 'astrowind:config';
       document.getElementById('header')?.classList.toggle('expanded');
       document.getElementById('header')?.classList.toggle('bg-page');
       document.querySelector('#header nav')?.classList.toggle('hidden');
-      document.querySelector('#header > div > div:last-child')?.classList.toggle('hidden');
     });
 
     attachEvent('[data-aw-toggle-color-scheme]', 'click', function () {
@@ -110,11 +113,8 @@ import { UI } from 'astrowind:config';
     screenSize.addEventListener('change', function () {
       document.querySelector('[data-aw-toggle-menu]')?.classList.remove('expanded');
       document.body.classList.remove('overflow-hidden');
-      document.getElementById('header')?.classList.remove('h-screen');
-      document.getElementById('header')?.classList.remove('expanded');
-      document.getElementById('header')?.classList.remove('bg-page');
+      document.getElementById('header')?.classList.remove('h-screen', 'expanded', 'bg-page');
       document.querySelector('#header nav')?.classList.add('hidden');
-      document.querySelector('#header > div > div:last-child')?.classList.add('hidden');
     });
 
     function applyHeaderStylesOnScroll() {
@@ -152,14 +152,12 @@ import { UI } from 'astrowind:config';
     document.querySelector('#header nav')?.classList.add('hidden');
   };
 
-  window.onload = onLoad;
-  window.onpageshow = onPageShow;
-
-  document.addEventListener('astro:after-swap', () => {
-    initTheme();
-    onLoad();
-    onPageShow();
-  });
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', onLoad, { once: true });
+    } else {
+      onLoad();
+    }
+    window.onpageshow = onPageShow;
 
   }
 </script>
@@ -190,6 +188,7 @@ import { UI } from 'astrowind:config';
       ];
 
       this.elements = Array.from(document.querySelectorAll(selectors.join(',')));
+      if (!this.elements.length) return;
 
       const getThreshold = (element) => {
         if (element.classList.contains('intersect-full')) return 0.99;

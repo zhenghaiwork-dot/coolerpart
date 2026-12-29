@@ -691,7 +691,7 @@ const metadata = {
 </Layout>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
+  const initHomeRfq = () => {
     const form = document.querySelector<HTMLFormElement>('#home-rfq');
     if (!form) return;
     form.addEventListener('submit', (event) => {
@@ -707,5 +707,10 @@ const metadata = {
         form.append(error);
       }
     });
-  });
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initHomeRfq, { once: true });
+  } else {
+    initHomeRfq();
+  }
 </script>

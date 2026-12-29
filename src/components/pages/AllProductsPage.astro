@@ -107,7 +107,7 @@ const universalCount = enrichedProducts.filter((e) => e.isUniversal).length;
       name: __('all_products.all_parts'),
       description: __('all_products.desc'),
       url: L('/collections'),
-      items: systemFacets.map(({ value, label }) => ({ name: label, url: L('/' + value) })),
+      items: systemFacets.map(({ value, label }) => ({ name: label, url: L('/collections/' + value) })),
     }}
   />
   <!-- Compact industrial header strip -->
@@ -1120,5 +1120,9 @@ const universalCount = enrichedProducts.filter((e) => e.isUniversal).length;
     gridBtn?.addEventListener('click', () => setView('grid'));
   }
   }
-  document.addEventListener('astro:page-load', initCatalog);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCatalog, { once: true });
+  } else {
+    initCatalog();
+  }
 </script>
