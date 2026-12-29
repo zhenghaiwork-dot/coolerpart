@@ -1,0 +1,588 @@
+---
+import { Icon } from 'astro-icon/components';
+import {
+  BELT_SECTIONS,
+  V_BELT_TOOL_COPY,
+  V_BELT_TOOL_PATH,
+} from '~/data/v-belt-tool';
+import { localeLink, type Locale } from '~/i18n/utils';
+
+interface Props {
+  locale: Locale;
+  compact?: boolean;
+}
+
+const { locale, compact = false } = Astro.props;
+const c = V_BELT_TOOL_COPY[locale];
+const L = (path: string) => localeLink(path, locale);
+const forwardArrow = locale === 'ar' ? 'tabler:arrow-left' : 'tabler:arrow-right';
+const pfx = compact ? 'vb-e' : 'vb-p';
+
+const pulleyRefs = [
+  { href: L('/products/blower-pulley-a-60mm-2a-14mm'), label: 'Blower Pulley 2A · 60 mm OD / 14 mm Bore' },
+  { href: L('/products/motor-pulley-60-2a-16'), label: 'Motor Pulley 60-2A-16 · 60 mm OD / 16 mm Bore' },
+  { href: L('/products/motor-pulley-80-2a-24'), label: 'Motor Pulley 2A · 80 mm OD / 24 mm Bore' },
+];
+
+const clientPayload = {
+  locale,
+  inquiryUrl: L('/inquiry'),
+  findPartUrl: L('/find-a-part'),
+  beltRefHref: L('/products/v-belt-a-type-classic'),
+  sections: Object.fromEntries(
+    Object.entries(BELT_SECTIONS).map(([k, v]) => [
+      k,
+      {
+        id: v.id,
+        label: v.label,
+        ldOffset: v.ldOffset,
+        laOffset: v.laOffset,
+        supportsUsCode: v.supportsUsCode,
+        mapsToClassicA: v.mapsToClassicA,
+        note: v.note[locale],
+      },
+    ])
+  ),
+  copy: {
+    ambiguousPrompt: c.ambiguousPrompt,
+    ambiguous4LPick: c.ambiguous4LPick,
+    colMetric: c.colMetric,
+    colMm: c.colMm,
+    colInch: c.colInch,
+    rowLi: c.rowLi,
+    rowLd: c.rowLd,
+    rowLa: c.rowLa,
+    rowUsA: c.rowUsA,
+    rowUs4L: c.rowUs4L,
+    inputEcho: c.inputEcho,
+    emptyResult: c.emptyResult,
+    needBasis: c.needBasis,
+    refBeltLabel: c.refBeltLabel,
+    refBeltNoteA: c.refBeltNoteA,
+    refBeltNoteAX: c.refBeltNoteAX,
+    refBeltNote4L: c.refBeltNote4L,
+    refNonAMsg: c.refNonAMsg,
+    copyCta: c.copyCta,
+    copiedCta: c.copiedCta,
+    findPartCta: c.findPartCta,
+    specHeader: c.specHeader,
+    specMarking: c.specMarking,
+    specSection: c.specSection,
+    specMeasured: c.specMeasured,
+    specStretched: c.specStretched,
+    specConverted: c.specConverted,
+    specSymptom: c.specSymptom,
+    specQty: c.specQty,
+    specNotes: c.specNotes,
+    specDisclaimer: c.specDisclaimer,
+  },
+};
+---
+
+<div
+  class={`vbelt-tool rounded-[8px] border border-[#DCE2E8] bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] dark:border-slate-700 dark:bg-[#161E27] ${compact ? 'p-5 sm:p-6' : 'p-5 sm:p-8'}`}
+  data-belt-tool
+>
+  <script is:inline type="application/json" data-belt-tool-config set:html={JSON.stringify(clientPayload)} />
+
+  {compact && (
+    <div class="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-[#E2E7EC] pb-4 dark:border-slate-700">
+      <div class="max-w-2xl">
+        <p class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#0B5FA5] dark:text-[#55A9F0]">
+          <Icon name="tabler:refresh" class="h-4 w-4" />
+          <span>{c.kicker}</span>
+        </p>
+        <h2 class="mt-1 text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white">{c.title}</h2>
+      </div>
+      <a
+        href={L(V_BELT_TOOL_PATH)}
+        class="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-[#BCC5CF] bg-white px-3.5 text-xs font-semibold text-[#1B2430] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+      >
+        <span>{c.openFullTool}</span>
+        <Icon name={forwardArrow} class="h-3.5 w-3.5" />
+      </a>
+    </div>
+  )}
+
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+    <div class="min-w-0 space-y-6">
+      <!-- Mode selector -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-2" role="tablist">
+          {[
+            { value: 'mark', label: c.modeMark },
+            { value: 'measure', label: c.modeMeasure },
+            { value: 'missing', label: c.modeMissing },
+          ].map((m, i) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-vb-mode={m.value}
+              class={`h-9 rounded-[4px] border px-3.5 text-xs font-semibold transition-colors ${i === 0 ? 'border-[#0B5FA5] bg-[#0B5FA5] text-white' : 'border-[#BCC5CF] bg-white text-[#1B2430] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100'}`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+        <button type="button" data-vb-reset class="text-xs font-semibold text-[#0B5FA5] hover:underline dark:text-[#55A9F0]">{c.resetBtn}</button>
+      </div>
+
+      <!-- Mode A: Marking -->
+      <div class="space-y-4" data-vb-panel="mark">
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-mark`}>{c.markLabel}</label>
+          <input
+            id={`${pfx}-mark`}
+            type="text"
+            dir="ltr"
+            data-bf="marking"
+            placeholder={c.markPlaceholder}
+            class="h-11 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-3 text-base font-semibold tracking-wide text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+          />
+          <div class="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-[#6B7785] dark:text-slate-400">
+            <span>{c.markExamples}</span>
+            {['A700Li', 'A730Ld', 'A46', '4L480', 'B1200Li', 'SPZ1000'].map((ex) => (
+              <button type="button" data-vb-example={ex} class="rounded-[3px] border border-[#DCE2E8] bg-[#F5F7F9] px-2 py-0.5 font-mono text-[#1B2430] hover:border-[#0B5FA5] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200">{ex}</button>
+            ))}
+          </div>
+          <p class="mt-1.5 text-[11px] text-[#6B7785] dark:text-slate-400">{c.parseHint}</p>
+        </div>
+
+        <div class="hidden rounded-[4px] border-s-4 border-[#B45309] bg-[#FFFBEB] p-3 text-xs text-[#78350F] dark:bg-amber-950/40 dark:text-amber-200" data-vb-ambig></div>
+
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-sec`}>{c.sectionLabel}</label>
+            <select id={`${pfx}-sec`} data-bf="section" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white">
+              {Object.values(BELT_SECTIONS).map((s) => (
+                <option value={s.id}>{s.label}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-basis`}>{c.basisLabel}</label>
+            <select id={`${pfx}-basis`} data-bf="basis" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white">
+              <option value="">{c.basisUnsure}</option>
+              <option value="Li">{c.basisLi}</option>
+              <option value="Ld">{c.basisLd}</option>
+              <option value="La">{c.basisLa}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode B: Measure worn-off belt -->
+      <div class="hidden space-y-4" data-vb-panel="measure">
+        <div class="grid gap-3 sm:grid-cols-[1fr_110px_1fr]">
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-mlen`}>{c.measureLengthLabel}</label>
+            <input id={`${pfx}-mlen`} type="number" min="0" step="0.1" dir="ltr" data-bf="measLen" placeholder={c.measureLengthPlaceholder} class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm tabular-nums text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-munit`}>{c.measureUnitLabel}</label>
+            <select id={`${pfx}-munit`} data-bf="measUnit" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white">
+              <option value="mm">mm</option>
+              <option value="inch">inch</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-msec`}>{c.sectionLabel}</label>
+            <select id={`${pfx}-msec`} data-bf="measSection" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white">
+              {Object.values(BELT_SECTIONS).map((s) => (
+                <option value={s.id}>{s.label}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="space-y-2">
+          <legend class="text-xs font-semibold text-[#3F4D5A] dark:text-slate-300">{c.measureBasisLabel}</legend>
+          <div class="grid gap-2 sm:grid-cols-3">
+            {[
+              { value: 'La', label: c.measureOutside },
+              { value: 'Li', label: c.measureInside },
+              { value: '', label: c.measureUnsure },
+            ].map((o) => (
+              <label class="flex cursor-pointer items-center gap-2 rounded-[4px] border border-[#DCE2E8] bg-[#F8FAFC] px-3 py-2 text-xs has-[:checked]:border-[#0B5FA5] has-[:checked]:bg-[#EAF2FA] dark:border-slate-700 dark:bg-slate-800/70">
+                <input type="radio" name={`m-basis-${pfx}`} value={o.value} class="h-3.5 w-3.5 accent-[#0B5FA5]" data-bf-mbasis />
+                <span>{o.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <label class="flex cursor-pointer items-start gap-2 rounded-[4px] border border-[#DCE2E8] bg-[#FFFBEB] p-3 text-xs text-[#78350F] dark:border-amber-800 dark:bg-amber-950/35 dark:text-amber-200">
+          <input type="checkbox" data-bf="stretched" class="mt-0.5 h-4 w-4 shrink-0 accent-[#B45309]" />
+          <span>
+            <strong class="block">{c.stretchedLabel}</strong>
+            <span class="mt-0.5 block">{c.stretchedNote}</span>
+          </span>
+        </label>
+      </div>
+
+      <!-- Mode C: Missing -->
+      <div class="hidden rounded-[4px] border border-[#DCE2E8] bg-[#F8FAFC] p-4 dark:border-slate-700 dark:bg-slate-800/50" data-vb-panel="missing">
+        <h3 class="text-sm font-bold text-[#1B2430] dark:text-white">{c.missingTitle}</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-[#4E5D6C] dark:text-slate-300">{c.missingBody}</p>
+        <a href={L('/find-a-part')} class="mt-3 inline-flex h-9 items-center gap-1.5 rounded-[4px] bg-[#1B2430] px-4 text-xs font-semibold text-white hover:bg-[#121820] dark:bg-[#0B5FA5]">
+          <Icon name="tabler:search" class="h-3.5 w-3.5" />
+          <span>{c.missingCta}</span>
+        </a>
+      </div>
+
+      <!-- Shared Symptom + Qty + Notes -->
+      <div class="space-y-4 border-t border-[#E2E7EC] pt-5 dark:border-slate-700" data-vb-shared>
+        <label class="flex cursor-pointer items-center gap-2 text-xs font-semibold text-[#1B2430] dark:text-slate-200">
+          <input type="checkbox" data-bf="symptom" class="h-4 w-4 accent-[#0B5FA5]" />
+          <span>{c.symptomLabel}</span>
+        </label>
+        <div class="hidden rounded-[4px] border border-[#DCE2E8] bg-[#F5F7F9] p-3.5 text-xs dark:border-slate-700 dark:bg-[#141C25]" data-vb-bearing-box>
+          <p class="font-bold text-[#1B2430] dark:text-white">{c.symptomLinksTitle}</p>
+          <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 font-semibold text-[#0B5FA5] dark:text-[#7CC0F5]">
+            <a href={L('/collections/bearings-shafts')} class="hover:underline">· {c.symptomBearingsCol}</a>
+            <a href={L('/blog/ucp204-12-vs-ucp204-6204rs-2rz-bearings')} class="hover:underline">· {c.symptomBearingsBlog}</a>
+            <a href={L('/products/ball-bearing-6200-2rs')} class="hover:underline" dir="ltr">· 6200-2RS</a>
+            <a href={L('/products/ball-bearing-6204rs')} class="hover:underline" dir="ltr">· 6204RS</a>
+            <a href={L('/products/ball-bearing-6204-2rz')} class="hover:underline" dir="ltr">· 6204-2RZ</a>
+          </div>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-[120px_1fr]">
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-qty`}>{c.qtyLabel}</label>
+            <input id={`${pfx}-qty`} type="number" min="1" step="1" value="1" dir="ltr" data-bf="qty" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm tabular-nums text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-notes`}>{c.notesLabel}</label>
+            <input id={`${pfx}-notes`} type="text" data-bf="notes" placeholder={c.notesPlaceholder} class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Output table -->
+      <div class="space-y-3 border-t border-[#E2E7EC] pt-5 dark:border-slate-700" data-vb-results-wrap>
+        <div>
+          <h3 class="text-sm font-bold text-[#1B2430] dark:text-white">{c.resultsTitle}</h3>
+          <p class="mt-0.5 text-xs text-[#4E5D6C] dark:text-slate-400">{c.resultsNote}</p>
+        </div>
+        <div data-vb-results aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="lg:sticky lg:top-20 space-y-4">
+      <div class="rounded-[8px] border border-[#1B2430] bg-[#1B2430] p-5 text-white dark:border-slate-600 dark:bg-[#0E141B]">
+        <h3 class="text-sm font-bold uppercase tracking-wide text-[#7CC0F5]">{c.summaryTitle}</h3>
+        <div class="mt-3 space-y-2 text-xs text-slate-200" data-vb-summary aria-live="polite"></div>
+        <div class="mt-4 space-y-2.5">
+          <button type="button" data-vb-submit class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-[#0B5FA5] px-4 text-sm font-semibold text-white hover:bg-[#084D85]">
+            <Icon name="tabler:send" class="h-4 w-4 shrink-0" />
+            <span>{c.primaryCta}</span>
+          </button>
+          <button type="button" data-vb-copy class="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-[4px] border border-white/25 bg-white/5 px-4 text-xs font-semibold text-white hover:bg-white/15">
+            <Icon name="tabler:copy" class="h-3.5 w-3.5 shrink-0" />
+            <span data-vb-copy-label>{c.copyCta}</span>
+          </button>
+        </div>
+        <p class="mt-3 text-[11px] leading-relaxed text-slate-400">{c.summaryNote}</p>
+      </div>
+
+      <div class="rounded-[8px] border border-[#DCE2E8] bg-[#F8FAFC] p-4 dark:border-slate-700 dark:bg-[#141C25]">
+        <h3 class="text-xs font-bold uppercase tracking-wide text-[#1B2430] dark:text-slate-200">{c.refPulleysTitle}</h3>
+        <p class="mt-1 text-[11px] text-[#6B7785] dark:text-slate-400">{c.refPulleysNote}</p>
+        <ul class="mt-2.5 space-y-1.5 text-xs font-semibold text-[#0B5FA5] dark:text-[#7CC0F5]">
+          {pulleyRefs.map((p) => (
+            <li><a href={p.href} class="hover:underline">· {p.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+  interface SecSpec { id: string; label: string; ldOffset: number; laOffset: number; supportsUsCode: boolean; mapsToClassicA: boolean; note: string; }
+  interface Cfg { locale: string; inquiryUrl: string; findPartUrl: string; beltRefHref: string; sections: Record<string, SecSpec>; copy: Record<string, any>; }
+  const MM_PER_IN = 25.4;
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  function parseMarking(raw: string): { section?: string; basis?: 'Li' | 'Ld' | 'La'; valueMm?: number; warning?: 'ambig' | '4l2digit'; echo: string } {
+    const s = raw.trim().toUpperCase().replace(/\s+/g, '');
+    if (!s) return { echo: '' };
+
+    // US 4L code: 4L480 = 48.0" La, 4L42 = 42" La
+    const m4l = s.match(/^4L(\d+(?:\.\d+)?)$/);
+    if (m4l) {
+      const digits = m4l[1];
+      const hasDot = digits.includes('.');
+      const num = parseFloat(digits);
+      if (hasDot) return { section: '4L', basis: 'La', valueMm: num * MM_PER_IN, echo: s };
+      if (digits.length === 2) return { section: '4L', basis: 'La', valueMm: num * MM_PER_IN, warning: '4l2digit', echo: s };
+      return { section: '4L', basis: 'La', valueMm: (num / 10) * MM_PER_IN, echo: s };
+    }
+
+    // Metric explicit suffix: A700Li, B1200Ld, Z600La, AX750Li, SPZ1000Ld, SPA1250La
+    const mMet = s.match(/^(SPZ|SPA|AX|A|B|Z)(\d+(?:\.\d+)?)(LI|LD|LA)$/);
+    if (mMet) {
+      const suf = mMet[3] === 'LI' ? 'Li' : mMet[3] === 'LD' ? 'Ld' : 'La';
+      return { section: mMet[1], basis: suf, valueMm: parseFloat(mMet[2]), echo: s };
+    }
+
+    // US A / AX / B / Z without suffix: small number (<160) -> inches (A46 = 46" Li); larger -> mm ambiguous
+    const mNoSuf = s.match(/^(SPZ|SPA|AX|A|B|Z)(\d+(?:\.\d+)?)$/);
+    if (mNoSuf) {
+      const sec = mNoSuf[1];
+      const num = parseFloat(mNoSuf[2]);
+      if ((sec === 'A' || sec === 'AX') && num > 0 && num < 160) {
+        return { section: sec, basis: 'Li', valueMm: num * MM_PER_IN, echo: s };
+      }
+      if ((sec === 'SPZ' || sec === 'SPA') && num >= 200) {
+        return { section: sec, basis: 'Ld', valueMm: num, warning: 'ambig', echo: s };
+      }
+      return { section: sec, valueMm: num, warning: 'ambig', echo: s };
+    }
+
+    // Plain number -> ambiguous baseline
+    const mNum = s.match(/^(\d+(?:\.\d+)?)$/);
+    if (mNum) {
+      return { valueMm: parseFloat(mNum[1]), warning: 'ambig', echo: s };
+    }
+
+    return { warning: 'ambig', echo: s };
+  }
+
+  function initBeltTool(root: HTMLElement) {
+    if (root.dataset.initialized === 'true') return;
+    root.dataset.initialized = 'true';
+    const cfg = JSON.parse(root.querySelector<HTMLScriptElement>('[data-belt-tool-config]')?.textContent || '{}') as Cfg;
+    const t = cfg.copy;
+
+    const modeBtns = root.querySelectorAll<HTMLButtonElement>('[data-vb-mode]');
+    const panels = root.querySelectorAll<HTMLElement>('[data-vb-panel]');
+    const sharedBox = root.querySelector<HTMLElement>('[data-vb-shared]')!;
+    const resultsWrap = root.querySelector<HTMLElement>('[data-vb-results-wrap]')!;
+    const resultsHost = root.querySelector<HTMLElement>('[data-vb-results]')!;
+    const summaryHost = root.querySelector<HTMLElement>('[data-vb-summary]')!;
+    const ambigBox = root.querySelector<HTMLElement>('[data-vb-ambig]')!;
+    const bearingBox = root.querySelector<HTMLElement>('[data-vb-bearing-box]')!;
+    const submitBtn = root.querySelector<HTMLButtonElement>('[data-vb-submit]')!;
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-vb-copy]')!;
+    const copyLabel = root.querySelector<HTMLElement>('[data-vb-copy-label]')!;
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-vb-reset]')!;
+
+    const fMark = root.querySelector<HTMLInputElement>('[data-bf="marking"]')!;
+    const fSec = root.querySelector<HTMLSelectElement>('[data-bf="section"]')!;
+    const fBasis = root.querySelector<HTMLSelectElement>('[data-bf="basis"]')!;
+    const fMLen = root.querySelector<HTMLInputElement>('[data-bf="measLen"]')!;
+    const fMUnit = root.querySelector<HTMLSelectElement>('[data-bf="measUnit"]')!;
+    const fMSec = root.querySelector<HTMLSelectElement>('[data-bf="measSection"]')!;
+    const mBasisRadios = root.querySelectorAll<HTMLInputElement>('[data-bf-mbasis]');
+    const fStretched = root.querySelector<HTMLInputElement>('[data-bf="stretched"]')!;
+    const fSymptom = root.querySelector<HTMLInputElement>('[data-bf="symptom"]')!;
+    const fQty = root.querySelector<HTMLInputElement>('[data-bf="qty"]')!;
+    const fNotes = root.querySelector<HTMLInputElement>('[data-bf="notes"]')!;
+
+    let mode: 'mark' | 'measure' | 'missing' = 'mark';
+
+    function setMode(next: 'mark' | 'measure' | 'missing') {
+      mode = next;
+      modeBtns.forEach((b) => {
+        const active = b.dataset.vbMode === next;
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+        b.className = active
+          ? 'h-9 rounded-[4px] border border-[#0B5FA5] bg-[#0B5FA5] px-3.5 text-xs font-semibold text-white'
+          : 'h-9 rounded-[4px] border border-[#BCC5CF] bg-white px-3.5 text-xs font-semibold text-[#1B2430] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100';
+      });
+      panels.forEach((p) => p.classList.toggle('hidden', p.dataset.vbPanel !== next));
+      sharedBox.classList.toggle('hidden', next === 'missing');
+      resultsWrap.classList.toggle('hidden', next === 'missing');
+      update();
+    }
+
+    function getMBasis(): string {
+      for (const r of mBasisRadios) if (r.checked) return r.value;
+      return '';
+    }
+
+    function compute() {
+      if (mode === 'missing') return null;
+      if (mode === 'mark') {
+        const parsed = parseMarking(fMark.value);
+        const secId = fSec.value;
+        const spec = cfg.sections[secId];
+        const basis = fBasis.value;
+        const valMm = parsed.valueMm;
+        if (!fMark.value.trim()) return { empty: true, spec, warning: undefined, echo: '' };
+        if (!valMm || !Number.isFinite(valMm) || valMm <= 0) return { needBasis: true, spec, warning: parsed.warning, echo: parsed.echo };
+        if (!basis) return { needBasis: true, spec, warning: parsed.warning || 'ambig', echo: parsed.echo };
+        const li = basis === 'Li' ? valMm : basis === 'Ld' ? valMm - spec.ldOffset : valMm - spec.laOffset;
+        return { li, ld: li + spec.ldOffset, la: li + spec.laOffset, spec, basis, echo: parsed.echo, warning: parsed.warning };
+      }
+      // measure mode
+      const raw = parseFloat(fMLen.value);
+      const spec = cfg.sections[fMSec.value];
+      const basis = getMBasis();
+      if (!Number.isFinite(raw) || raw <= 0) return { empty: true, spec, echo: '' };
+      if (!basis) return { needBasis: true, spec, echo: `${raw} ${fMUnit.value}` };
+      const valMm = fMUnit.value === 'inch' ? raw * MM_PER_IN : raw;
+      const li = basis === 'Li' ? valMm : valMm - spec.laOffset;
+      return { li, ld: li + spec.ldOffset, la: li + spec.laOffset, spec, basis, echo: `${raw} ${fMUnit.value} (${basis})` };
+    }
+
+    function fmtRow(c: NonNullable<ReturnType<typeof compute>>): string {
+      if (!('li' in c) || c.li === undefined) return '';
+      const liIn = c.li / MM_PER_IN;
+      const ldIn = c.ld / MM_PER_IN;
+      const laIn = c.la / MM_PER_IN;
+      const usA = c.spec.supportsUsCode ? `A${Math.round(liIn)}` : '—';
+      const us4L = c.spec.supportsUsCode ? `4L${Math.round(laIn * 10)}` : '—';
+      return `Li ≈ ${c.li.toFixed(0)} mm (${liIn.toFixed(1)}″) | Ld ≈ ${c.ld.toFixed(0)} mm (${ldIn.toFixed(1)}″) | La ≈ ${c.la.toFixed(0)} mm (${laIn.toFixed(1)}″)` +
+        (c.spec.supportsUsCode ? ` | US ref: ${usA} / ${us4L}` : '');
+    }
+
+    function buildSpec(): string {
+      const c = compute();
+      const qty = Math.max(1, parseInt(fQty.value || '1', 10) || 1);
+      const lines = [t.specHeader];
+      if (mode === 'mark' && fMark.value.trim()) lines.push(`${t.specMarking}: ${fMark.value.trim()}`);
+      if (c && c.spec) lines.push(`${t.specSection}: ${c.spec.label}`);
+      if (mode === 'measure' && fMLen.value.trim()) lines.push(`${t.specMeasured}: ${fMLen.value.trim()} ${fMUnit.value} (${getMBasis() || 'basis unspecified'})`);
+      if (mode === 'measure' && fStretched.checked) lines.push(`${t.specStretched}: Yes (measured value retained verbatim)`);
+      if (c && 'li' in c && c.li !== undefined) lines.push(`${t.specConverted}: ${fmtRow(c)}`);
+      if (fSymptom.checked) lines.push(`${t.specSymptom}: Yes — check pulley alignment & bearings`);
+      lines.push(`${t.specQty}: ${qty} pcs`);
+      if (fNotes.value.trim()) lines.push(`${t.specNotes}: ${fNotes.value.trim()}`);
+      lines.push(t.specDisclaimer);
+      return lines.join('\n');
+    }
+
+    function syncFromMarking() {
+      const parsed = parseMarking(fMark.value);
+      if (parsed.section && cfg.sections[parsed.section]) fSec.value = parsed.section;
+      if (parsed.basis) fBasis.value = parsed.basis;
+      else if (parsed.warning === 'ambig' && fMark.value.trim()) fBasis.value = '';
+      update();
+    }
+
+    function update() {
+      bearingBox.classList.toggle('hidden', !fSymptom.checked);
+      const c = compute();
+
+      if (mode === 'mark') {
+        const w = c?.warning;
+        if (w === '4l2digit') {
+          ambigBox.textContent = t.ambiguous4LPick;
+          ambigBox.classList.remove('hidden');
+        } else if (w === 'ambig') {
+          ambigBox.textContent = t.ambiguousPrompt;
+          ambigBox.classList.remove('hidden');
+        } else {
+          ambigBox.classList.add('hidden');
+        }
+      }
+
+      // Sidebar summary
+      const sLines: string[] = [];
+      if (c?.spec) sLines.push(`<div><span class="text-slate-400">${esc(t.specSection)}:</span> <strong>${esc(c.spec.label)}</strong></div>`);
+      if (c?.echo) sLines.push(`<div><span class="text-slate-400">${esc(t.inputEcho)}</span> <strong dir="ltr">${esc(c.echo)}</strong></div>`);
+      if (c && 'li' in c && c.li !== undefined) {
+        sLines.push(`<div><span class="text-slate-400">Li / Ld / La:</span> <strong dir="ltr">${c.li.toFixed(0)} / ${c.ld.toFixed(0)} / ${c.la.toFixed(0)} mm</strong></div>`);
+      }
+      sLines.push(`<div><span class="text-slate-400">${esc(t.specQty)}:</span> <strong dir="ltr">${Math.max(1, parseInt(fQty.value || '1', 10) || 1)} pcs</strong></div>`);
+      summaryHost.innerHTML = sLines.join('');
+
+      if (mode === 'missing' || !c) return;
+      if (c.empty) {
+        resultsHost.innerHTML = `<div class="rounded-[4px] border border-[#DCE2E8] bg-[#F8FAFC] p-4 text-xs text-[#4E5D6C] dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300">${esc(t.emptyResult)}</div>`;
+        return;
+      }
+      if (c.needBasis) {
+        resultsHost.innerHTML = `<div class="rounded-[4px] border border-amber-300 bg-[#FFFBEB] p-4 text-xs text-[#78350F] dark:border-amber-800 dark:bg-amber-950/35 dark:text-amber-200">${esc(t.needBasis)}</div>`;
+        return;
+      }
+
+      const li = c.li!;
+      const ld = c.ld!;
+      const la = c.la!;
+      const liIn = li / MM_PER_IN;
+      const ldIn = ld / MM_PER_IN;
+      const laIn = la / MM_PER_IN;
+
+      const usRows = c.spec.supportsUsCode ? `
+        <tr class="border-t border-[#E2E7EC] dark:border-slate-700"><th class="px-3 py-2 text-start text-xs font-semibold text-[#4E5D6C] dark:text-slate-300">${esc(t.rowUsA)}</th><td colspan="2" class="px-3 py-2 font-bold text-[#1B2430] tabular-nums dark:text-white" dir="ltr">≈ A${Math.round(liIn)}</td></tr>
+        <tr class="border-t border-[#E2E7EC] dark:border-slate-700"><th class="px-3 py-2 text-start text-xs font-semibold text-[#4E5D6C] dark:text-slate-300">${esc(t.rowUs4L)}</th><td colspan="2" class="px-3 py-2 font-bold text-[#1B2430] tabular-nums dark:text-white" dir="ltr">≈ 4L${Math.round(laIn * 10)}</td></tr>
+      ` : '';
+
+      const refCard = c.spec.mapsToClassicA ? `
+        <div class="mt-3 rounded-[4px] border border-[#DCE2E8] bg-white p-3.5 dark:border-slate-700 dark:bg-slate-800/50">
+          <a href="${esc(cfg.beltRefHref)}" class="text-sm font-bold text-[#0B5FA5] hover:underline dark:text-[#7CC0F5]">${esc(t.refBeltLabel)}</a>
+          <p class="mt-1 text-xs text-[#4E5D6C] dark:text-slate-300">${esc(c.spec.id === 'AX' ? t.refBeltNoteAX : c.spec.id === '4L' ? t.refBeltNote4L : t.refBeltNoteA)}</p>
+        </div>
+      ` : `
+        <div class="mt-3 rounded-[4px] border-s-4 border-[#B45309] bg-[#FFFBEB] p-3.5 text-xs text-[#78350F] dark:bg-amber-950/35 dark:text-amber-200">
+          ${esc(t.refNonAMsg)} <a href="${esc(cfg.findPartUrl)}" class="font-bold text-[#0B5FA5] underline dark:text-[#7CC0F5]">${esc(t.findPartCta)}</a>
+        </div>
+      `;
+
+      resultsHost.innerHTML = `
+        <p class="mb-2 text-xs text-[#4E5D6C] dark:text-slate-300">${esc(t.inputEcho)} <strong dir="ltr">${esc(c.echo)}</strong> · ${esc(c.spec.note)}</p>
+        <div class="overflow-x-auto rounded-[4px] border border-[#DCE2E8] bg-white dark:border-slate-700 dark:bg-slate-900/40">
+          <table class="w-full text-xs">
+            <thead class="bg-[#1B2430] text-white">
+              <tr><th class="px-3 py-2 text-start font-semibold">${esc(t.colMetric)}</th><th class="px-3 py-2 text-start font-semibold">${esc(t.colMm)}</th><th class="px-3 py-2 text-start font-semibold">${esc(t.colInch)}</th></tr>
+            </thead>
+            <tbody>
+              <tr><th class="px-3 py-2 text-start font-semibold text-[#1B2430] dark:text-slate-200">${esc(t.rowLi)}</th><td class="px-3 py-2 font-bold tabular-nums" dir="ltr">${li.toFixed(0)} mm</td><td class="px-3 py-2 tabular-nums" dir="ltr">${liIn.toFixed(2)}″</td></tr>
+              <tr class="border-t border-[#E2E7EC] dark:border-slate-700"><th class="px-3 py-2 text-start font-semibold text-[#1B2430] dark:text-slate-200">${esc(t.rowLd)}</th><td class="px-3 py-2 font-bold tabular-nums" dir="ltr">${ld.toFixed(0)} mm</td><td class="px-3 py-2 tabular-nums" dir="ltr">${ldIn.toFixed(2)}″</td></tr>
+              <tr class="border-t border-[#E2E7EC] dark:border-slate-700"><th class="px-3 py-2 text-start font-semibold text-[#1B2430] dark:text-slate-200">${esc(t.rowLa)}</th><td class="px-3 py-2 font-bold tabular-nums" dir="ltr">${la.toFixed(0)} mm</td><td class="px-3 py-2 tabular-nums" dir="ltr">${laIn.toFixed(2)}″</td></tr>
+              ${usRows}
+            </tbody>
+          </table>
+        </div>
+        ${refCard}
+      `;
+    }
+
+    modeBtns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.vbMode as 'mark' | 'measure' | 'missing')));
+    root.querySelectorAll<HTMLButtonElement>('[data-vb-example]').forEach((b) => {
+      b.addEventListener('click', () => { fMark.value = b.dataset.vbExample || ''; syncFromMarking(); });
+    });
+    fMark.addEventListener('input', syncFromMarking);
+    [fSec, fBasis, fMLen, fMUnit, fMSec, fStretched, fSymptom, fQty, fNotes].forEach((el) => {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+    mBasisRadios.forEach((r) => r.addEventListener('change', update));
+    resetBtn.addEventListener('click', () => {
+      fMark.value = ''; fSec.value = 'A'; fBasis.value = ''; fMLen.value = ''; fMUnit.value = 'mm'; fMSec.value = 'A';
+      mBasisRadios.forEach((r) => { r.checked = false; });
+      fStretched.checked = false; fSymptom.checked = false; fQty.value = '1'; fNotes.value = '';
+      update();
+    });
+    submitBtn.addEventListener('click', () => {
+      const spec = buildSpec();
+      const model = 'Cooler V-belt';
+      try {
+        sessionStorage.setItem('evapfit-tool-rfq', JSON.stringify({ model, spec, source: 'tool-v-belt-length-check', cta: 'belt-length-quote' }));
+      } catch {}
+      const qs = new URLSearchParams({ source: 'tool-v-belt-length-check', cta: 'belt-length-quote', model });
+      if (spec.length < 900) qs.set('spec', spec);
+      window.location.href = `${cfg.inquiryUrl}?${qs.toString()}`;
+    });
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard?.writeText(buildSpec()).then(() => {
+        copyLabel.textContent = t.copiedCta;
+        setTimeout(() => { copyLabel.textContent = t.copyCta; }, 1600);
+      }).catch(() => {});
+    });
+
+    update();
+  }
+
+  function boot() {
+    document.querySelectorAll<HTMLElement>('[data-belt-tool]').forEach(initBeltTool);
+  }
+  document.addEventListener('astro:page-load', boot);
+  boot();
+</script>

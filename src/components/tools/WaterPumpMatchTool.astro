@@ -1,0 +1,726 @@
+---
+import { Icon } from 'astro-icon/components';
+import {
+  PUMP_CATALOG_RECORDS,
+  PUMP_TOOL_COPY,
+  WATER_PUMP_TOOL_PATH,
+} from '~/data/water-pump-tool';
+import { localeLink, type Locale } from '~/i18n/utils';
+
+interface Props {
+  locale: Locale;
+  compact?: boolean;
+}
+
+const { locale, compact = false } = Astro.props;
+const c = PUMP_TOOL_COPY[locale];
+const L = (path: string) => localeLink(path, locale);
+const forwardArrow = locale === 'ar' ? 'tabler:arrow-left' : 'tabler:arrow-right';
+
+const clientPayload = {
+  locale,
+  inquiryUrl: L('/inquiry'),
+  findPartUrl: L('/find-a-part'),
+  pumps: PUMP_CATALOG_RECORDS.map((p) => ({
+    slug: p.slug,
+    href: L(p.href),
+    name: p.name[locale],
+    voltages: p.voltages,
+    voltageDisplay: p.voltageDisplay[locale],
+    freqHz: p.freqHz,
+    freqDisplay: p.freqDisplay[locale],
+    powerW: p.powerW,
+    maxFlowLph: p.maxFlowLph,
+    maxHeadM: p.maxHeadM,
+    outletType: p.outletType,
+    outletSizes: p.outletSizes,
+    outletDisplay: p.outletDisplay[locale],
+    dimsDisplay: p.dimsDisplay[locale],
+    extraNote: p.extraNote[locale],
+  })),
+  copy: {
+    badgeMatch: c.badgeMatch,
+    badgeConfirm: c.badgeConfirm,
+    badgeExcluded: c.badgeExcluded,
+    colVoltage: c.colVoltage,
+    colFreq: c.colFreq,
+    colPower: c.colPower,
+    colFlowHead: c.colFlowHead,
+    colOutlet: c.colOutlet,
+    colDims: c.colDims,
+    statusMatch: c.statusMatch,
+    statusConfirm: c.statusConfirm,
+    statusConflict: c.statusConflict,
+    headOkNote: c.headOkNote,
+    headConflictNote: c.headConflictNote,
+    noCandidatesTitle: c.noCandidatesTitle,
+    noCandidatesBody: c.noCandidatesBody,
+    specialVoltageNote: c.specialVoltageNote,
+    viewProduct: c.viewProduct,
+    quoteThisModel: c.quoteThisModel,
+    copyCta: c.copyCta,
+    copiedCta: c.copiedCta,
+    specHeader: c.specHeader,
+    specRole: c.specRole,
+    specVoltage: c.specVoltage,
+    specFreq: c.specFreq,
+    specOutlet: c.specOutlet,
+    specLift: c.specLift,
+    specPower: c.specPower,
+    specFlow: c.specFlow,
+    specQty: c.specQty,
+    specCandidate: c.specCandidate,
+    specCooler: c.specCooler,
+    specNotes: c.specNotes,
+    specDisclaimer: c.specDisclaimer,
+    roleLabels: {
+      circulation: c.roleCirculation,
+      purge: c.rolePurge,
+      unsure: c.roleUnsure,
+    },
+    voltageLabels: {
+      '': c.voltageAny,
+      '110': c.voltage110,
+      '220': c.voltage220,
+      '380': c.voltage380,
+      dc: c.voltageDc,
+    },
+    outletTypeLabels: {
+      '': c.outletAny,
+      threaded: c.outletThreaded,
+      barb: c.outletBarb,
+      'push-fit': c.outletPushfit,
+    },
+    outletSizeLabels: {
+      '': c.outletSizeAny,
+      half_inch: c.outletSizeHalf,
+      '13': c.outletSize13,
+      '16': c.outletSize16,
+      '19': c.outletSize19,
+      other: c.outletSizeOther,
+    },
+  },
+};
+
+const pfx = compact ? 'pm-e' : 'pm-p';
+---
+
+<div
+  class={`pump-match-tool rounded-[8px] border border-[#DCE2E8] bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] dark:border-slate-700 dark:bg-[#161E27] ${compact ? 'p-5 sm:p-6' : 'p-5 sm:p-8'}`}
+  data-pump-tool
+>
+  <script is:inline type="application/json" data-pump-tool-config set:html={JSON.stringify(clientPayload)} />
+
+  {compact && (
+    <div class="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-[#E2E7EC] pb-4 dark:border-slate-700">
+      <div class="max-w-2xl">
+        <p class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#0B5FA5] dark:text-[#55A9F0]">
+          <Icon name="tabler:droplets" class="h-4 w-4" />
+          <span>{c.kicker}</span>
+        </p>
+        <h2 class="mt-1 text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white">{c.title}</h2>
+      </div>
+      <a
+        href={L(WATER_PUMP_TOOL_PATH)}
+        class="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-[#BCC5CF] bg-white px-3.5 text-xs font-semibold text-[#1B2430] transition-colors hover:border-[#8A96A3] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+      >
+        <span>{c.openFullTool}</span>
+        <Icon name={forwardArrow} class="h-3.5 w-3.5" />
+      </a>
+    </div>
+  )}
+
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+    <div class="min-w-0 space-y-6">
+      <!-- Step 1: Role split -->
+      <fieldset class="space-y-3">
+        <legend class="text-sm font-bold text-[#1B2430] dark:text-white">{c.step1Title}</legend>
+        <div class="grid gap-2.5 sm:grid-cols-3">
+          {[
+            { value: 'circulation', title: c.roleCirculation, desc: c.roleCirculationDesc },
+            { value: 'purge', title: c.rolePurge, desc: c.rolePurgeDesc },
+            { value: 'unsure', title: c.roleUnsure, desc: c.roleUnsureDesc },
+          ].map((opt, i) => (
+            <label class="flex cursor-pointer items-start gap-2.5 rounded-[4px] border border-[#DCE2E8] bg-[#F8FAFC] p-3 text-sm transition-colors hover:border-[#0B5FA5] has-[:checked]:border-[#0B5FA5] has-[:checked]:bg-[#EAF2FA] dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:has-[:checked]:border-[#55A9F0] dark:has-[:checked]:bg-sky-950/40">
+              <input
+                type="radio"
+                name={`pump-role-${pfx}`}
+                value={opt.value}
+                checked={i === 0}
+                class="mt-0.5 h-4 w-4 shrink-0 accent-[#0B5FA5]"
+                data-pump-role
+              />
+              <span>
+                <span class="block font-semibold text-[#1B2430] dark:text-white">{opt.title}</span>
+                <span class="mt-0.5 block text-xs text-[#4E5D6C] dark:text-slate-400">{opt.desc}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+
+        <div class="hidden rounded-[4px] border-s-4 border-[#B45309] bg-[#FFFBEB] p-3.5 text-xs leading-relaxed text-[#78350F] dark:bg-amber-950/40 dark:text-amber-200" data-purge-notice role="status">
+          <strong class="block">{c.purgeNoticeTitle}</strong>
+          <span class="mt-1 block">{c.purgeNoticeBody}</span>
+        </div>
+
+        <div class="hidden rounded-[4px] border border-[#DCE2E8] bg-[#F5F7F9] p-3.5 text-xs leading-relaxed text-[#3F4D5A] dark:border-slate-700 dark:bg-[#141C25] dark:text-slate-300" data-check-box>
+          <strong class="block text-[#1B2430] dark:text-white">{c.checkTitle}</strong>
+          <ul class="mt-2 space-y-1">
+            {c.checkItems.map((item) => (
+              <li>· {item}</li>
+            ))}
+          </ul>
+        </div>
+      </fieldset>
+
+      <!-- Step 2: Entry mode tabs -->
+      <div class="space-y-4 border-t border-[#E2E7EC] pt-5 dark:border-slate-700" data-step2-wrap>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-[#1B2430] dark:text-white">{c.step2Title}</h3>
+          <button
+            type="button"
+            data-pump-reset
+            class="text-xs font-semibold text-[#0B5FA5] hover:underline dark:text-[#55A9F0]"
+          >
+            {c.resetFilters}
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="tablist">
+          {[
+            { value: 'label', label: c.modeLabel },
+            { value: 'cooler', label: c.modeModel },
+            { value: 'nolabel', label: c.modeNoLabel },
+          ].map((m, i) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-pump-mode={m.value}
+              class={`h-9 rounded-[4px] border px-3.5 text-xs font-semibold transition-colors ${i === 0 ? 'border-[#0B5FA5] bg-[#0B5FA5] text-white' : 'border-[#BCC5CF] bg-white text-[#1B2430] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100'}`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+
+        <!-- Mode A: Nameplate fields -->
+        <div class="space-y-4" data-mode-panel="label">
+          <p class="text-xs text-[#4E5D6C] dark:text-slate-400">{c.modeLabelHint}</p>
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-volt`}>{c.voltageLabel}</label>
+              <select id={`${pfx}-volt`} data-pf="voltage" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white">
+                <option value="">{c.voltageAny}</option>
+                <option value="110">{c.voltage110}</option>
+                <option value="220">{c.voltage220}</option>
+                <option value="380">{c.voltage380}</option>
+                <option value="dc">{c.voltageDc}</option>
+              </select>
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-freq`}>{c.freqLabel}</label>
+              <select id={`${pfx}-freq`} data-pf="freq" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white">
+                <option value="">{c.freqAny}</option>
+                <option value="50">{c.freq50}</option>
+                <option value="60">{c.freq60}</option>
+              </select>
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-otype`}>{c.outletTypeLabel}</label>
+              <select id={`${pfx}-otype`} data-pf="outletType" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white">
+                <option value="">{c.outletAny}</option>
+                <option value="threaded">{c.outletThreaded}</option>
+                <option value="barb">{c.outletBarb}</option>
+                <option value="push-fit">{c.outletPushfit}</option>
+              </select>
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-osize`}>{c.outletSizeLabel}</label>
+              <select id={`${pfx}-osize`} data-pf="outletSize" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white">
+                <option value="">{c.outletSizeAny}</option>
+                <option value="half_inch">{c.outletSizeHalf}</option>
+                <option value="13">{c.outletSize13}</option>
+                <option value="16">{c.outletSize16}</option>
+                <option value="19">{c.outletSize19}</option>
+                <option value="other">{c.outletSizeOther}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="sm:col-span-2">
+              <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-lift`}>{c.liftLabel}</label>
+              <input id={`${pfx}-lift`} type="number" min="0" step="0.1" dir="ltr" data-pf="lift" placeholder={c.liftPlaceholder} class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm tabular-nums text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+              <p class="mt-1 text-[11px] text-[#6B7785] dark:text-slate-400">{c.liftHint}</p>
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-pwr`}>{c.powerLabel}</label>
+              <input id={`${pfx}-pwr`} type="text" dir="ltr" data-pf="power" placeholder={c.powerPlaceholder} class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm tabular-nums text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-flow`}>{c.flowLabel}</label>
+              <input id={`${pfx}-flow`} type="text" dir="ltr" data-pf="flow" placeholder={c.flowPlaceholder} class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm tabular-nums text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+            </div>
+          </div>
+
+          <div class="hidden rounded-[4px] border-s-4 border-[#B45309] bg-[#FFFBEB] p-3 text-xs text-[#78350F] dark:bg-amber-950/40 dark:text-amber-200" data-special-voltage-note>
+            {c.specialVoltageNote}
+          </div>
+        </div>
+
+        <!-- Mode B: Cooler model / CFM -->
+        <div class="hidden space-y-3" data-mode-panel="cooler">
+          <p class="rounded-[4px] border-s-4 border-[#0B5FA5] bg-[#F2F7FC] p-3 text-xs leading-relaxed text-[#3F4D5A] dark:bg-sky-950/30 dark:text-slate-300">
+            {c.coolerNotice}
+          </p>
+          <div class="grid gap-3 sm:grid-cols-3">
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-cm`}>{c.coolerModelLabel}</label>
+              <input id={`${pfx}-cm`} type="text" data-pf="coolerModel" placeholder={c.coolerModelPlaceholder} class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-cfm`}>{c.coolerCfmLabel}</label>
+              <input id={`${pfx}-cfm`} type="text" data-pf="coolerCfm" placeholder={c.coolerCfmPlaceholder} class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-ct`}>{c.coolerTypeLabel}</label>
+              <input id={`${pfx}-ct`} type="text" data-pf="coolerType" placeholder={c.coolerTypePlaceholder} class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode C: No label -->
+        <div class="hidden rounded-[4px] border border-[#DCE2E8] bg-[#F8FAFC] p-4 dark:border-slate-700 dark:bg-slate-800/50" data-mode-panel="nolabel">
+          <h4 class="text-sm font-bold text-[#1B2430] dark:text-white">{c.noLabelTitle}</h4>
+          <p class="mt-1.5 text-xs leading-relaxed text-[#4E5D6C] dark:text-slate-300">{c.noLabelBody}</p>
+          <a
+            href={L('/find-a-part')}
+            class="mt-3 inline-flex h-9 items-center gap-1.5 rounded-[4px] bg-[#1B2430] px-4 text-xs font-semibold text-white hover:bg-[#121820] dark:bg-[#0B5FA5]"
+          >
+            <Icon name="tabler:search" class="h-3.5 w-3.5" />
+            <span>{c.noLabelCta}</span>
+          </a>
+        </div>
+
+        <!-- Shared qty + notes -->
+        <div class="grid gap-3 sm:grid-cols-[120px_1fr]" data-shared-notes>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-qty`}>{c.qtyLabel}</label>
+            <input id={`${pfx}-qty`} type="number" min="1" step="1" value="1" dir="ltr" data-pf="qty" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm tabular-nums text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-notes`}>{c.notesLabel}</label>
+            <input id={`${pfx}-notes`} type="text" data-pf="notes" placeholder={c.notesPlaceholder} class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Transparent field-by-field comparison -->
+      <div class="space-y-3 border-t border-[#E2E7EC] pt-5 dark:border-slate-700" data-step3-wrap>
+        <div>
+          <h3 class="text-sm font-bold text-[#1B2430] dark:text-white">{c.step3Title}</h3>
+          <p class="mt-0.5 text-xs text-[#4E5D6C] dark:text-slate-400">{c.step3Subtitle}</p>
+        </div>
+        <div class="space-y-3" data-pump-results aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- Right sidebar: Quote summary + related parts -->
+    <aside class="space-y-5 lg:sticky lg:top-20">
+      <div class="rounded-[8px] border border-[#1B2430] bg-[#1B2430] p-5 text-white dark:border-slate-600 dark:bg-[#0E141B]">
+        <h3 class="text-sm font-bold uppercase tracking-wide text-[#7CC0F5]">{c.summaryTitle}</h3>
+        <div class="mt-3 space-y-2 text-xs text-slate-200" data-pump-summary-lines aria-live="polite"></div>
+        <div class="mt-4 space-y-2.5">
+          <button
+            type="button"
+            data-pump-submit
+            class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-[#0B5FA5] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#084D85]"
+          >
+            <Icon name="tabler:send" class="h-4 w-4 shrink-0" />
+            <span>{c.primaryCta}</span>
+          </button>
+          <button
+            type="button"
+            data-pump-copy
+            class="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-[4px] border border-white/25 bg-white/5 px-4 text-xs font-semibold text-white transition-colors hover:bg-white/15"
+          >
+            <Icon name="tabler:copy" class="h-3.5 w-3.5 shrink-0" />
+            <span data-pump-copy-label>{c.copyCta}</span>
+          </button>
+        </div>
+        <p class="mt-3 text-[11px] leading-relaxed text-slate-400">{c.summaryNote}</p>
+      </div>
+
+      <div class="rounded-[8px] border border-[#DCE2E8] bg-[#F8FAFC] p-4 dark:border-slate-700 dark:bg-[#141C25]">
+        <h3 class="text-xs font-bold uppercase tracking-wide text-[#1B2430] dark:text-slate-200">{c.relatedTitle}</h3>
+        <ul class="mt-2.5 space-y-1.5 text-xs font-semibold text-[#0B5FA5] dark:text-[#55A9F0]">
+          <li><a href={L('/products/water-strainer-filter')} class="hover:underline">· {c.relatedStrainer}</a></li>
+          <li><a href={L('/products/pad-water-distributor-standard')} class="hover:underline">· {c.relatedDistributor}</a></li>
+          <li><a href={L('/guides/nozzle-clogging')} class="hover:underline">· {c.relatedNozzleGuide}</a></li>
+          <li><a href={L('/products/pump-seal-kit')} class="hover:underline">· {c.relatedSeal}</a></li>
+          <li><a href={L('/products/pump-impeller-standard')} class="hover:underline">· {c.relatedImpeller}</a></li>
+        </ul>
+        <p class="mt-2.5 text-[11px] leading-relaxed text-[#6B7785] dark:text-slate-400">{c.relatedNote}</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+  interface PumpRecord {
+    slug: string;
+    href: string;
+    name: string;
+    voltages: string[] | null;
+    voltageDisplay: string;
+    freqHz: number[] | null;
+    freqDisplay: string;
+    powerW: number;
+    maxFlowLph: number;
+    maxHeadM: number;
+    outletType: 'threaded' | 'barb' | null;
+    outletSizes: string[] | null;
+    outletDisplay: string;
+    dimsDisplay: string;
+    extraNote: string;
+  }
+  interface ToolCfg {
+    locale: string;
+    inquiryUrl: string;
+    findPartUrl: string;
+    pumps: PumpRecord[];
+    copy: Record<string, any>;
+  }
+  type CheckState = 'match' | 'confirm' | 'conflict' | 'neutral';
+
+  function esc(s: string): string {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function statePill(state: CheckState, t: Record<string, any>): string {
+    if (state === 'match') return `<span class="rounded-[3px] bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">${esc(t.statusMatch)}</span>`;
+    if (state === 'confirm') return `<span class="rounded-[3px] bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">${esc(t.statusConfirm)}</span>`;
+    if (state === 'conflict') return `<span class="rounded-[3px] bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-800 dark:bg-red-900/40 dark:text-red-300">${esc(t.statusConflict)}</span>`;
+    return '';
+  }
+
+  function initPumpTool(root: HTMLElement) {
+    if (root.dataset.initialized === 'true') return;
+    root.dataset.initialized = 'true';
+
+    const cfgEl = root.querySelector<HTMLScriptElement>('[data-pump-tool-config]');
+    if (!cfgEl) return;
+    const cfg = JSON.parse(cfgEl.textContent || '{}') as ToolCfg;
+    const t = cfg.copy;
+
+    const roleRadios = root.querySelectorAll<HTMLInputElement>('[data-pump-role]');
+    const purgeNotice = root.querySelector<HTMLElement>('[data-purge-notice]')!;
+    const checkBox = root.querySelector<HTMLElement>('[data-check-box]')!;
+    const step2Wrap = root.querySelector<HTMLElement>('[data-step2-wrap]')!;
+    const step3Wrap = root.querySelector<HTMLElement>('[data-step3-wrap]')!;
+    const modeBtns = root.querySelectorAll<HTMLButtonElement>('[data-pump-mode]');
+    const modePanels = root.querySelectorAll<HTMLElement>('[data-mode-panel]');
+    const sharedNotes = root.querySelector<HTMLElement>('[data-shared-notes]')!;
+    const specialVoltNote = root.querySelector<HTMLElement>('[data-special-voltage-note]')!;
+    const resultsHost = root.querySelector<HTMLElement>('[data-pump-results]')!;
+    const summaryHost = root.querySelector<HTMLElement>('[data-pump-summary-lines]')!;
+    const submitBtn = root.querySelector<HTMLButtonElement>('[data-pump-submit]')!;
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-pump-copy]')!;
+    const copyLabel = root.querySelector<HTMLElement>('[data-pump-copy-label]')!;
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-pump-reset]')!;
+
+    const fVolt = root.querySelector<HTMLSelectElement>('[data-pf="voltage"]')!;
+    const fFreq = root.querySelector<HTMLSelectElement>('[data-pf="freq"]')!;
+    const fOType = root.querySelector<HTMLSelectElement>('[data-pf="outletType"]')!;
+    const fOSize = root.querySelector<HTMLSelectElement>('[data-pf="outletSize"]')!;
+    const fLift = root.querySelector<HTMLInputElement>('[data-pf="lift"]')!;
+    const fPower = root.querySelector<HTMLInputElement>('[data-pf="power"]')!;
+    const fFlow = root.querySelector<HTMLInputElement>('[data-pf="flow"]')!;
+    const fQty = root.querySelector<HTMLInputElement>('[data-pf="qty"]')!;
+    const fNotes = root.querySelector<HTMLInputElement>('[data-pf="notes"]')!;
+    const fCoolerModel = root.querySelector<HTMLInputElement>('[data-pf="coolerModel"]')!;
+    const fCoolerCfm = root.querySelector<HTMLInputElement>('[data-pf="coolerCfm"]')!;
+    const fCoolerType = root.querySelector<HTMLInputElement>('[data-pf="coolerType"]')!;
+
+    let mode: 'label' | 'cooler' | 'nolabel' = 'label';
+
+    function getRole(): string {
+      for (const r of roleRadios) {
+        if (r.checked) return r.value;
+      }
+      return 'circulation';
+    }
+
+    function setMode(next: 'label' | 'cooler' | 'nolabel') {
+      mode = next;
+      modeBtns.forEach((btn) => {
+        const active = btn.dataset.pumpMode === next;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.className = active
+          ? 'h-9 rounded-[4px] border border-[#0B5FA5] bg-[#0B5FA5] px-3.5 text-xs font-semibold text-white transition-colors'
+          : 'h-9 rounded-[4px] border border-[#BCC5CF] bg-white px-3.5 text-xs font-semibold text-[#1B2430] transition-colors hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100';
+      });
+      modePanels.forEach((p) => p.classList.toggle('hidden', p.dataset.modePanel !== next));
+      sharedNotes.classList.toggle('hidden', next === 'nolabel');
+      update();
+    }
+
+    function evaluatePump(p: PumpRecord) {
+      const v = fVolt.value;
+      const fr = fFreq.value ? Number(fFreq.value) : 0;
+      const ot = fOType.value;
+      const os = fOSize.value;
+      const liftVal = parseFloat(fLift.value);
+      const hasLift = Number.isFinite(liftVal) && liftVal > 0;
+
+      let vState: CheckState = 'neutral';
+      if (v) {
+        if (v === '380' || v === 'dc') vState = 'conflict';
+        else if (p.voltages === null) vState = 'confirm';
+        else vState = p.voltages.includes(v) ? 'match' : 'conflict';
+      }
+
+      let frState: CheckState = 'neutral';
+      if (fr) {
+        if (p.freqHz === null) frState = 'confirm';
+        else frState = p.freqHz.includes(fr) ? 'match' : 'conflict';
+      }
+
+      let oState: CheckState = 'neutral';
+      if (ot || os) {
+        if (ot === 'push-fit' || os === '16' || os === 'other') {
+          oState = ot === 'push-fit' ? 'conflict' : 'confirm';
+        } else {
+          const typeCheck: CheckState = !ot
+            ? 'neutral'
+            : p.outletType === null
+              ? 'confirm'
+              : p.outletType === ot
+                ? 'match'
+                : 'conflict';
+          const sizeCheck: CheckState = !os
+            ? 'neutral'
+            : p.outletSizes === null
+              ? 'confirm'
+              : p.outletSizes.includes(os)
+                ? 'match'
+                : 'conflict';
+          if (typeCheck === 'conflict' || sizeCheck === 'conflict') oState = 'conflict';
+          else if (typeCheck === 'confirm' || sizeCheck === 'confirm') oState = 'confirm';
+          else if (typeCheck === 'match' || sizeCheck === 'match') oState = 'match';
+        }
+      }
+
+      let hState: CheckState = 'neutral';
+      if (hasLift) {
+        hState = liftVal >= p.maxHeadM ? 'conflict' : 'match';
+      }
+
+      const states = [vState, frState, oState, hState];
+      const conflicts = states.filter((s) => s === 'conflict').length;
+      const matches = states.filter((s) => s === 'match').length;
+      const confirms = states.filter((s) => s === 'confirm').length;
+
+      const excluded = conflicts > 0;
+      return { p, vState, frState, oState, hState, hasLift, liftVal, excluded, matches, confirms, conflicts };
+    }
+
+    function buildSpecText(selectedSlug?: string): string {
+      const role = getRole();
+      const qty = Math.max(1, parseInt(fQty.value || '1', 10) || 1);
+      const lines: string[] = [
+        t.specHeader,
+        `${t.specRole}: ${t.roleLabels[role] || role}`,
+      ];
+      if (selectedSlug) lines.push(`${t.specCandidate}: ${selectedSlug}`);
+      lines.push(`${t.specQty}: ${qty} pcs`);
+
+      if (mode === 'cooler') {
+        const cm = [fCoolerModel.value.trim(), fCoolerCfm.value.trim(), fCoolerType.value.trim()].filter(Boolean).join(' | ');
+        if (cm) lines.push(`${t.specCooler}: ${cm}`);
+      } else {
+        if (fVolt.value) lines.push(`${t.specVoltage}: ${t.voltageLabels[fVolt.value] || fVolt.value}`);
+        if (fFreq.value) lines.push(`${t.specFreq}: ${fFreq.value} Hz`);
+        const outletParts = [
+          fOType.value ? t.outletTypeLabels[fOType.value] : '',
+          fOSize.value ? t.outletSizeLabels[fOSize.value] : '',
+        ].filter(Boolean);
+        if (outletParts.length) lines.push(`${t.specOutlet}: ${outletParts.join(' · ')}`);
+        if (fLift.value.trim()) lines.push(`${t.specLift}: ${fLift.value.trim()} m`);
+        if (fPower.value.trim()) lines.push(`${t.specPower}: ${fPower.value.trim()} W`);
+        if (fFlow.value.trim()) lines.push(`${t.specFlow}: ${fFlow.value.trim()} L/h`);
+      }
+
+      if (fNotes.value.trim()) lines.push(`${t.specNotes}: ${fNotes.value.trim()}`);
+      lines.push(t.specDisclaimer);
+      return lines.join('\n');
+    }
+
+    function goToInquiry(selectedSlug?: string) {
+      const spec = buildSpecText(selectedSlug);
+      const model = selectedSlug || 'Replacement water pump';
+      try {
+        sessionStorage.setItem(
+          'evapfit-tool-rfq',
+          JSON.stringify({ model, spec, source: 'tool-water-pump-match', cta: 'pump-match-quote' })
+        );
+      } catch {}
+      const qs = new URLSearchParams({
+        source: 'tool-water-pump-match',
+        cta: 'pump-match-quote',
+        model,
+      });
+      if (spec.length < 900) qs.set('spec', spec);
+      window.location.href = `${cfg.inquiryUrl}?${qs.toString()}`;
+    }
+
+    function renderSummary() {
+      const role = getRole();
+      const lines: string[] = [];
+      lines.push(`<div><span class="text-slate-400">${esc(t.specRole)}:</span> <strong>${esc(t.roleLabels[role] || role)}</strong></div>`);
+      if (fVolt.value) lines.push(`<div><span class="text-slate-400">${esc(t.specVoltage)}:</span> <strong dir="ltr">${esc(t.voltageLabels[fVolt.value])}</strong></div>`);
+      if (fFreq.value) lines.push(`<div><span class="text-slate-400">${esc(t.specFreq)}:</span> <strong dir="ltr">${esc(fFreq.value)} Hz</strong></div>`);
+      if (fOType.value || fOSize.value) {
+        const o = [fOType.value ? t.outletTypeLabels[fOType.value] : '', fOSize.value ? t.outletSizeLabels[fOSize.value] : ''].filter(Boolean).join(' · ');
+        lines.push(`<div><span class="text-slate-400">${esc(t.specOutlet)}:</span> <strong>${esc(o)}</strong></div>`);
+      }
+      if (fLift.value.trim()) lines.push(`<div><span class="text-slate-400">${esc(t.specLift)}:</span> <strong dir="ltr">${esc(fLift.value.trim())} m</strong></div>`);
+      lines.push(`<div><span class="text-slate-400">${esc(t.specQty)}:</span> <strong dir="ltr">${Math.max(1, parseInt(fQty.value || '1', 10) || 1)} pcs</strong></div>`);
+      summaryHost.innerHTML = lines.join('');
+    }
+
+    function update() {
+      const role = getRole();
+      const isPurge = role === 'purge';
+      const isUnsure = role === 'unsure';
+      purgeNotice.classList.toggle('hidden', !isPurge);
+      checkBox.classList.toggle('hidden', !isUnsure);
+      step2Wrap.classList.toggle('hidden', isPurge);
+      step3Wrap.classList.toggle('hidden', isPurge || mode !== 'label');
+
+      const specialVolt = fVolt.value === '380' || fVolt.value === 'dc' || fOType.value === 'push-fit';
+      specialVoltNote.classList.toggle('hidden', !specialVolt);
+
+      renderSummary();
+      if (isPurge || mode !== 'label') return;
+
+      const evaluated = cfg.pumps.map(evaluatePump);
+      const candidates = evaluated.filter((e) => !e.excluded).sort((a, b) => (b.matches - a.matches) || (a.confirms - b.confirms));
+      const excluded = evaluated.filter((e) => e.excluded);
+
+      const parts: string[] = [];
+      if (candidates.length === 0) {
+        parts.push(`
+          <div class="rounded-[4px] border border-[#DCE2E8] bg-[#F8FAFC] p-4 dark:border-slate-700 dark:bg-slate-800/50">
+            <h4 class="text-sm font-bold text-[#1B2430] dark:text-white">${esc(t.noCandidatesTitle)}</h4>
+            <p class="mt-1 text-xs leading-relaxed text-[#4E5D6C] dark:text-slate-300">${esc(t.noCandidatesBody)}</p>
+            <a href="${esc(cfg.findPartUrl)}" class="mt-3 inline-flex h-8 items-center rounded-[4px] border border-[#BCC5CF] bg-white px-3 text-xs font-semibold text-[#1B2430] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100">${esc(t.viewProduct)} → /find-a-part</a>
+          </div>
+        `);
+      }
+
+      for (const e of candidates) {
+        const p = e.p;
+        const badge = e.confirms > 0
+          ? `<span class="rounded-[3px] bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">${esc(t.badgeConfirm)}</span>`
+          : `<span class="rounded-[3px] bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">${esc(t.badgeMatch)}</span>`;
+
+        parts.push(`
+          <article class="rounded-[4px] border border-[#DCE2E8] bg-white p-4 dark:border-slate-700 dark:bg-slate-800/50">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="min-w-0">
+                <a href="${esc(p.href)}" class="text-sm font-bold text-[#1B2430] hover:text-[#0B5FA5] dark:text-white dark:hover:text-[#55A9F0]">${esc(p.name)}</a>
+                <div class="mt-0.5 text-[11px] text-[#6B7785] tabular-nums" dir="ltr">${esc(p.slug)}</div>
+              </div>
+              ${badge}
+            </div>
+            <dl class="mt-3 grid gap-2 text-xs sm:grid-cols-2 lg:grid-cols-3">
+              <div class="flex items-center justify-between gap-2 rounded-[3px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60">
+                <dt class="text-[#6B7785]">${esc(t.colVoltage)}</dt>
+                <dd class="flex items-center gap-1 font-semibold text-[#1B2430] dark:text-slate-100"><span>${esc(p.voltageDisplay)}</span>${statePill(e.vState, t)}</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2 rounded-[3px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60">
+                <dt class="text-[#6B7785]">${esc(t.colFreq)}</dt>
+                <dd class="flex items-center gap-1 font-semibold text-[#1B2430] dark:text-slate-100"><span>${esc(p.freqDisplay)}</span>${statePill(e.frState, t)}</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2 rounded-[3px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60">
+                <dt class="text-[#6B7785]">${esc(t.colOutlet)}</dt>
+                <dd class="flex items-center gap-1 font-semibold text-[#1B2430] dark:text-slate-100"><span>${esc(p.outletDisplay)}</span>${statePill(e.oState, t)}</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2 rounded-[3px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60">
+                <dt class="text-[#6B7785]">${esc(t.colPower)}</dt>
+                <dd class="font-semibold text-[#1B2430] tabular-nums dark:text-slate-100" dir="ltr">${p.powerW} W</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2 rounded-[3px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60 sm:col-span-2">
+                <dt class="text-[#6B7785]">${esc(t.colFlowHead)}</dt>
+                <dd class="flex items-center gap-1 font-semibold text-[#1B2430] tabular-nums dark:text-slate-100" dir="ltr"><span>${p.maxFlowLph} L/h · ${p.maxHeadM} m</span>${statePill(e.hState, t)}</dd>
+              </div>
+            </dl>
+            ${e.hasLift ? `<p class="mt-2 text-[11px] text-[#0B5FA5] dark:text-[#7CC0F5]">${esc(t.headOkNote)}</p>` : ''}
+            <p class="mt-2 text-[11px] text-[#4E5D6C] dark:text-slate-400">${esc(p.dimsDisplay)} · ${esc(p.extraNote)}</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button type="button" data-quote-sku="${esc(p.slug)}" class="inline-flex h-8 items-center rounded-[4px] bg-[#1B2430] px-3 text-xs font-semibold text-white hover:bg-[#121820] dark:bg-[#0B5FA5] dark:hover:bg-[#084D85]">${esc(t.quoteThisModel)}</button>
+              <a href="${esc(p.href)}" class="inline-flex h-8 items-center rounded-[4px] border border-[#BCC5CF] bg-white px-3 text-xs font-semibold text-[#1B2430] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100">${esc(t.viewProduct)}</a>
+            </div>
+          </article>
+        `);
+      }
+
+      if (excluded.length > 0) {
+        parts.push(`<details class="rounded-[4px] border border-[#E2E7EC] bg-[#F8FAFC] p-3 text-xs dark:border-slate-700 dark:bg-slate-900/40" data-excluded-list><summary class="cursor-pointer font-semibold text-[#4E5D6C] dark:text-slate-300">${esc(t.badgeExcluded)} (${excluded.length})</summary><ul class="mt-2 space-y-1.5">${excluded.map((e) => {
+          const reasons: string[] = [];
+          if (e.vState === 'conflict') reasons.push(`${t.colVoltage}: ${e.p.voltageDisplay}`);
+          if (e.frState === 'conflict') reasons.push(`${t.colFreq}: ${e.p.freqDisplay}`);
+          if (e.oState === 'conflict') reasons.push(`${t.colOutlet}: ${e.p.outletDisplay}`);
+          if (e.hState === 'conflict') reasons.push(`${t.headConflictNote} (${e.p.maxHeadM} m)`);
+          return `<li class="flex flex-wrap justify-between gap-2 text-[#6B7785] dark:text-slate-400"><span><strong class="text-[#1B2430] dark:text-slate-200">${esc(e.p.name)}</strong></span><span>${esc(reasons.join(' · '))}</span></li>`;
+        }).join('')}</ul></details>`);
+      }
+
+      resultsHost.innerHTML = parts.join('');
+      resultsHost.querySelectorAll<HTMLButtonElement>('[data-quote-sku]').forEach((btn) => {
+        btn.addEventListener('click', () => goToInquiry(btn.dataset.quoteSku));
+      });
+    }
+
+    roleRadios.forEach((r) => r.addEventListener('change', update));
+    modeBtns.forEach((btn) => btn.addEventListener('click', () => setMode(btn.dataset.pumpMode as 'label' | 'cooler' | 'nolabel')));
+    [fVolt, fFreq, fOType, fOSize, fLift, fPower, fFlow, fQty, fNotes, fCoolerModel, fCoolerCfm, fCoolerType].forEach((el) => {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+    resetBtn.addEventListener('click', () => {
+      fVolt.value = '';
+      fFreq.value = '';
+      fOType.value = '';
+      fOSize.value = '';
+      fLift.value = '';
+      fPower.value = '';
+      fFlow.value = '';
+      fQty.value = '1';
+      fNotes.value = '';
+      fCoolerModel.value = '';
+      fCoolerCfm.value = '';
+      fCoolerType.value = '';
+      update();
+    });
+    submitBtn.addEventListener('click', () => goToInquiry());
+    copyBtn.addEventListener('click', () => {
+      const spec = buildSpecText();
+      navigator.clipboard?.writeText(spec).then(() => {
+        copyLabel.textContent = t.copiedCta;
+        setTimeout(() => { copyLabel.textContent = t.copyCta; }, 1600);
+      }).catch(() => {});
+    });
+
+    update();
+  }
+
+  function bootAll() {
+    document.querySelectorAll<HTMLElement>('[data-pump-tool]').forEach(initPumpTool);
+  }
+
+  document.addEventListener('astro:page-load', bootAll);
+  bootAll();
+</script>

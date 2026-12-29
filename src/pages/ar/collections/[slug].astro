@@ -1,0 +1,7 @@
+---
+import CollectionPage from '~/components/pages/CollectionPage.astro';
+import { getCollectionPaths } from '~/data/collection-routes';
+
+export const getStaticPaths = getCollectionPaths;
+---
+<CollectionPage {...Astro.props} locale="ar" />

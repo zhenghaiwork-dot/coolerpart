@@ -5,14 +5,22 @@
 import { defaultLang, siteUrl } from '~/i18n/utils';
 
 export interface Props {
-  type: 'Organization' | 'BreadcrumbList' | 'Product' | 'Article';
+  type: 'Organization' | 'WebSite' | 'BreadcrumbList' | 'Product' | 'CollectionPage' | 'ContactPage' | 'Article' | 'FAQPage';
   items?: { name: string; url: string }[];
+  faqs?: { question: string; answer: string }[];
+  collection?: {
+    name: string;
+    description: string;
+    url: string;
+    items: { name: string; url: string }[];
+  };
   product?: {
     name: string;
     description: string;
     image: string;
     category: string;
     sku: string;
+    moq?: string;
     brand?: string;
     specs?: { label: string; value: string }[];
   };
@@ -26,9 +34,11 @@ export interface Props {
   };
 }
 
-const { type, items, product, article } = Astro.props;
+const { type, items, faqs, collection, product, article } = Astro.props;
 const locale = (Astro.currentLocale as string) || defaultLang;
 const baseUrl = siteUrl(Astro.site);
+const inLanguage = locale === 'en' ? 'en-US' : locale === 'ar' ? 'ar-SA' : 'es-MX';
+const localeHome = `${baseUrl}${locale !== defaultLang ? '/' + locale : ''}`;
 
 let jsonLd = '';
 
@@ -46,13 +56,96 @@ if (type === 'Organization') {
   jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    slogan: {"en": "One-Stop Air Cooler Parts Supplier", "ar": "مورد متكامل لقطع غيار مبردات الهواء", "es": "Proveedor integral de refacciones para enfriadores de aire"}[locale],
     name: orgNames[locale] || orgNames.en,
-    url: `${baseUrl}${locale !== defaultLang ? '/' + locale : ''}`,
+    url: localeHome,
     logo: `${baseUrl}/logo.svg`,
     description: orgDescs[locale] || orgDescs.en,
     email: 'rfq@aircoolerparts.com',
+    telephone: '+86-156-0868-0459',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Southern Business District, Yinzhou',
+      addressLocality: 'Ningbo',
+      addressRegion: 'Zhejiang',
+      addressCountry: 'CN',
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      email: 'rfq@aircoolerparts.com',
+      telephone: '+86-156-0868-0459',
+      availableLanguage: ['English', 'Arabic', 'Spanish', 'Chinese'],
+    },
     sameAs: [],
-    inLanguage: locale === 'en' ? 'en-US' : locale === 'ar' ? 'ar-SA' : 'es-MX',
+    inLanguage,
+  });
+}
+
+if (type === 'WebSite') {
+  jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'EVAPFit',
+    url: localeHome,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${localeHome}/collections?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+    inLanguage,
+  });
+}
+
+if (type === 'ContactPage') {
+  jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: locale === 'ar' ? 'اتصل بنا — EVAPFit' : locale === 'es' ? 'Contacto — EVAPFit' : 'Contact EVAPFit',
+    url: `${localeHome}/contact`,
+    mainEntity: {
+      '@type': 'Organization',
+    slogan: {"en": "One-Stop Air Cooler Parts Supplier", "ar": "مورد متكامل لقطع غيار مبردات الهواء", "es": "Proveedor integral de refacciones para enfriadores de aire"}[locale],
+      name: 'EVAPFit',
+      email: 'rfq@aircoolerparts.com',
+      telephone: '+86-156-0868-0459',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        email: 'rfq@aircoolerparts.com',
+        telephone: '+86-156-0868-0459',
+        availableLanguage: ['English', 'Arabic', 'Spanish', 'Chinese'],
+      },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Southern Business District, Yinzhou',
+        addressLocality: 'Ningbo',
+        addressRegion: 'Zhejiang',
+        addressCountry: 'CN',
+      },
+    },
+    inLanguage,
+  });
+}
+
+if (type === 'CollectionPage' && collection) {
+  jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: collection.name,
+    description: collection.description,
+    url: `${baseUrl}${collection.url}`,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: collection.items.length,
+      itemListElement: collection.items.slice(0, 40).map((item, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: item.name,
+        url: `${baseUrl}${item.url}`,
+      })),
+    },
+    inLanguage,
   });
 }
 
@@ -75,13 +168,17 @@ if (type === 'Product' && product) {
       ? product.image
       : `${baseUrl}${product.image.startsWith('/') ? '' : '/'}${product.image}`
     : undefined;
-  const additionalProperty = product.specs?.length
-    ? product.specs.map((s) => ({
-        '@type': 'PropertyValue',
-        name: s.label,
-        value: s.value,
-      }))
-    : undefined;
+  const specProps = (product.specs || []).map((s) => ({
+    '@type': 'PropertyValue',
+    name: s.label,
+    value: s.value,
+  }));
+  const termProps = [
+    ...(product.moq ? [{ '@type': 'PropertyValue', name: 'MOQ', value: product.moq }] : []),
+    { '@type': 'PropertyValue', name: 'Lead Time', value: 'On request' },
+    { '@type': 'PropertyValue', name: 'OEM / ODM', value: 'Available' },
+  ];
+  // Strictly omit `offers` for quote-only industrial parts (no public retail prices).
   jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -89,10 +186,11 @@ if (type === 'Product' && product) {
     description: product.description,
     image: absoluteImage,
     sku: product.sku,
+    mpn: product.sku,
     category: product.category,
     brand: { '@type': 'Brand', name: product.brand || 'EVAPFit' },
-    additionalProperty,
-    inLanguage: locale === 'en' ? 'en-US' : locale === 'ar' ? 'ar-SA' : 'es-MX',
+    additionalProperty: [...specProps, ...termProps],
+    inLanguage,
   });
 }
 
@@ -113,10 +211,27 @@ if (type === 'Article' && article) {
     author: article.author ? { '@type': 'Organization', name: article.author } : { '@type': 'Organization', name: 'EVAPFit' },
     publisher: {
       '@type': 'Organization',
+    slogan: {"en": "One-Stop Air Cooler Parts Supplier", "ar": "مورد متكامل لقطع غيار مبردات الهواء", "es": "Proveedor integral de refacciones para enfriadores de aire"}[locale],
       name: 'EVAPFit',
       logo: { '@type': 'ImageObject', url: `${baseUrl}/logo.svg` },
     },
-    inLanguage: locale === 'en' ? 'en-US' : locale === 'ar' ? 'ar-SA' : 'es-MX',
+    inLanguage,
+  });
+}
+
+if (type === 'FAQPage' && faqs?.length) {
+  jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+    inLanguage,
   });
 }
 ---

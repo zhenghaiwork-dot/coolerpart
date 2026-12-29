@@ -29,7 +29,7 @@ const baseSiteUrl = siteUrl(Astro.site);
 ---
 
 <!doctype html>
-<html lang={language} dir={textDirection} class="2xl:text-[20px]">
+<html lang={language} dir={textDirection}>
   <head>
     <CommonMeta />
     <Favicons />
@@ -55,7 +55,7 @@ const baseSiteUrl = siteUrl(Astro.site);
   </head>
 
   <body class="antialiased text-default bg-page tracking-tight">
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-teal-600 focus:text-white focus:rounded-lg">Skip to content</a>
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0B5FA5] focus:text-white focus:rounded-[4px]">Skip to content</a>
     <slot />
 
     <BasicScripts />
@@ -64,7 +64,7 @@ const baseSiteUrl = siteUrl(Astro.site);
     <div
       id="lang-suggest-banner"
       hidden
-      class="fixed bottom-4 right-4 z-50 max-w-xs rounded-xl border border-slate-200 bg-white p-3.5 text-sm text-slate-800 shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+      class="fixed bottom-4 right-4 z-50 max-w-xs rounded-[8px] border border-slate-200 bg-white p-3.5 text-sm text-slate-800 shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
       role="status"
       aria-live="polite"
     >
@@ -73,12 +73,12 @@ const baseSiteUrl = siteUrl(Astro.site);
         <a
           id="lang-suggest-go"
           href="/"
-          class="rounded-md bg-teal-600 px-3 py-1 text-xs font-semibold text-white hover:bg-teal-500"
+          class="rounded-[4px] bg-[#0B5FA5] px-3 py-1 text-xs font-semibold text-white hover:bg-[#084D85]"
         ></a>
         <button
           id="lang-suggest-dismiss"
           type="button"
-          class="rounded-md border border-slate-200 px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+          class="rounded-[4px] border border-slate-200 px-2.5 py-1 text-xs text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
         >
           Stay in English
         </button>
@@ -111,6 +111,29 @@ const baseSiteUrl = siteUrl(Astro.site);
           banner.removeAttribute('hidden');
         } catch {
           /* Storage may be disabled. */
+        }
+      })();
+    </script>
+    <script is:inline>
+      (function () {
+        try {
+          const KEY = 'evapfit_source';
+          const params = new URLSearchParams(window.location.search);
+          const stored = JSON.parse(sessionStorage.getItem(KEY) || '{}') || {};
+          const patch = {};
+          if (!stored.first_page) patch.first_page = window.location.pathname;
+          if (!stored.referrer && document.referrer && !document.referrer.includes(window.location.host)) {
+            patch.referrer = document.referrer.slice(0, 300);
+          }
+          ['source', 'model', 'cta', 'utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+            const v = params.get(k);
+            if (v) patch[k] = v.slice(0, 150);
+          });
+          if (Object.keys(patch).length) {
+            sessionStorage.setItem(KEY, JSON.stringify(Object.assign({}, stored, patch)));
+          }
+        } catch {
+          /* sessionStorage unavailable */
         }
       })();
     </script>

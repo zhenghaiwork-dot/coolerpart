@@ -1,7 +1,10 @@
 ---
 import Layout from '~/layouts/InquiryLayout.astro';
 import { Icon } from 'astro-icon/components';
-import { useTranslations, defaultLang, localeLink } from '~/i18n/utils';
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { useTranslations, defaultLang, localeLink, getBlogTitle, getBlogDesc } from '~/i18n/utils';
 
 export interface Props {
   locale?: 'en' | 'ar' | 'es';
@@ -10,206 +13,307 @@ export interface Props {
 const { locale = defaultLang } = Astro.props;
 const __ = useTranslations(locale);
 const L = (path: string) => localeLink(path, locale);
+const forwardArrow = locale === 'ar' ? 'tabler:arrow-left' : 'tabler:arrow-right';
+const forwardChevron = locale === 'ar' ? 'tabler:chevron-left' : 'tabler:chevron-right';
+
+const allPosts = (await getCollection('post')).filter((p: CollectionEntry<'post'>) => !p.data.draft);
+const postMap = new Map(allPosts.map((p) => [p.id.replace(/\.(md|mdx)$/, ''), p]));
+const guideResources = ['evaporative-cooler-parts-identification', 'how-to-measure-evaporative-cooler-pads', 'how-to-choose-replacement-water-pump']
+  .map((slug) => {
+    const entry = postMap.get(slug);
+    if (!entry) return null;
+    const img = entry.data.image || '';
+    return {
+      href: `/blog/${slug}`,
+      title: getBlogTitle(slug, entry.data.title, locale),
+      excerpt: getBlogDesc(slug, entry.data.excerpt || '', locale),
+      image: img,
+      isProduct: img.startsWith('/images/products/'),
+    };
+  })
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const methodMatrix = locale === 'ar'
+  ? [
+      { method: 'الواجهة والتوصيل', href: '/compatibility/interface', measure: 'لولب 1/4" / 1/2"، تثبيت فلنجة، دفع (Push-fit)', bestFor: 'المضخات، الصمامات، المصافي، الوصلات' },
+      { method: 'الأبعاد والمقاسات', href: '/compatibility/dimensions', measure: 'مقاس الوسادة 600 مم، قطر العمود 12 مم، عجلة 250 مم', bestFor: 'وسادات التبريد، مراوح الطرد المركزي، المحامل' },
+      { method: 'المواصفات الكهربائية', href: '/compatibility/electrical', measure: '110V/60Hz أو 220V/50Hz، الواط، RPM، سعة المكثف µF', bestFor: 'المحركات، لوحات التحكم، المكثفات، الكونتاكتورات' },
+      { method: 'المرجع البديل', href: '/compatibility/cross-reference', measure: 'وظيفة القطعة، مانع تسرب، واقي مروحة، إطار وسادة', bestFor: 'القطع الاستهلاكية وملحقات الصيانة الدورية' },
+    ]
+  : locale === 'es'
+    ? [
+        { method: 'Interfaz y conexión', href: '/compatibility/interface', measure: 'Rosca 1/4" / 1/2", brida, push-fit', bestFor: 'Bombas, válvulas, coladores y conectores' },
+        { method: 'Dimensiones', href: '/compatibility/dimensions', measure: 'Panel 600 mm, eje 12 mm, rueda 250 mm', bestFor: 'Paneles evaporativos, ruedas centrífugas y chumaceras' },
+        { method: 'Eléctrico', href: '/compatibility/electrical', measure: '110V/60Hz o 220V/50Hz, W, RPM, µF', bestFor: 'Motores, tableros, capacitores y contactores' },
+        { method: 'Referencia cruzada', href: '/compatibility/cross-reference', measure: 'Función, sello de bomba, guarda, marco', bestFor: 'Piezas de desgaste y mantenimiento' },
+      ]
+    : [
+        { method: 'Interface & Connection', href: '/compatibility/interface', measure: '1/4" / 1/2" thread, flange mount, push-fit barb', bestFor: 'Pumps, valves, strainers & piping fittings' },
+        { method: 'Physical Dimensions', href: '/compatibility/dimensions', measure: '600 mm pad, 12 mm shaft, 250 mm blower wheel', bestFor: 'Cooling pads, centrifugal wheels & bearing blocks' },
+        { method: 'Electrical Specs', href: '/compatibility/electrical', measure: '110V/60Hz vs. 220V/50Hz, wattage, RPM, µF rating', bestFor: 'Motors, control boards, capacitors & contactors' },
+        { method: 'Cross-Reference', href: '/compatibility/cross-reference', measure: 'Part function, pump seal, fan guard, pad frame', bestFor: 'Maintenance wear parts & direct substitutes' },
+      ];
+
+const faqs = locale === 'ar'
+  ? [
+      { question: 'هل أحتاج إلى رقم الموديل للعثور على قطعة بديلة متوافقة؟', answer: 'لا. يعتمد كتالوج EVAPFit على مطابقة القياسات الفعلية ونوع التوصيل والجهد الكهربائي بدلاً من رقم موديل الشركة المصنعة.' },
+      { question: 'كيف أضمن عدم اختيار قطعة غير مطابقة عند الشراء؟', answer: 'تحقق من المعايير الثلاثة معاً: نوع الواجهة (لولب أو فلنجة)، الأبعاد الأساسية بالمليمتر، والمواصفات الكهربائية (الجهد والتردد والقدرة). يمكنك أيضاً إرسال صورة لفريقنا في نينغبو للمطابقة.' },
+    ]
+  : locale === 'es'
+    ? [
+        { question: '¿Necesito el número de modelo del enfriador para encontrar una pieza?', answer: 'No. EVAPFit organiza los repuestos por interfaz física, dimensiones en mm y parámetros eléctricos.' },
+        { question: '¿Cómo evito pedir una pieza incompatible?', answer: 'Confirme siempre los tres factores: conexión (rosca/brida), medidas clave y especificaciones eléctricas. También puede enviar una foto a nuestro equipo en Ningbo.' },
+      ]
+    : [
+        { question: 'Do I need an OEM cooler model number to match a replacement part?', answer: 'No. EVAPFit organizes every component by measurable interface, dimensions, and electrical parameters so you can identify substitutes without a serial tag.' },
+        { question: 'How do I avoid ordering an incompatible part?', answer: 'Verify all three factors together: connection style (thread/flange/push-fit), key physical dimensions in mm, and electrical ratings (voltage, frequency, wattage/RPM). When unsure, send a photo to our Ningbo team for review.' },
+      ];
 ---
 
 <Layout metadata={{ title: __('compatibility.title'), description: __('compatibility.hero_desc'), ignoreTitleTemplate: true }} locale={locale}>
-  <section class="bg-slate-950 text-white">
-    <div class="mx-auto max-w-7xl px-6 py-16 lg:py-22">
-      <div data-reveal class="max-w-3xl">
-        <p class="text-sm font-medium text-teal-400">{__('compatibility.subtitle')}</p>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl" style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.03em;">
-          {__('compatibility.hero_heading')}
-        </h1>
-        <p class="mt-5 text-lg text-gray-400 max-w-2xl leading-relaxed">
-          {__('compatibility.hero_desc')}
-        </p>
-      </div>
-    </div>
-  </section>
+  <StructuredData
+    type="BreadcrumbList"
+    items={[
+      { name: __('breadcrumb.home'), url: L('/') },
+      { name: __('nav.compatibility'), url: L('/compatibility') },
+    ]}
+  />
+  <StructuredData type="FAQPage" faqs={faqs} />
 
-  <section class="bg-white dark:bg-slate-900 border-b border-gray-100 dark:border-slate-800">
-    <div class="mx-auto max-w-7xl px-6 py-14 lg:py-18">
-      <div data-reveal class="mb-10">
-        <h2 class="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white" style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.02em;">
-          {__('compatibility.why_title')}
-        </h2>
-        <p class="mt-3 text-sm text-muted max-w-2xl leading-relaxed">
-          {__('compatibility.why_desc')}
-        </p>
-      </div>
-      <div class="grid gap-6 sm:grid-cols-3">
-        <div data-reveal data-reveal-delay="1" class="rounded-xl border border-gray-100 p-6 dark:border-slate-800">
-          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-100 dark:bg-teal-900/30">
-            <Icon name="tabler:ruler" class="h-5 w-5 text-teal-600 dark:text-teal-400" />
-          </div>
-          <h3 class="mt-4 text-base font-semibold text-gray-900 dark:text-white">{__('compatibility.measurable')}</h3>
-          <p class="mt-2 text-sm text-muted leading-relaxed">{__('compatibility.measurable_desc')}</p>
-        </div>
-        <div data-reveal data-reveal-delay="2" class="rounded-xl border border-gray-100 p-6 dark:border-slate-800">
-          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-100 dark:bg-teal-900/30">
-            <Icon name="tabler:arrows-exchange" class="h-5 w-5 text-teal-600 dark:text-teal-400" />
-          </div>
-          <h3 class="mt-4 text-base font-semibold text-gray-900 dark:text-white">{__('compatibility.universal')}</h3>
-          <p class="mt-2 text-sm text-muted leading-relaxed">{__('compatibility.universal_desc')}</p>
-        </div>
-        <div data-reveal data-reveal-delay="3" class="rounded-xl border border-gray-100 p-6 dark:border-slate-800">
-          <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-teal-100 dark:bg-teal-900/30">
-            <Icon name="tabler:shield-check" class="h-5 w-5 text-teal-600 dark:text-teal-400" />
-          </div>
-          <h3 class="mt-4 text-base font-semibold text-gray-900 dark:text-white">{__('compatibility.reliable')}</h3>
-          <p class="mt-2 text-sm text-muted leading-relaxed">{__('compatibility.reliable_desc')}</p>
-        </div>
-      </div>
+  <div class="border-b border-[#DCE2E8] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 py-2.5 text-xs text-[#4E5D6C] sm:px-6 lg:px-10 2xl:px-12">
+      <a href={L('/')} class="hover:text-[#0B5FA5] hover:underline">{__('breadcrumb.home')}</a>
+      <span class="mx-1.5 text-[#AEB8C2]">/</span>
+      <span class="font-medium text-[#1B2430] dark:text-slate-200">{__('nav.compatibility')}</span>
     </div>
-  </section>
+  </div>
 
-  <section class="bg-gray-50 dark:bg-slate-800/30">
-    <div class="mx-auto max-w-7xl px-6 py-14 lg:py-18">
-      <div data-reveal class="mb-10">
-        <h2 class="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white" style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.02em;">
-          {__('compatibility.four_ways')}
-        </h2>
-        <p class="mt-2 text-sm text-muted">{__('compatibility.four_ways_desc')}</p>
+  <!-- Industrial Blue Banner + H1 + 4 Quick Tiles -->
+  <section class="bg-white dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 pt-6 pb-10 sm:px-6 lg:px-10 lg:pb-12 2xl:px-12">
+      <div class="relative overflow-hidden bg-gradient-to-r from-[#0C68B5] via-[#0B5FA5] to-[#084D85] px-6 py-7 sm:px-10 sm:py-8 lg:px-12">
+        <div class="pointer-events-none absolute -end-10 top-1/2 h-80 w-96 -translate-y-1/2 rounded-full bg-white/15 blur-2xl" aria-hidden="true"></div>
+        <div class="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div class="max-w-lg">
+            <p class="text-xs font-semibold uppercase tracking-widest text-white/80">{__('compatibility.subtitle')}</p>
+            <p class="mt-1.5 text-2xl font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-[32px]">
+              {__('nav.compatibility')}
+            </p>
+            <p class="mt-3 text-xs font-medium text-white/85">
+              {locale === 'ar'
+                ? 'الواجهة · الأبعاد · المواصفات الكهربائية · المرجع البديل'
+                : locale === 'es'
+                  ? 'Interfaz · Dimensiones · Eléctrico · Referencia Cruzada'
+                  : 'Interface · Dimensions · Electrical · Cross-Reference'}
+            </p>
+          </div>
+          <div class="flex shrink-0 items-center gap-3 sm:gap-5">
+            <img src="/images/tiles/water-pumps.webp" alt="Water pump interface matching" width="480" height="360" class="h-32 w-40 sm:h-40 sm:w-48 object-contain drop-shadow-[0_10px_18px_rgba(8,28,54,0.28)]" loading="eager" fetchpriority="high" />
+            <img src="/images/tiles/motors-caps.webp" alt="Drive motor electrical matching" width="480" height="360" class="hidden sm:block h-32 w-40 object-contain drop-shadow-[0_10px_18px_rgba(8,28,54,0.28)]" loading="eager" fetchpriority="high" />
+            <img src="/images/tiles/valves.webp" alt="Valve thread matching" width="480" height="360" class="hidden lg:block h-28 w-36 object-contain drop-shadow-[0_10px_18px_rgba(8,28,54,0.28)]" loading="eager" fetchpriority="high" />
+          </div>
+        </div>
       </div>
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <a href={L('/compatibility/interface')} data-reveal data-reveal-delay="1"
-          class="group block rounded-xl border border-gray-200 bg-white p-6 transition-all duration-300 hover:border-teal-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50 dark:hover:border-teal-700">
-          <Icon name="tabler:plug" class="h-7 w-7 text-teal-600 dark:text-teal-400 transition-transform group-hover:scale-110" />
-          <h3 class="mt-4 text-base font-semibold text-gray-900 dark:text-white" style="font-family: 'Space Grotesk Variable', sans-serif;">{__('compatibility.by_interface')}</h3>
-          <p class="mt-2 text-sm text-muted leading-relaxed">{__('compatibility.interface_desc')}</p>
-          <span class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-teal-600 dark:text-teal-400">{__('compatibility.interface_browse_link')} <Icon name="tabler:arrow-right" class="h-3 w-3"/></span>
+
+      <div class="mt-8 max-w-4xl">
+        <h1 class="text-2xl font-bold leading-[1.18] tracking-[-0.02em] text-[#1B2430] dark:text-white sm:text-[32px]">{__('compatibility.hero_heading')}</h1>
+        <p class="mt-2.5 text-base leading-[1.7] text-[#3F4D5A] dark:text-slate-300">{__('compatibility.hero_desc')}</p>
+      </div>
+
+      <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <a href={L('/compatibility/interface')} class="flex items-center justify-between gap-3 rounded-[4px] bg-[#F2F4F7] px-4 py-3.5 text-sm font-semibold text-[#1B2430] hover:bg-[#E7EBF0] dark:bg-[#161E27] dark:text-slate-100">
+          <span>{__('compatibility.by_interface')}</span>
+          <Icon name={forwardChevron} class="h-4 w-4 shrink-0 text-[#0B5FA5]" />
         </a>
-        <a href={L('/compatibility/dimensions')} data-reveal data-reveal-delay="2"
-          class="group block rounded-xl border border-gray-200 bg-white p-6 transition-all duration-300 hover:border-teal-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50 dark:hover:border-teal-700">
-          <Icon name="tabler:ruler" class="h-7 w-7 text-teal-600 dark:text-teal-400 transition-transform group-hover:scale-110" />
-          <h3 class="mt-4 text-base font-semibold text-gray-900 dark:text-white" style="font-family: 'Space Grotesk Variable', sans-serif;">{__('compatibility.by_dimensions')}</h3>
-          <p class="mt-2 text-sm text-muted leading-relaxed">{__('compatibility.dimensions_desc')}</p>
-          <span class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-teal-600 dark:text-teal-400">{__('compatibility.dimensions_browse_link')} <Icon name="tabler:arrow-right" class="h-3 w-3"/></span>
+        <a href={L('/compatibility/dimensions')} class="flex items-center justify-between gap-3 rounded-[4px] bg-[#F2F4F7] px-4 py-3.5 text-sm font-semibold text-[#1B2430] hover:bg-[#E7EBF0] dark:bg-[#161E27] dark:text-slate-100">
+          <span>{__('compatibility.by_dimensions')}</span>
+          <Icon name={forwardChevron} class="h-4 w-4 shrink-0 text-[#0B5FA5]" />
         </a>
-        <a href={L('/compatibility/electrical')} data-reveal data-reveal-delay="3"
-          class="group block rounded-xl border border-gray-200 bg-white p-6 transition-all duration-300 hover:border-teal-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50 dark:hover:border-teal-700">
-          <Icon name="tabler:chart-bar" class="h-7 w-7 text-teal-600 dark:text-teal-400 transition-transform group-hover:scale-110" />
-          <h3 class="mt-4 text-base font-semibold text-gray-900 dark:text-white" style="font-family: 'Space Grotesk Variable', sans-serif;">{__('compatibility.by_electrical')}</h3>
-          <p class="mt-2 text-sm text-muted leading-relaxed">{__('compatibility.electrical_desc')}</p>
-          <span class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-teal-600 dark:text-teal-400">{__('compatibility.electrical_browse_link')} <Icon name="tabler:arrow-right" class="h-3 w-3"/></span>
+        <a href={L('/compatibility/electrical')} class="flex items-center justify-between gap-3 rounded-[4px] bg-[#F2F4F7] px-4 py-3.5 text-sm font-semibold text-[#1B2430] hover:bg-[#E7EBF0] dark:bg-[#161E27] dark:text-slate-100">
+          <span>{__('compatibility.by_electrical')}</span>
+          <Icon name={forwardChevron} class="h-4 w-4 shrink-0 text-[#0B5FA5]" />
         </a>
-        <a href={L('/compatibility/cross-reference')} data-reveal data-reveal-delay="4"
-          class="group block rounded-xl border border-gray-200 bg-white p-6 transition-all duration-300 hover:border-teal-300 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50 dark:hover:border-teal-700">
-          <Icon name="tabler:books" class="h-7 w-7 text-teal-600 dark:text-teal-400 transition-transform group-hover:scale-110" />
-          <h3 class="mt-4 text-base font-semibold text-gray-900 dark:text-white" style="font-family: 'Space Grotesk Variable', sans-serif;">{__('compatibility.cross_ref')}</h3>
-          <p class="mt-2 text-sm text-muted leading-relaxed">{__('compatibility.cross_ref_desc')}</p>
-          <span class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-teal-600 dark:text-teal-400">{__('compatibility.cross_ref_browse_link')} <Icon name="tabler:arrow-right" class="h-3 w-3"/></span>
+        <a href={L('/inquiry')} class="flex items-center justify-between gap-3 rounded-[4px] bg-[#F2F4F7] px-4 py-3.5 text-sm font-semibold text-[#1B2430] hover:bg-[#E7EBF0] dark:bg-[#161E27] dark:text-slate-100">
+          <span>{__('hub.quick_quote')}</span>
+          <Icon name={forwardChevron} class="h-4 w-4 shrink-0 text-[#0B5FA5]" />
         </a>
       </div>
     </div>
   </section>
 
-  <section class="bg-white dark:bg-slate-900 border-t border-gray-100 dark:border-slate-800">
-    <div class="mx-auto max-w-7xl px-6 py-14 lg:py-18">
-      <div data-reveal class="mb-10">
-        <h2 class="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white" style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.02em;">
-          {__('compatibility.evidence_title')}
-        </h2>
-        <p class="mt-2 text-sm text-muted max-w-2xl leading-relaxed">
-          {__('compatibility.evidence_desc')}
-        </p>
+  <!-- 4 Matching Methods Cards -->
+  <section class="border-t border-[#E2E7EC] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 py-12 sm:px-6 lg:px-10 lg:py-14 2xl:px-12">
+      <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">{__('compatibility.four_ways')}</h2>
+      <div class="mt-2 h-[3px] w-10 bg-[#0B5FA5]"></div>
+      <p class="mt-3 text-sm text-[#4E5D6C] dark:text-slate-400">{__('compatibility.four_ways_desc')}</p>
+
+      <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <a href={L('/compatibility/interface')} class="flex h-full flex-col rounded-[8px] border border-[#DCE2E8] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-shadow hover:shadow-[0_6px_18px_rgba(15,23,42,0.08)] dark:border-slate-700 dark:bg-[#161E27]">
+          <Icon name="tabler:plug" class="h-6 w-6 text-[#0B5FA5] dark:text-[#55A9F0]" />
+          <h3 class="mt-4 text-base font-bold text-[#1B2430] dark:text-white">{__('compatibility.by_interface')}</h3>
+          <p class="mt-2 text-sm text-[#4E5D6C] leading-relaxed dark:text-slate-300">{__('compatibility.interface_desc')}</p>
+          <span class="mt-auto pt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0B5FA5] dark:text-[#55A9F0]">{__('compatibility.interface_browse_link')} <Icon name={forwardArrow} class="h-3.5 w-3.5"/></span>
+        </a>
+        <a href={L('/compatibility/dimensions')} class="flex h-full flex-col rounded-[8px] border border-[#DCE2E8] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-shadow hover:shadow-[0_6px_18px_rgba(15,23,42,0.08)] dark:border-slate-700 dark:bg-[#161E27]">
+          <Icon name="tabler:ruler" class="h-6 w-6 text-[#0B5FA5] dark:text-[#55A9F0]" />
+          <h3 class="mt-4 text-base font-bold text-[#1B2430] dark:text-white">{__('compatibility.by_dimensions')}</h3>
+          <p class="mt-2 text-sm text-[#4E5D6C] leading-relaxed dark:text-slate-300">{__('compatibility.dimensions_desc')}</p>
+          <span class="mt-auto pt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0B5FA5] dark:text-[#55A9F0]">{__('compatibility.dimensions_browse_link')} <Icon name={forwardArrow} class="h-3.5 w-3.5"/></span>
+        </a>
+        <a href={L('/compatibility/electrical')} class="flex h-full flex-col rounded-[8px] border border-[#DCE2E8] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-shadow hover:shadow-[0_6px_18px_rgba(15,23,42,0.08)] dark:border-slate-700 dark:bg-[#161E27]">
+          <Icon name="tabler:bolt" class="h-6 w-6 text-[#0B5FA5] dark:text-[#55A9F0]" />
+          <h3 class="mt-4 text-base font-bold text-[#1B2430] dark:text-white">{__('compatibility.by_electrical')}</h3>
+          <p class="mt-2 text-sm text-[#4E5D6C] leading-relaxed dark:text-slate-300">{__('compatibility.electrical_desc')}</p>
+          <span class="mt-auto pt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0B5FA5] dark:text-[#55A9F0]">{__('compatibility.electrical_browse_link')} <Icon name={forwardArrow} class="h-3.5 w-3.5"/></span>
+        </a>
+        <a href={L('/compatibility/cross-reference')} class="flex h-full flex-col rounded-[8px] border border-[#DCE2E8] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-shadow hover:shadow-[0_6px_18px_rgba(15,23,42,0.08)] dark:border-slate-700 dark:bg-[#161E27]">
+          <Icon name="tabler:books" class="h-6 w-6 text-[#0B5FA5] dark:text-[#55A9F0]" />
+          <h3 class="mt-4 text-base font-bold text-[#1B2430] dark:text-white">{__('compatibility.cross_ref')}</h3>
+          <p class="mt-2 text-sm text-[#4E5D6C] leading-relaxed dark:text-slate-300">{__('compatibility.cross_ref_desc')}</p>
+          <span class="mt-auto pt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0B5FA5] dark:text-[#55A9F0]">{__('compatibility.cross_ref_browse_link')} <Icon name={forwardArrow} class="h-3.5 w-3.5"/></span>
+        </a>
       </div>
-      <div class="grid gap-8 lg:grid-cols-2">
-        <div data-reveal data-reveal-delay="1">
-          <h3 class="text-sm font-semibold text-gray-900 dark:text-white uppercase tracking-wider mb-4">{__('compatibility.evidence_types')}</h3>
-          <div class="space-y-3">
-            <div class="flex gap-3 rounded-lg border border-gray-100 p-4 dark:border-slate-800">
-              <Icon name="tabler:plug" class="h-5 w-5 text-teal-600 dark:text-teal-400 flex-shrink-0 mt-0.5" />
-              <div><p class="text-sm font-medium text-gray-900 dark:text-white">{__('compatibility.evidence_interface')}</p><p class="text-xs text-muted">{__('compatibility.evidence_interface_desc')}</p></div>
-            </div>
-            <div class="flex gap-3 rounded-lg border border-gray-100 p-4 dark:border-slate-800">
-              <Icon name="tabler:ruler" class="h-5 w-5 text-teal-600 dark:text-teal-400 flex-shrink-0 mt-0.5" />
-              <div><p class="text-sm font-medium text-gray-900 dark:text-white">{__('compatibility.evidence_dimensional')}</p><p class="text-xs text-muted">{__('compatibility.evidence_dimensional_desc')}</p></div>
-            </div>
-            <div class="flex gap-3 rounded-lg border border-gray-100 p-4 dark:border-slate-800">
-              <Icon name="tabler:bolt" class="h-5 w-5 text-teal-600 dark:text-teal-400 flex-shrink-0 mt-0.5" />
-              <div><p class="text-sm font-medium text-gray-900 dark:text-white">{__('compatibility.evidence_electrical')}</p><p class="text-xs text-muted">{__('compatibility.evidence_electrical_desc')}</p></div>
-            </div>
+    </div>
+  </section>
+
+  <!-- Flat #1B2430 Matching Matrix Table -->
+  <section class="border-t border-[#E2E7EC] bg-white dark:border-slate-800 dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 py-12 sm:px-6 lg:px-10 2xl:px-12">
+      <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">{__('compatibility.why_title')}</h2>
+      <div class="mt-2 h-[3px] w-10 bg-[#0B5FA5]"></div>
+      <p class="mt-3 max-w-3xl text-sm text-[#4E5D6C] dark:text-slate-300">{__('compatibility.why_desc')}</p>
+
+      <div class="mt-6 overflow-x-auto border border-[#DCE2E8] bg-white dark:border-slate-700 dark:bg-[#161E27]" tabindex="0" role="region" aria-label={__('compatibility.four_ways')}>
+        <table class="w-full min-w-[680px] text-sm">
+          <thead>
+            <tr class="bg-[#1B2430] text-white">
+              <th scope="col" class="px-5 py-3 text-start text-xs font-semibold uppercase tracking-wide">{locale === 'ar' ? 'الطريقة' : locale === 'es' ? 'Método' : 'Method'}</th>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-semibold uppercase tracking-wide">{locale === 'ar' ? 'ما يجب قياسه' : locale === 'es' ? 'Qué medir' : 'What to Measure'}</th>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-semibold uppercase tracking-wide">{locale === 'ar' ? 'مناسب لـ' : locale === 'es' ? 'Ideal para' : 'Best For'}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E2E7EC] dark:divide-slate-700">
+            {methodMatrix.map((row) => (
+              <tr class="transition-colors hover:bg-[#F5F9FD] dark:hover:bg-slate-800/60">
+                <td class="px-5 py-3.5 font-bold text-[#0B5FA5] dark:text-[#55A9F0]">
+                  <a href={L(row.href)} class="hover:underline">{row.method}</a>
+                </td>
+                <td class="px-5 py-3.5 text-[#3F4D5A] tabular-nums dark:text-slate-300">{row.measure}</td>
+                <td class="px-5 py-3.5 text-[#4E5D6C] dark:text-slate-300">{row.bestFor}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Evidence Types & Confidence Levels -->
+  <section class="border-t border-[#E2E7EC] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 py-12 sm:px-6 lg:px-10 2xl:px-12">
+      <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">{__('compatibility.evidence_title')}</h2>
+      <div class="mt-2 h-[3px] w-10 bg-[#0B5FA5]"></div>
+      <p class="mt-3 max-w-2xl text-sm text-[#4E5D6C] dark:text-slate-300">{__('compatibility.evidence_desc')}</p>
+
+      <div class="mt-7 grid gap-8 lg:grid-cols-2">
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#1B2430] dark:text-slate-200 mb-3">{__('compatibility.evidence_types')}</h3>
+          <div class="flex gap-3 rounded-[8px] border border-[#DCE2E8] bg-white p-4 dark:border-slate-700 dark:bg-[#161E27]">
+            <Icon name="tabler:plug" class="h-5 w-5 text-[#0B5FA5] flex-shrink-0 mt-0.5" />
+            <div><p class="text-sm font-bold text-[#1B2430] dark:text-white">{__('compatibility.evidence_interface')}</p><p class="text-sm text-[#4E5D6C] dark:text-slate-300 mt-0.5">{__('compatibility.evidence_interface_desc')}</p></div>
+          </div>
+          <div class="flex gap-3 rounded-[8px] border border-[#DCE2E8] bg-white p-4 dark:border-slate-700 dark:bg-[#161E27]">
+            <Icon name="tabler:ruler" class="h-5 w-5 text-[#0B5FA5] flex-shrink-0 mt-0.5" />
+            <div><p class="text-sm font-bold text-[#1B2430] dark:text-white">{__('compatibility.evidence_dimensional')}</p><p class="text-sm text-[#4E5D6C] dark:text-slate-300 mt-0.5">{__('compatibility.evidence_dimensional_desc')}</p></div>
+          </div>
+          <div class="flex gap-3 rounded-[8px] border border-[#DCE2E8] bg-white p-4 dark:border-slate-700 dark:bg-[#161E27]">
+            <Icon name="tabler:bolt" class="h-5 w-5 text-[#0B5FA5] flex-shrink-0 mt-0.5" />
+            <div><p class="text-sm font-bold text-[#1B2430] dark:text-white">{__('compatibility.evidence_electrical')}</p><p class="text-sm text-[#4E5D6C] dark:text-slate-300 mt-0.5">{__('compatibility.evidence_electrical_desc')}</p></div>
           </div>
         </div>
-        <div data-reveal data-reveal-delay="2">
-          <h3 class="text-sm font-semibold text-gray-900 dark:text-white uppercase tracking-wider mb-4">{__('compatibility.confidence_levels')}</h3>
-          <div class="space-y-3">
-            <div class="flex gap-3 rounded-lg border border-green-200 bg-green-50/50 p-4 dark:border-green-800 dark:bg-green-900/10">
-              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-green-600 text-xs font-bold text-white flex-shrink-0">&#x2713;</span>
-              <div><p class="text-sm font-medium text-green-800 dark:text-green-300">{__('compatibility.conf_guaranteed')}</p><p class="text-xs text-green-700 dark:text-green-400">{__('compatibility.conf_guaranteed_desc')}</p></div>
-            </div>
-            <div class="flex gap-3 rounded-lg border border-amber-200 bg-amber-50/50 p-4 dark:border-amber-800 dark:bg-amber-900/10">
-              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500 text-xs font-bold text-white flex-shrink-0">~</span>
-              <div><p class="text-sm font-medium text-amber-800 dark:text-amber-300">{__('compatibility.conf_most_common')}</p><p class="text-xs text-amber-700 dark:text-amber-400">{__('compatibility.conf_most_common_desc')}</p></div>
-            </div>
-            <div class="flex gap-3 rounded-lg border border-blue-200 bg-blue-50/50 p-4 dark:border-blue-800 dark:bg-blue-900/10">
-              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-blue-500 text-xs font-bold text-white flex-shrink-0">?</span>
-              <div><p class="text-sm font-medium text-blue-800 dark:text-blue-300">{__('compatibility.conf_needs_check')}</p><p class="text-xs text-blue-700 dark:text-blue-400">{__('compatibility.conf_needs_check_desc')}</p></div>
-            </div>
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#1B2430] dark:text-slate-200 mb-3">{__('compatibility.confidence_levels')}</h3>
+          <div class="flex gap-3 rounded-[8px] border border-green-200 bg-green-50/70 p-4 dark:border-green-800 dark:bg-green-900/15">
+            <span class="flex h-6 w-6 items-center justify-center rounded-[4px] bg-green-700 text-xs font-bold text-white flex-shrink-0">&#x2713;</span>
+            <div><p class="text-sm font-bold text-green-900 dark:text-green-300">{__('compatibility.conf_guaranteed')}</p><p class="text-sm text-green-800 dark:text-green-400 mt-0.5">{__('compatibility.conf_guaranteed_desc')}</p></div>
+          </div>
+          <div class="flex gap-3 rounded-[8px] border border-amber-200 bg-amber-50/70 p-4 dark:border-amber-800 dark:bg-amber-900/15">
+            <span class="flex h-6 w-6 items-center justify-center rounded-[4px] bg-amber-600 text-xs font-bold text-white flex-shrink-0">~</span>
+            <div><p class="text-sm font-bold text-amber-900 dark:text-amber-300">{__('compatibility.conf_most_common')}</p><p class="text-sm text-amber-800 dark:text-amber-400 mt-0.5">{__('compatibility.conf_most_common_desc')}</p></div>
+          </div>
+          <div class="flex gap-3 rounded-[8px] border border-[#BFD6EE] bg-[#EAF2FA]/70 p-4 dark:border-sky-800 dark:bg-sky-900/15">
+            <span class="flex h-6 w-6 items-center justify-center rounded-[4px] bg-[#0B5FA5] text-xs font-bold text-white flex-shrink-0">?</span>
+            <div><p class="text-sm font-bold text-[#084D85] dark:text-[#7CC0F8]">{__('compatibility.conf_needs_check')}</p><p class="text-sm text-[#2E5E8A] dark:text-sky-300 mt-0.5">{__('compatibility.conf_needs_check_desc')}</p></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="bg-gray-50 dark:bg-slate-800/30 border-t border-gray-100 dark:border-slate-800">
-    <div class="mx-auto max-w-7xl px-6 py-14 lg:py-18">
-      <div data-reveal class="mb-10">
-        <h2 class="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white" style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.02em;">
-          {__('compatibility.step_title')}
-        </h2>
-        <p class="mt-2 text-sm text-muted">{__('compatibility.step_desc')}</p>
-      </div>
-      <div class="grid gap-8 md:grid-cols-2 max-w-4xl">
-        <div data-reveal data-reveal-delay="1">
-          <span class="text-3xl font-bold text-teal-600/25 dark:text-teal-400/20" style="font-family: 'Space Grotesk Variable', sans-serif;">01</span>
-          <h3 class="mt-3 text-lg font-semibold text-gray-900 dark:text-white">{__('compatibility.step1_title')}</h3>
-          <p class="mt-2 text-sm text-muted leading-relaxed">{__('compatibility.step1_desc')}</p>
-        </div>
-        <div data-reveal data-reveal-delay="2">
-          <span class="text-3xl font-bold text-teal-600/25 dark:text-teal-400/20" style="font-family: 'Space Grotesk Variable', sans-serif;">02</span>
-          <h3 class="mt-3 text-lg font-semibold text-gray-900 dark:text-white">{__('compatibility.step2_title')}</h3>
-          <p class="mt-2 text-sm text-muted leading-relaxed">{__('compatibility.step2_desc')}</p>
-        </div>
-        <div data-reveal data-reveal-delay="3">
-          <span class="text-3xl font-bold text-teal-600/25 dark:text-teal-400/20" style="font-family: 'Space Grotesk Variable', sans-serif;">03</span>
-          <h3 class="mt-3 text-lg font-semibold text-gray-900 dark:text-white">{__('compatibility.step3_title')}</h3>
-          <p class="mt-2 text-sm text-muted leading-relaxed">{__('compatibility.step3_desc')}</p>
-        </div>
-        <div data-reveal data-reveal-delay="4">
-          <span class="text-3xl font-bold text-teal-600/25 dark:text-teal-400/20" style="font-family: 'Space Grotesk Variable', sans-serif;">04</span>
-          <h3 class="mt-3 text-lg font-semibold text-gray-900 dark:text-white">{__('compatibility.step4_title')}</h3>
-          <p class="mt-2 text-sm text-muted leading-relaxed">{__('compatibility.step4_desc')}</p>
-        </div>
-      </div>
-
-      <div data-reveal class="mt-12 flex flex-col sm:flex-row gap-3">
-        <a href={L('/how-to-identify-part-number')} class="inline-flex items-center gap-2 rounded-lg bg-teal-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-500">
-          {__('compatibility.full_guide_cta')} <Icon name="tabler:arrow-right" class="h-4 w-4"/>
-        </a>
-        <a href={L('/inquiry')} class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50 dark:border-slate-600 dark:bg-slate-800 dark:text-gray-300 dark:hover:bg-slate-700">
-          <Icon name="tabler:mail" class="h-4 w-4"/> {__('compatibility.not_sure_cta')}
-        </a>
+  <!-- 4-Step Identification Row -->
+  <section class="border-t border-[#E2E7EC] bg-white dark:border-slate-800 dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 py-12 sm:px-6 lg:px-10 2xl:px-12">
+      <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">{__('compatibility.step_title')}</h2>
+      <div class="mt-2 h-[3px] w-10 bg-[#0B5FA5]"></div>
+      <p class="mt-3 text-sm text-[#4E5D6C] dark:text-slate-400">{__('compatibility.step_desc')}</p>
+      <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {[
+          ['01', __('compatibility.step1_title'), __('compatibility.step1_desc')],
+          ['02', __('compatibility.step2_title'), __('compatibility.step2_desc')],
+          ['03', __('compatibility.step3_title'), __('compatibility.step3_desc')],
+          ['04', __('compatibility.step4_title'), __('compatibility.step4_desc')],
+        ].map(([num, title, desc]) => (
+          <div class="rounded-[8px] border border-[#DCE2E8] bg-[#F5F7F9] p-6 dark:border-slate-700 dark:bg-[#161E27]">
+            <span class="inline-flex h-7 w-7 items-center justify-center rounded-[4px] bg-[#1B2430] text-xs font-bold text-white">{num}</span>
+            <h3 class="mt-3 text-base font-bold text-[#1B2430] dark:text-white">{title}</h3>
+            <p class="mt-2 text-sm text-[#4E5D6C] leading-relaxed dark:text-slate-300">{desc}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="bg-slate-950 text-white">
-    <div class="mx-auto max-w-3xl px-6 py-16 text-center lg:py-20">
-      <h2 class="text-2xl font-semibold tracking-tight" style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.02em;">
-        {__('compatibility.cta_title')}
-      </h2>
-      <p class="mt-4 text-base text-gray-400 max-w-xl mx-auto leading-relaxed">
-        {__('compatibility.cta_desc')}
-      </p>
-      <div class="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-        <a href={L('/inquiry')} class="inline-flex items-center gap-2 rounded-lg bg-teal-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-500">
-          <Icon name="tabler:mail" class="h-4 w-4"/> {__('compatibility.request_quote')}
-        </a>
-        <a href={L('/compatibility/interface')} class="inline-flex items-center gap-2 rounded-lg border border-white/15 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/5">
-          {__('compatibility.start_matching')} <Icon name="tabler:arrow-right" class="h-4 w-4"/>
-        </a>
+  <!-- Technical Guides -->
+  {guideResources.length > 0 && (
+    <section class="border-t border-[#E2E7EC] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+      <div class="mx-auto max-w-[1680px] px-4 py-12 sm:px-6 lg:px-10 2xl:px-12">
+        <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">{__('hub.guides_title')}</h2>
+        <div class="mt-2 mb-6 h-[3px] w-10 bg-[#0B5FA5]"></div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {guideResources.map((res) => (
+            <a href={L(res.href)} class="flex h-full flex-col overflow-hidden rounded-[8px] border border-[#DCE2E8] bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-shadow hover:shadow-[0_6px_18px_rgba(15,23,42,0.08)] dark:border-slate-700 dark:bg-[#161E27]">
+              <div class={`relative aspect-[16/10] w-full overflow-hidden ${res.isProduct ? 'border-b border-[#E5E9EE] bg-white p-4' : 'bg-[#ECEFF3]'}`}>
+                {res.image && <img src={res.image} alt={res.title} width="1200" height="630" class={res.isProduct ? 'h-full w-full object-contain' : 'h-full w-full object-cover'} loading="lazy" />}
+                <span class="absolute start-3 top-3 rounded-[4px] bg-[#1B2430]/90 px-2 py-0.5 text-xs font-semibold text-white">{__('hub.badge_article')}</span>
+              </div>
+              <div class="flex flex-1 flex-col p-5">
+                <h3 class="text-base font-bold text-[#1B2430] dark:text-white line-clamp-2">{res.title}</h3>
+                {res.excerpt && <p class="mt-2 text-sm text-[#4E5D6C] line-clamp-2 dark:text-slate-300">{res.excerpt}</p>}
+                <span class="mt-auto pt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0B5FA5]">{__('hub.read_article')} <Icon name={forwardArrow} class="h-3.5 w-3.5" /></span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- FAQ -->
+  <section class="border-t border-[#E2E7EC] bg-white dark:border-slate-800 dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 py-12 sm:px-6 lg:px-10 2xl:px-12">
+      <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">{__('hub.faq_title')}</h2>
+      <div class="mt-2 mb-5 h-[3px] w-10 bg-[#0B5FA5]"></div>
+      <div class="grid gap-x-10 lg:grid-cols-2">
+        {faqs.map((faq) => (
+          <details class="group border-b border-[#DCE2E8] dark:border-slate-700">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-semibold text-[#1B2430] hover:text-[#0B5FA5] dark:text-white">
+              <span>{faq.question}</span>
+              <Icon name="tabler:chevron-down" class="h-4 w-4 shrink-0 text-[#0B5FA5] transition-transform group-open:rotate-180" />
+            </summary>
+            <p class="pb-4 pe-8 text-sm leading-relaxed text-[#4E5D6C] dark:text-slate-300">{faq.answer}</p>
+          </details>
+        ))}
       </div>
     </div>
   </section>

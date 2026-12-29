@@ -26,3 +26,7 @@ pnpm-lock.yaml
 
 .astro
 .deploy-manifest.json
+
+# Private purchasing records (supplier details and costs)
+/p0-candidates-*.csv
+/product-gaps-*.csv

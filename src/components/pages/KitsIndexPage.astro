@@ -1,0 +1,133 @@
+---
+import Layout from '~/layouts/InquiryLayout.astro';
+import { Icon } from 'astro-icon/components';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { COOLERFIT_URL, KITS } from '~/data/kits';
+import { defaultLang, localeLink, useTranslations, type Locale } from '~/i18n/utils';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = defaultLang } = Astro.props;
+const __ = useTranslations(locale);
+const L = (path: string) => localeLink(path, locale);
+const tr = (en: string, es: string, ar: string) => ({ en, es, ar })[locale];
+const forwardArrow = locale === 'ar' ? 'tabler:arrow-left' : 'tabler:arrow-right';
+
+const title = tr(
+  'Repair & Maintenance Quote Sets',
+  'Juegos de reparación y mantenimiento',
+  'مجموعات الصيانة والإصلاح لطلب العرض'
+);
+const lead = tr(
+  'Bundle commonly paired catalog parts in one inquiry. Every item is checked separately for voltage, thread, size and quantity — no pre-boxed guesswork.',
+  'Agrupa piezas relacionadas del catálogo en una sola cotización. Cada componente se selecciona y verifica por separado.',
+  'اجمع القطع المترابطة من الكتالوج في استفسار واحد مع التحقق من الجهد والسن والمقاس والكمية لكل قطعة.'
+);
+---
+
+<Layout
+  metadata={{
+    title: `${title} | EVAPFit`,
+    description: lead,
+    ignoreTitleTemplate: true,
+  }}
+  locale={locale}
+>
+  <StructuredData
+    type="BreadcrumbList"
+    items={[
+      { name: __('breadcrumb.home'), url: L('/') },
+      { name: __('nav.all_products'), url: L('/collections') },
+      { name: title, url: L('/kits') },
+    ]}
+  />
+
+  <div class="border-b border-[#DCE2E8] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 py-2.5 text-xs text-[#4E5D6C] sm:px-6 lg:px-10 2xl:px-12">
+      <a href={L('/')} class="hover:text-[#0B5FA5] hover:underline">{__('breadcrumb.home')}</a>
+      <span class="mx-1.5 text-[#AEB8C2]">/</span>
+      <span class="font-medium text-[#1B2430] dark:text-slate-200">{title}</span>
+    </div>
+  </div>
+
+  <section class="border-b border-[#E2E7EC] bg-white dark:border-slate-800 dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 py-10 sm:px-6 lg:px-10 2xl:px-12">
+      <p class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#0B5FA5] dark:text-[#55A9F0]">
+        <Icon name="tabler:package" class="h-4 w-4" />
+        <span>{tr('Bundle & Verify Quote Sets', 'Cotización agrupada y verificada', 'مجموعات تسعير قابلة للتخصيص')}</span>
+      </p>
+      <h1 class="mt-1.5 text-2xl font-bold leading-[1.18] tracking-[-0.02em] text-[#1B2430] dark:text-white sm:text-[34px]">{title}</h1>
+      <div class="mt-2.5 h-[3px] w-10 bg-[#0B5FA5]"></div>
+      <p class="mt-3 max-w-3xl text-base leading-relaxed text-[#4E5D6C] dark:text-slate-300">{lead}</p>
+      <div class="mt-5 flex flex-wrap gap-3 text-xs font-semibold">
+        <a href={L('/tools/cooling-pad-size-quote')} class="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-[#BCC5CF] bg-white px-3.5 text-[#1B2430] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
+          <Icon name="tabler:ruler-measure" class="h-4 w-4 text-[#0B5FA5] dark:text-[#55A9F0]" />
+          <span>{tr('Cooling pad size tool', 'Herramienta de paneles', 'أداة مقاسات الوسادات')}</span>
+        </a>
+        <a href={L('/tools/water-pump-match')} class="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-[#BCC5CF] bg-white px-3.5 text-[#1B2430] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
+          <Icon name="tabler:droplets" class="h-4 w-4 text-[#0B5FA5] dark:text-[#55A9F0]" />
+          <span>{tr('Pump nameplate match', 'Comparador de bombas', 'مطابقة المضخة')}</span>
+        </a>
+        <a href={L('/wholesale')} class="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-[#BCC5CF] bg-white px-3.5 text-[#1B2430] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
+          <span>{__('nav.wholesale')}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#F5F7F9] py-10 dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 sm:px-6 lg:px-10 2xl:px-12">
+      <div class="grid gap-6 md:grid-cols-2">
+        {KITS.map((kit) => (
+          <article class="flex h-full flex-col overflow-hidden rounded-[8px] border border-[#DCE2E8] bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-shadow hover:shadow-[0_6px_18px_rgba(15,23,42,0.08)] dark:border-slate-700 dark:bg-[#161E27]">
+            <div class="flex aspect-[16/8] items-center justify-between gap-4 border-b border-[#E5E9EE] bg-[#F8FAFC] px-6 py-4 dark:border-slate-700 dark:bg-slate-800/60">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class={`rounded-[3px] px-2 py-0.5 text-[11px] font-bold ${kit.priority === 'P0' ? 'bg-[#0B5FA5] text-white' : 'bg-[#EAF2FA] text-[#0B5FA5] dark:bg-sky-900/40 dark:text-[#7CC0F5]'}`}>
+                    {kit.priority === 'P0' ? tr('Core Set', 'Principal', 'أساسية') : tr('Electrical Verify', 'Verificación eléctrica', 'تحقق كهربائي')}
+                  </span>
+                  <span class="text-xs font-medium text-[#6B7785] tabular-nums dark:text-slate-400">
+                    {kit.items.length} {tr('parts', 'piezas', 'قطع')}
+                  </span>
+                </div>
+                <h2 class="mt-2 text-lg font-bold leading-snug text-[#1B2430] dark:text-white">{kit.title[locale]}</h2>
+              </div>
+              <img src={kit.heroImage} alt={kit.title[locale]} width="160" height="160" class="h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28" loading="lazy" />
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-sm leading-relaxed text-[#4E5D6C] dark:text-slate-300">{kit.shortDesc[locale]}</p>
+              <div class="mt-auto pt-5 flex flex-wrap items-center gap-3">
+                <a
+                  href={L(`/kits/${kit.slug}`)}
+                  class="inline-flex h-10 items-center gap-1.5 rounded-[4px] bg-[#1B2430] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#121820] dark:bg-[#0B5FA5] dark:hover:bg-[#084D85]"
+                >
+                  <span>{tr('Select parts & add to quote', 'Elegir piezas y cotizar', 'اختر القطع وأضف للاستفسار')}</span>
+                  <Icon name={forwardArrow} class="h-3.5 w-3.5" />
+                </a>
+                {kit.hasCoolerFitBridge && (
+                  <a
+                    href={COOLERFIT_URL}
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex h-10 items-center gap-1.5 rounded-[4px] border border-[#0B5FA5] px-3.5 text-xs font-semibold text-[#0B5FA5] hover:bg-[#EAF2FA] dark:border-[#55A9F0] dark:text-[#7CC0F5]"
+                  >
+                    <span>{tr('Winter covers at CoolerFit ↗', 'Fundas en CoolerFit ↗', 'أغطية الشتاء لدى CoolerFit ↗')}</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <aside class="mt-8 rounded-[8px] border border-[#DCE2E8] bg-white p-5 text-sm leading-relaxed text-[#4E5D6C] dark:border-slate-700 dark:bg-[#161E27] dark:text-slate-300">
+        <strong class="text-[#1B2430] dark:text-white">{tr('Need off-season weather covers?', '¿Necesitas fundas para invierno?', 'هل تحتاج أغطية حماية خارجية؟')}</strong>{' '}
+        {tr('Our sister site', 'Nuestro sitio hermano', 'موقعنا الشقيق')}{' '}
+        <a href={COOLERFIT_URL} target="_blank" rel="noopener" class="font-semibold text-[#0B5FA5] underline dark:text-[#7CC0F5]">CoolerFit (aircoolercover.com)</a>{' '}
+        {tr('focuses specifically on evaporative and swamp cooler outdoor covers.', 'se especializa en fundas exteriores para enfriadores evaporativos.', 'متخصص في الأغطية الخارجية لمبردات الهواء التبخيرية.')}
+      </aside>
+    </div>
+  </section>
+</Layout>

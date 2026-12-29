@@ -1,10 +1,23 @@
 ---
+import { normalizePartText, partAliases } from '~/utils/part-search';
 import Layout from '~/layouts/InquiryLayout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
 import { Icon } from 'astro-icon/components';
 import { systemsData } from '~/data/systems';
 import { getAllProducts } from '~/data/product-helpers';
 import ProductCard from '~/components/inquiry/ProductCard.astro';
-import { useTranslations, defaultLang, localeLink, getSystemName } from '~/i18n/utils';
+import {
+  useTranslations,
+  defaultLang,
+  localeLink,
+  getSystemName,
+  getAreaName,
+  getProductName,
+  getProductDescription,
+  getSpecLabel,
+  getSpecValue,
+  getCompatItem,
+} from '~/i18n/utils';
 
 export interface Props {
   locale?: 'en' | 'ar' | 'es';
@@ -14,237 +27,1098 @@ const { locale = defaultLang } = Astro.props;
 const __ = useTranslations(locale);
 const L = (path: string) => localeLink(path, locale);
 
-const productsData = await getAllProducts();
+const rawProducts = await getAllProducts();
+const mainSystems = systemsData.filter((s) => s.slug !== 'compatibility');
 
-const systemGroups = systemsData
+const enrichedProducts = rawProducts.map((product) => {
+  const haystack = [
+    product.slug,
+    product.name,
+    product.description,
+    product.category,
+    product.areaSlug,
+    ...product.specs.map((s) => `${s.label} ${s.value}`),
+    ...product.compatibility,
+  ]
+    .join(' ')
+    .toLowerCase();
+
+  const voltages: string[] = [];
+  if (/\b110\s*v\b|110\/120|100-240/i.test(haystack)) voltages.push('110v');
+  if (/\b220\s*v\b|220\/240|100-240/i.test(haystack)) voltages.push('220v');
+
+  const ifaces: string[] = [];
+  if (/thread|npt|bsp|g1\/2|1\/2"/i.test(haystack)) ifaces.push('threaded');
+  if (/push[\s-]?fit|quick[\s-]?connect/i.test(haystack)) ifaces.push('push-fit');
+  if (/flange/i.test(haystack)) ifaces.push('flange');
+
+  const isUniversal = /universal/i.test(haystack);
+  const moqNum = Number.parseInt(String(product.moq || '').replace(/[^\d]/g, ''), 10) || Number.MAX_SAFE_INTEGER;
+  const displayName = getProductName(product, locale);
+  const displayDesc = getProductDescription(product, locale);
+
+  return {
+    product,
+    displayName,
+    displayDesc,
+    systemName: getSystemName(product.systemSlug, locale),
+    areaName: getAreaName(product.areaSlug, locale),
+    voltages,
+    ifaces,
+    isUniversal,
+    moqNum,
+    displayMoq: product.moq === 'On request' ? __('uv.quote') : product.moq,
+    searchText: normalizePartText([
+      displayName, displayDesc, haystack, product.productTypeSlug, partAliases[product.productTypeSlug],
+      ...product.specs.map((spec) => getSpecValue(spec.value, locale)),
+    ].join(' ')),
+  };
+});
+
+const totalParts = enrichedProducts.length;
+const totalTypes = new Set(rawProducts.map((p) => p.productTypeSlug)).size;
+
+const systemFacets = mainSystems
   .map((sys) => ({
-    system: sys,
-    products: productsData.filter((p) => p.systemSlug === sys.slug),
+    value: sys.slug,
+    label: getSystemName(sys.slug, locale),
+    count: enrichedProducts.filter((e) => e.product.systemSlug === sys.slug).length,
   }))
-  .filter((g) => g.products.length > 0);
+  .filter((f) => f.count > 0);
 
-const totalParts = productsData.length;
-const totalSystems = systemGroups.length;
-const totalTypes = new Set(productsData.map((p) => p.productTypeSlug)).size;
+const voltageFacets = [
+  { value: '110v', label: '110V', count: enrichedProducts.filter((e) => e.voltages.includes('110v')).length },
+  { value: '220v', label: '220V', count: enrichedProducts.filter((e) => e.voltages.includes('220v')).length },
+].filter((f) => f.count > 0);
+
+const ifaceFacets = [
+  { value: 'threaded', label: __('home.param_threaded'), count: enrichedProducts.filter((e) => e.ifaces.includes('threaded')).length },
+  { value: 'push-fit', label: __('home.param_pushfit'), count: enrichedProducts.filter((e) => e.ifaces.includes('push-fit')).length },
+  { value: 'flange', label: __('home.param_flange'), count: enrichedProducts.filter((e) => e.ifaces.includes('flange')).length },
+].filter((f) => f.count > 0);
+
+const universalCount = enrichedProducts.filter((e) => e.isUniversal).length;
 ---
 
 <Layout metadata={{ title: __('all_products.title'), description: __('all_products.desc'), ignoreTitleTemplate: true }} locale={locale}>
-  <section class="relative overflow-hidden border-b border-gray-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-    <div class="absolute inset-0 hidden tech-grid opacity-40 sm:block"></div>
-    <div class="relative mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-12 lg:py-16">
-      <div class="max-w-2xl">
-        <p class="hidden text-xs font-semibold uppercase tracking-[0.18em] text-teal-600 dark:text-teal-400 sm:block">
-          {__('all_products.heading')}
-        </p>
-        <h1
-          class="text-2xl font-semibold leading-[1.15] text-gray-900 dark:text-white sm:mt-3 sm:text-5xl sm:font-bold text-balance"
-          style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.03em;"
-        >
-          {__('all_products.all_parts')}
-        </h1>
-        <p class="mt-4 hidden text-lg leading-relaxed text-gray-600 dark:text-gray-300 sm:block">
-          {__('all_products.desc')}
-        </p>
-      </div>
-
-      <div class="mt-4 max-w-2xl sm:mt-8">
-        <label for="product-search" class="sr-only">Search products by name, spec, or keyword</label>
-        <div class="relative">
-          <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
-            <Icon name="tabler:search" class="h-5 w-5 text-gray-400 dark:text-gray-500" />
-          </span>
-          <input
-            id="product-search"
-            type="text"
-            placeholder={__('all_products.search_placeholder')}
-            aria-label={__('all_products.search_placeholder')}
-            class="w-full rounded-lg border border-gray-300 bg-white py-3.5 pl-12 pr-12 text-base text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-teal-400 sm:rounded-xl sm:text-sm"
-          />
-          <button
-            id="search-clear"
-            type="button"
-            aria-label={__('all_products.clear_search')}
-            class="absolute inset-y-0 right-0 hidden items-center pr-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
-          >
-            <Icon name="tabler:x" class="h-5 w-5" />
-          </button>
+  <StructuredData
+    type="CollectionPage"
+    collection={{
+      name: __('all_products.all_parts'),
+      description: __('all_products.desc'),
+      url: L('/collections'),
+      items: systemFacets.map(({ value, label }) => ({ name: label, url: L('/' + value) })),
+    }}
+  />
+  <!-- Compact industrial header strip -->
+  <section class="border-b border-[#DCE2E8] bg-white dark:border-slate-800 dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 py-6 sm:px-6 lg:px-10 2xl:px-12">
+      <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h1 class="text-2xl font-bold leading-[1.18] tracking-[-0.02em] text-[#1B2430] dark:text-white sm:text-[32px]">
+            {__('all_products.all_parts')}
+          </h1>
+          <p class="mt-1 text-sm text-[#4E5D6C] dark:text-slate-400">
+            <span class="font-semibold text-[#1B2430] tabular-nums dark:text-white">{totalParts}</span> {__('home.stats_parts')} ·
+            <span class="font-semibold text-[#1B2430] tabular-nums dark:text-white"> {totalTypes}</span> {__('home.stats_types')} ·
+            <span class="font-semibold text-[#1B2430] tabular-nums dark:text-white"> {systemFacets.length}</span> {__('home.stats_systems')}
+          </p>
         </div>
-      </div>
-
-      <div class="mt-6 hidden flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-500 dark:text-gray-400 sm:flex">
-        <span><span class="font-semibold text-gray-900 dark:text-white tabular-nums">{totalParts}</span> {__('home.stats_parts')}</span>
-        <span class="h-3 w-px bg-gray-300 dark:bg-slate-700"></span>
-        <span><span class="font-semibold text-gray-900 dark:text-white tabular-nums">{totalTypes}</span> {__('home.stats_types')}</span>
-        <span class="h-3 w-px bg-gray-300 dark:bg-slate-700"></span>
-        <span><span class="font-semibold text-gray-900 dark:text-white tabular-nums">{totalSystems}</span> {__('home.stats_systems')}</span>
-        <span class="h-3 w-px bg-gray-300 dark:bg-slate-700"></span>
-        <span>{__('all_products.direct_inquiry')}</span>
+          <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[#0B5FA5] dark:text-[#55A9F0]">
+            <a class="hover:underline" href={L('/evaporation-system/cooling-media')}>{__('shop.pads')}</a>
+            <a class="hover:underline" href={L('/water-system/water-pump-power')}>{__('home.tile_water_pumps')}</a>
+            <a class="hover:underline" href={L('/electrical-controls/motors-drive')}>{__('home.tile_motors_caps')}</a>
+          </div>
       </div>
     </div>
   </section>
 
-  <section class="bg-gray-50 dark:bg-slate-800/30">
-    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-12 lg:py-16">
-      <div id="search-meta" class="mb-6 hidden">
-        <div class="flex items-center justify-between rounded-lg border border-gray-200 bg-white px-4 py-2.5 dark:border-slate-700 dark:bg-slate-900">
-          <p id="search-results-count" class="text-sm text-gray-600 dark:text-gray-300"></p>
-          <button
-            id="search-reset"
-            type="button"
-            class="text-xs font-semibold text-teal-600 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
-          >
-            {__('all_products.clear_search')}
-          </button>
-        </div>
-      </div>
+  <!-- Main catalog workspace: Facet Sidebar + igus-style Engineering Selection Table (default) / Cards -->
+  <section class="bg-[#F5F7F9] dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 py-7 sm:px-6 lg:px-10 2xl:px-12 lg:grid lg:grid-cols-[252px_minmax(0,1fr)] xl:grid-cols-[272px_minmax(0,1fr)] lg:gap-6">
+      <!-- Left Faceted Filter Sidebar -->
+      <aside class="mb-4 lg:mb-0">
+        <details id="filter-panel" open class="border border-[#DCE2E8] bg-white dark:border-slate-700 dark:bg-[#161E27]">
+          <summary class="flex cursor-pointer items-center justify-between border-b border-[#E5E9EE] px-4 py-3 text-sm font-bold text-[#1B2430] dark:border-slate-700 dark:text-white">
+            <span class="inline-flex items-center gap-2">
+              <Icon name="tabler:filter" class="h-4 w-4 text-[#0B5FA5] dark:text-[#4A9FE8]" />
+              <span>{__('catalog.filters')}</span>
+            </span>
+            <span class="text-xs font-medium text-[#0B5FA5] lg:hidden dark:text-[#4A9FE8]">▼</span>
+          </summary>
 
-      <div id="catalog-wrapper">
-        {systemGroups.map(({ system, products }) => (
-          <div data-system-group class="mb-7 last:mb-0 sm:mb-10">
-            <div class="mb-4 flex items-center gap-3">
-              <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-600 dark:bg-teal-500/10 dark:text-teal-400">
-                <Icon name={system.icon} class="h-4 w-4" />
-              </span>
-              <div class="flex-1 min-w-0">
-                <h2
-                  class="text-lg font-bold text-gray-900 dark:text-white"
-                  style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.02em;"
-                >
-                  {getSystemName(system.slug, locale)}
-                </h2>
+          <div class="divide-y divide-[#E5E9EE] px-4 dark:divide-slate-700/70">
+            <fieldset class="min-w-0 py-3.5">
+              <legend class="mb-2 text-xs font-bold uppercase tracking-wide text-[#1F2933] dark:text-slate-200">{__('catalog.filter_system')}</legend>
+              <div class="space-y-1.5">
+                {systemFacets.map((f) => (
+                  <label class="flex cursor-pointer items-center justify-between gap-2 text-sm text-[#1F2933] hover:text-[#0B5FA5] dark:text-slate-200">
+                    <span class="flex min-w-0 items-center gap-2">
+                      <input type="checkbox" data-facet="system" value={f.value} class="h-3.5 w-3.5 shrink-0 rounded-none border-[#AEB8C2] accent-[#0B5FA5]" />
+                      <span class="truncate">{f.label}</span>
+                    </span>
+                    <span class="shrink-0 text-xs text-[#6B7785] tabular-nums dark:text-slate-400">{f.count}</span>
+                  </label>
+                ))}
               </div>
-              <a
-                href={L(`/${system.slug}`)}
-                class="flex-shrink-0 text-xs font-semibold text-teal-600 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
+            </fieldset>
+
+            {voltageFacets.length > 0 && (
+              <fieldset class="min-w-0 py-3.5">
+                <legend class="mb-2 text-xs font-bold uppercase tracking-wide text-[#1F2933] dark:text-slate-200">{__('catalog.filter_voltage')}</legend>
+                <div class="space-y-1.5">
+                  {voltageFacets.map((f) => (
+                    <label class="flex cursor-pointer items-center justify-between gap-2 text-sm text-[#1F2933] hover:text-[#0B5FA5] dark:text-slate-200">
+                      <span class="flex min-w-0 items-center gap-2">
+                        <input type="checkbox" data-facet="voltage" value={f.value} class="h-3.5 w-3.5 shrink-0 rounded-none border-[#AEB8C2] accent-[#0B5FA5]" />
+                        <span>{f.label}</span>
+                      </span>
+                      <span class="shrink-0 text-xs text-[#6B7785] tabular-nums dark:text-slate-400">{f.count}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+
+            {ifaceFacets.length > 0 && (
+              <fieldset class="min-w-0 py-3.5">
+                <legend class="mb-2 text-xs font-bold uppercase tracking-wide text-[#1F2933] dark:text-slate-200">{__('catalog.filter_connection')}</legend>
+                <div class="space-y-1.5">
+                  {ifaceFacets.map((f) => (
+                    <label class="flex cursor-pointer items-center justify-between gap-2 text-sm text-[#1F2933] hover:text-[#0B5FA5] dark:text-slate-200">
+                      <span class="flex min-w-0 items-center gap-2">
+                        <input type="checkbox" data-facet="iface" value={f.value} class="h-3.5 w-3.5 shrink-0 rounded-none border-[#AEB8C2] accent-[#0B5FA5]" />
+                        <span class="truncate">{f.label}</span>
+                      </span>
+                      <span class="shrink-0 text-xs text-[#6B7785] tabular-nums dark:text-slate-400">{f.count}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+
+            {universalCount > 0 && (
+              <fieldset class="min-w-0 py-3.5">
+                <legend class="mb-2 text-xs font-bold uppercase tracking-wide text-[#1F2933] dark:text-slate-200">{__('catalog.filter_fitment')}</legend>
+                <label class="flex cursor-pointer items-center justify-between gap-2 text-sm text-[#1F2933] hover:text-[#0B5FA5] dark:text-slate-200">
+                  <span class="flex min-w-0 items-center gap-2">
+                    <input type="checkbox" data-facet="fit" value="universal" class="h-3.5 w-3.5 shrink-0 rounded-none border-[#AEB8C2] accent-[#0B5FA5]" />
+                    <span>{__('home.param_universal')}</span>
+                  </span>
+                  <span class="shrink-0 text-xs text-[#6B7785] tabular-nums dark:text-slate-400">{universalCount}</span>
+                </label>
+              </fieldset>
+            )}
+
+            <div class="py-3">
+              <button
+                id="clear-all-filters"
+                type="button"
+                class="w-full border border-[#DCE2E8] bg-[#F8FAFC] px-3 py-1.5 text-sm font-semibold text-[#1F2933] transition-colors hover:border-[#0B5FA5] hover:text-[#0B5FA5] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
               >
-                {__('cta.view_system')}
-              </a>
-              <span class="flex-shrink-0 tech-label text-gray-400 dark:text-gray-500">
-                <span data-count class="tabular-nums">{products.length}</span> {__('home.stats_parts')}
-              </span>
-            </div>
-
-            <div class="grid gap-2.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
-              {products.map((product) => (
-                <ProductCard product={product} locale={locale} />
-              ))}
+                {__('catalog.clear_all')}
+              </button>
             </div>
           </div>
-        ))}
+        </details>
+      </aside>
 
-        <div id="no-results" class="hidden py-16 text-center">
-          <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 dark:bg-slate-800">
-            <Icon name="tabler:search-off" class="h-8 w-8 text-gray-400 dark:text-gray-500" />
+      <!-- Results column -->
+      <div class="min-w-0">
+        <!-- Toolbar -->
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-4 border border-[#DCE2E8] bg-white px-5 py-4 dark:border-slate-700 dark:bg-[#161E27]">
+          <div class="flex flex-wrap items-center gap-4">
+            <p id="results-count" class="text-sm font-medium text-[#4E5D6C] dark:text-slate-300" aria-live="polite">
+              {__('catalog.showing')} <span class="font-bold text-[#1B2430] tabular-nums dark:text-white">{totalParts}</span> {__('catalog.of')} <span class="font-bold text-[#1B2430] tabular-nums dark:text-white">{totalParts}</span> {__('catalog.parts_unit')}
+            </p>
+            <button
+              id="share-link-btn"
+              type="button"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B5FA5] hover:underline dark:text-[#55A9F0]"
+            >
+              <Icon name="tabler:link" class="h-3.5 w-3.5" />
+              <span id="share-link-label">{__('catalog.share_link')}</span>
+            </button>
           </div>
-          <h3
-            class="mt-4 text-xl font-bold text-gray-900 dark:text-white"
-            style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.02em;"
+
+          <div class="flex min-w-0 flex-wrap items-center gap-2">
+            <label for="catalog-sort" class="sr-only">Sort</label>
+            <select
+              id="catalog-sort"
+              class="h-9 border border-[#BCC5CF] bg-white px-3 text-sm font-medium text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+            >
+              <option value="default">{__('catalog.sort_default')}</option>
+              <option value="name">{__('catalog.sort_name')}</option>
+              <option value="moq">{__('catalog.sort_moq')}</option>
+            </select>
+
+            <div class="inline-flex h-9 items-stretch overflow-hidden border border-[#BCC5CF] dark:border-slate-600" role="group" aria-label="View mode">
+              <button
+                id="view-table-btn"
+                type="button"
+                aria-pressed="true"
+                class="inline-flex h-full items-center gap-1.5 bg-[#1B2430] px-3 text-sm font-semibold text-white"
+              >
+                <Icon name="tabler:table" class="h-3.5 w-3.5" />
+                <span class="hidden sm:inline">{__('catalog.view_table')}</span>
+              </button>
+              <button
+                id="view-grid-btn"
+                type="button"
+                aria-pressed="false"
+                class="inline-flex h-full items-center gap-1.5 bg-white px-3 text-sm font-semibold text-[#1F2933] hover:bg-[#F2F4F7] dark:bg-slate-900 dark:text-slate-200"
+              >
+                <Icon name="tabler:layout-grid" class="h-3.5 w-3.5" />
+                <span class="hidden sm:inline">{__('catalog.view_grid')}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="active-chips" class="mb-3 hidden flex-wrap gap-1.5"></div>
+
+        <!-- DEFAULT: igus-style Engineering Selection Table with inline expandable drawers & bulk checkboxes -->
+        <div
+          id="catalog-table-region"
+          role="region"
+          aria-labelledby="catalog-table-caption"
+          class="catalog-table-wrapper border border-[#DCE2E8] bg-white dark:border-slate-700 dark:bg-[#161E27]"
+        >
+          <table
+            id="catalog-table"
+            class="w-full text-sm"
+            style={`--col-system: "${__('catalog.col_system')}"; --col-specs: "${__('catalog.col_specs')}"; --col-moq: "${__('catalog.col_moq')}"; --col-action: "${__('catalog.col_action')}";`}
           >
-            {__('all_products.no_results')}
-          </h3>
-          <p class="mx-auto mt-2 max-w-md text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-            {__('all_products.try_different')}
-          </p>
-          <div class="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+            <caption id="catalog-table-caption" class="sr-only">{__('catalog.table_caption')}</caption>
+            <thead class="bg-[#1B2430] text-start text-xs font-semibold uppercase tracking-wide text-white">
+              <tr>
+                <th scope="col" class="w-10 px-3 py-3 text-center">
+                  <input
+                    id="select-all-rows"
+                    type="checkbox"
+                    aria-label={__('catalog.select_all')}
+                    class="h-4 w-4 cursor-pointer rounded-none border-slate-400 accent-[#0B5FA5]"
+                  />
+                </th>
+                <th scope="col" class="px-3 py-3 text-start">{__('catalog.col_part')}</th>
+                <th scope="col" class="px-3 py-3 text-start">{__('catalog.col_specs')}</th>
+                <th scope="col" class="px-3 py-3 text-start whitespace-nowrap">{__('catalog.col_moq')}</th>
+                <th scope="col" class="px-3 py-3 text-end">{__('catalog.col_action')}</th>
+                <th scope="col" class="w-10 px-2 py-3 text-center"><span class="sr-only">{__('catalog.expand_row')}</span></th>
+              </tr>
+            </thead>
+            <tbody id="catalog-tbody" class="divide-y divide-[#DCE2E8] dark:divide-slate-700/70">
+              {enrichedProducts.map((entry, idx) => (
+                <Fragment>
+                  <tr
+                    class="catalog-row transition-colors hover:bg-[#F2F7FC] dark:hover:bg-slate-800/60"
+                    data-idx={idx}
+                    data-slug={entry.product.slug}
+                    data-system={entry.product.systemSlug}
+                    data-area={entry.product.areaSlug}
+                    data-type={entry.product.productTypeSlug}
+                    data-voltages={entry.voltages.join(',')}
+                    data-ifaces={entry.ifaces.join(',')}
+                    data-universal={entry.isUniversal ? '1' : '0'}
+                    data-name={entry.displayName.toLowerCase()}
+                    data-moq={entry.moqNum}
+                    data-search={entry.searchText}
+                  >
+                    <td class="px-3 py-3 text-center align-middle">
+                      <input
+                        type="checkbox"
+                        class="row-select-cb h-4 w-4 cursor-pointer rounded-none border-[#AEB8C2] accent-[#0B5FA5]"
+                        aria-label={entry.displayName}
+                        data-product-slug={entry.product.slug}
+                        data-product-name={entry.displayName}
+                        data-product-category={entry.product.category}
+                        data-product-type-slug={entry.product.productTypeSlug}
+                        data-product-moq={entry.product.moq}
+                        data-product-price={entry.product.priceRange}
+                        data-product-image={entry.product.image}
+                      />
+                    </td>
+                    <th scope="row" class="px-3 py-3 text-start font-normal align-middle">
+                      <div class="flex items-center gap-3">
+                        {entry.product.image && (
+                          <img
+                            src={entry.product.image}
+                            alt={entry.displayName}
+                            width="800"
+                            height="800"
+                            loading="lazy"
+                            class="h-16 w-16 shrink-0 bg-white object-contain"
+                          />
+                        )}
+                        <div class="min-w-0">
+                          <a href={L(`/products/${entry.product.slug}`)} class="block text-base font-bold leading-snug text-[#1B2430] hover:text-[#0B5FA5] dark:text-white dark:hover:text-[#55A9F0]">
+                            {entry.displayName}
+                          </a>
+                          <span class="mt-1 block text-sm text-[#586779] dark:text-slate-400">{entry.systemName}</span>
+                        </div>
+                      </div>
+                    </th>
+                    <td class="px-3 py-3 align-middle text-sm text-[#1F2933] dark:text-slate-200">
+                      <div class="grid gap-1">
+                        {entry.product.specs.slice(0, 3).map((spec) => (
+                          <span>
+                            <span class="text-[#6B7785] dark:text-slate-400">{getSpecLabel(spec.label, locale)}:</span>{' '}
+                            <span class="font-semibold tabular-nums">{getSpecValue(spec.value, locale)}</span>
+                          </span>
+                        ))}
+                      </div>
+                    </td>
+                    <td class="min-w-[92px] px-3 py-3 align-middle text-sm font-bold text-[#1B2430] tabular-nums whitespace-nowrap dark:text-slate-100">
+                      {entry.displayMoq}
+                    </td>
+                    <td class="px-3 py-3 align-middle text-end whitespace-nowrap">
+                      <button
+                        type="button"
+                        data-product-slug={entry.product.slug}
+                        data-product-name={entry.displayName}
+                        data-product-category={entry.product.category}
+                        data-product-type-slug={entry.product.productTypeSlug}
+                        data-product-moq={entry.product.moq}
+                        data-product-price={entry.product.priceRange}
+                        data-product-image={entry.product.image}
+                        data-label-add={__('inquiry.add_to_inquiry')}
+                        data-label-in-list={__('inquiry.in_list')}
+                        aria-pressed="false"
+                        class="add-to-basket-btn inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 border border-transparent bg-[#1B2430] px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-[#121820] dark:bg-[#0B5FA5] dark:hover:bg-[#084D85]"
+                      >
+                        <Icon name="tabler:plus" class="h-3.5 w-3.5 shrink-0" data-icon-plus />
+                        <Icon name="tabler:check" class="hidden h-3.5 w-3.5 shrink-0" data-icon-check />
+                        <span data-basket-label>{__('inquiry.add_to_inquiry')}</span>
+                      </button>
+                    </td>
+                    <td class="px-2 py-3 text-center align-middle">
+                      <button
+                        type="button"
+                        class="row-expand-btn inline-flex h-8 w-8 items-center justify-center text-[#4E5D6C] transition-colors hover:bg-[#EAF2FA] hover:text-[#0B5FA5] dark:text-slate-300 dark:hover:bg-slate-800"
+                        aria-expanded="false"
+                        aria-controls={`drawer-${entry.product.slug}`}
+                        aria-label={__('catalog.expand_row')}
+                      >
+                        <Icon name="tabler:chevron-down" class="expand-chevron h-4.5 w-4.5 transition-transform duration-150" />
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Inline expandable 2-column specification drawer (igus-style) -->
+                  <tr
+                    id={`drawer-${entry.product.slug}`}
+                    class="catalog-drawer hidden bg-[#FAFBFD] dark:bg-[#111820]"
+                    data-parent-slug={entry.product.slug}
+                  >
+                    <td colspan="6" class="p-0">
+                      <div class="grid gap-8 border-t border-[#DCE2E8] px-5 py-6 md:grid-cols-[1.35fr_1fr] md:px-10 dark:border-slate-700">
+                        <!-- Left: Part ID + Copy + Specifications table + Compatibility -->
+                        <div>
+                          <div class="flex flex-wrap items-center gap-2 text-sm">
+                            <span class="font-bold text-[#1B2430] dark:text-white">{__('catalog.part_id')}:</span>
+                            <span class="font-semibold text-[#0B5FA5] dark:text-[#55A9F0]" dir="ltr">{entry.product.slug}</span>
+                            <button
+                              type="button"
+                              class="copy-id-btn inline-flex items-center gap-1 border border-[#DCE2E8] bg-white px-2 py-0.5 text-xs font-medium text-[#4E5D6C] transition-colors hover:border-[#8A96A3] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
+                              data-copy-value={entry.product.slug}
+                              data-label-default={__('catalog.copy_id')}
+                              data-label-done={__('catalog.copied')}
+                            >
+                              <Icon name="tabler:copy" class="h-3.5 w-3.5" />
+                              <span data-copy-label>{__('catalog.copy_id')}</span>
+                            </button>
+                          </div>
+
+                          <p class="mt-2 max-w-[65ch] text-sm leading-relaxed text-[#4E5D6C] dark:text-slate-300">
+                            {entry.displayDesc}
+                          </p>
+
+                          {entry.product.specs.length > 0 && (
+                            <div class="mt-4">
+                              <div class="bg-[#EAEEF3] px-3 py-1.5 text-sm font-bold text-[#1B2430] dark:bg-slate-800 dark:text-slate-100">
+                                {__('catalog.all_specs')}
+                              </div>
+                              <dl class="divide-y divide-[#E5E9EE] border-b border-[#E5E9EE] dark:divide-slate-700/70 dark:border-slate-700">
+                                {entry.product.specs.map((spec) => (
+                                  <div class="grid grid-cols-[1fr_1.4fr] gap-4 px-3 py-2 text-sm">
+                                    <dt class="text-[#5E6C7A] dark:text-slate-400">{getSpecLabel(spec.label, locale)}</dt>
+                                    <dd class="font-semibold text-[#1B2430] tabular-nums dark:text-white">{getSpecValue(spec.value, locale)}</dd>
+                                  </div>
+                                ))}
+                                <div class="grid grid-cols-[1fr_1.4fr] gap-4 px-3 py-2 text-sm">
+                                  <dt class="text-[#5E6C7A] dark:text-slate-400">{__('product.moq')}</dt>
+                                  <dd class="font-semibold text-[#1B2430] tabular-nums dark:text-white">{entry.displayMoq}</dd>
+                                </div>
+                                <div class="grid grid-cols-[1fr_1.4fr] gap-4 px-3 py-2 text-sm">
+                                  <dt class="text-[#5E6C7A] dark:text-slate-400">{__('product.price')}</dt>
+                                  <dd class="font-semibold text-[#1B2430] dark:text-white">{__('product.price_quote')}</dd>
+                                </div>
+                              </dl>
+                            </div>
+                          )}
+
+                          {entry.product.compatibility.length > 0 && (
+                            <div class="mt-4">
+                              <div class="bg-[#EAEEF3] px-3 py-1.5 text-sm font-bold text-[#1B2430] dark:bg-slate-800 dark:text-slate-100">
+                                {__('catalog.compatibility')}
+                              </div>
+                              <div class="flex flex-wrap gap-1.5 px-3 py-2.5">
+                                {entry.product.compatibility.map((c) => (
+                                  <span class="border border-[#DCE2E8] bg-white px-2 py-0.5 text-xs text-[#1B2430] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                                    {getCompatItem(c, locale)}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+
+                        <!-- Right: Clean studio image + outlined secondary & flat dark primary CTA -->
+                        <div class="flex flex-col justify-between">
+                          <div class="flex items-center justify-center border border-[#E5E9EE] bg-white p-6 dark:border-slate-700">
+                            {entry.product.image ? (
+                              <img
+                                src={entry.product.image}
+                                alt={entry.displayName}
+                                width="800"
+                                height="800"
+                                loading="lazy"
+                                class="h-44 w-full object-contain"
+                              />
+                            ) : (
+                              <Icon name="tabler:package" class="h-16 w-16 text-slate-300" />
+                            )}
+                          </div>
+
+                          <div class="mt-4 space-y-2.5">
+                            <a
+                              href={L(`/products/${entry.product.slug}`)}
+                              class="flex h-10 w-full items-center justify-center border border-[#0B5FA5] bg-white text-sm font-semibold text-[#0B5FA5] transition-colors hover:bg-[#EAF2FA] dark:border-[#4A9FE8] dark:bg-transparent dark:text-[#55A9F0]"
+                            >
+                              {__('catalog.view_product_page')}
+                            </a>
+                            <button
+                              type="button"
+                              data-product-slug={entry.product.slug}
+                              data-product-name={entry.displayName}
+                              data-product-category={entry.product.category}
+                              data-product-type-slug={entry.product.productTypeSlug}
+                              data-product-moq={entry.product.moq}
+                              data-product-price={entry.product.priceRange}
+                              data-product-image={entry.product.image}
+                              data-label-add={__('inquiry.add_to_inquiry')}
+                              data-label-in-list={__('inquiry.in_list')}
+                              aria-pressed="false"
+                              class="add-to-basket-btn flex h-10 w-full items-center justify-center gap-2 border border-transparent bg-[#1B2430] text-sm font-semibold text-white transition-colors hover:bg-[#121820] dark:bg-[#0B5FA5] dark:hover:bg-[#084D85]"
+                            >
+                              <Icon name="tabler:plus" class="h-4 w-4 shrink-0" data-icon-plus />
+                              <Icon name="tabler:check" class="hidden h-4 w-4 shrink-0" data-icon-check />
+                              <span data-basket-label>{__('inquiry.add_to_inquiry')}</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </Fragment>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Secondary: Cards View -->
+        <div id="catalog-grid" class="hidden gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {enrichedProducts.map((entry, idx) => (
+            <div
+              class="catalog-item h-full min-w-0"
+              data-idx={idx}
+              data-system={entry.product.systemSlug}
+              data-area={entry.product.areaSlug}
+              data-type={entry.product.productTypeSlug}
+              data-voltages={entry.voltages.join(',')}
+              data-ifaces={entry.ifaces.join(',')}
+              data-universal={entry.isUniversal ? '1' : '0'}
+              data-name={entry.displayName.toLowerCase()}
+              data-moq={entry.moqNum}
+              data-search={entry.searchText}
+            >
+              <ProductCard product={entry.product} locale={locale} />
+            </div>
+          ))}
+        </div>
+
+        <!-- Empty state -->
+        <div id="no-results" class="hidden border border-[#DCE2E8] bg-white px-6 py-12 text-center dark:border-slate-700 dark:bg-[#161E27]">
+          <Icon name="tabler:search-off" class="mx-auto h-8 w-8 text-[#6B7785]" />
+          <h2 class="mt-3 text-lg font-bold text-[#1B2430] dark:text-white">{__('all_products.no_results')}</h2>
+          <p class="mx-auto mt-1 max-w-md text-sm text-[#4E5D6C] dark:text-slate-400">{__('all_products.try_different')}</p>
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
             <button
               id="reset-search-btn"
               type="button"
-              class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-900 transition-all hover:border-teal-500 hover:text-teal-600 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:hover:border-teal-400 dark:hover:text-teal-400"
+              class="inline-flex items-center gap-1.5 border border-[#BCC5CF] bg-white px-4 py-2 text-sm font-semibold text-[#1F2933] hover:border-[#0B5FA5] hover:text-[#0B5FA5] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
             >
               <Icon name="tabler:rotate" class="h-4 w-4" />
-              {__('all_products.reset_search')}
+              <span>{__('all_products.reset_search')}</span>
             </button>
             <a
-              href={L('/inquiry')}
-              class="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-teal-700 hover:shadow-md"
+              id="source-missing-part" href={L('/find-a-part')}
+              class="inline-flex items-center gap-1.5 bg-[#0B5FA5] px-4 py-2 text-sm font-semibold text-white hover:bg-[#084D85]"
             >
               <Icon name="tabler:mail" class="h-4 w-4" />
-              {__('all_products.send_rfq')}
+              <span>{__('source.title')}</span>
             </a>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- igus-style bottom-center floating dark charcoal bulk selection bar -->
+  <div
+    id="bulk-action-bar"
+    hidden
+    class="fixed bottom-5 start-1/2 z-40 flex -translate-x-1/2 rtl:translate-x-1/2 items-center gap-3 bg-[#1B2430] px-5 py-3 text-white shadow-[0_10px_30px_rgba(15,23,42,0.35)]"
+  >
+    <span id="bulk-count-text" class="text-sm font-semibold whitespace-nowrap tabular-nums"></span>
+    <button
+      id="bulk-add-btn"
+      type="button"
+      class="inline-flex items-center gap-1.5 bg-[#0B5FA5] px-4 py-2 text-sm font-bold text-white whitespace-nowrap transition-colors hover:bg-[#1374C4]"
+    >
+      <Icon name="tabler:plus" class="h-3.5 w-3.5" />
+      <span>{__('inquiry.add_selected')}</span>
+    </button>
+    <button
+      id="bulk-clear-btn"
+      type="button"
+      class="text-sm font-medium text-slate-300 underline hover:text-white whitespace-nowrap"
+    >
+      {__('inquiry.clear_selection')}
+    </button>
+  </div>
 </Layout>
 
-<script is:inline set:html={`window.__cpLocale="${locale}";window.__cpLink=function(p){return window.__cpLocale==='en'?p:'/'+window.__cpLocale+p;};`} />
+<style>
+  /* Keep the viewport as the only scroll container on the catalog. */
+  :global(body:has(#catalog-table-region)) {
+    overflow-x: clip;
+  }
+  .catalog-table-wrapper {
+    max-inline-size: 100%;
+    container-type: inline-size;
+  }
+  #catalog-grid :global(article) { overflow-wrap: anywhere; }
+  #catalog-grid :global(dt) { flex-shrink: 1; }
+  #catalog-grid :global(.truncate),
+  #catalog-grid :global(.add-to-basket-btn) { white-space: normal; }
+  #catalog-grid :global(.add-to-basket-btn) { max-width: 100%; }
+
+  #catalog-table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  #catalog-table thead {
+    position: sticky;
+    inset-block-start: var(--catalog-header-height, 0px);
+    z-index: 2;
+  }
+
+  .row-expand-btn[aria-expanded='true'] .expand-chevron {
+    transform: rotate(180deg);
+  }
+
+
+  #filter-panel fieldset { padding-block: 1.1rem; }
+  #filter-panel legend { float: inline-start; width: 100%; margin-bottom: 0.75rem; }
+  #filter-panel legend + * { clear: both; }
+  #filter-panel label span { overflow-wrap: anywhere; }
+  @media (min-width: 1024px) {
+    #filter-panel[data-fits] {
+      position: sticky;
+      top: calc(var(--catalog-header-height, 0px) + 1rem);
+    }
+  }
+  @media (max-height: 560px) {
+    :global(body:has(#catalog-table-region) > header),
+    #catalog-table thead { position: static; }
+  }
+  #filter-panel label { min-height: 1.65rem; }
+  #filter-panel label .truncate { white-space: normal; }
+  #catalog-table { table-layout: fixed; overflow-wrap: anywhere; }
+  #catalog-table .catalog-row > * {
+    padding-block: 1.15rem;
+    border-bottom: 1px solid #94a3b83d;
+    white-space: normal;
+  }
+  #catalog-table .catalog-row .add-to-basket-btn {
+    min-height: 40px;
+    max-width: 100%;
+    white-space: normal;
+    justify-content: center;
+  }
+  #catalog-table .catalog-drawer > td { white-space: normal; }
+  @container (width >= 800px) {
+    #catalog-table thead th { padding-block: 1rem; white-space: normal; }
+    #catalog-table thead th:first-child { width: 44px; }
+    #catalog-table thead th:nth-child(2) { width: 34%; }
+    #catalog-table thead th:nth-child(4) { width: 96px; }
+    #catalog-table thead th:nth-child(5) { width: 180px; }
+    #catalog-table thead th:last-child { width: 50px; }
+    #catalog-table .catalog-row > td:nth-child(5) { padding-inline: 4px; }
+  }
+  @container (width < 800px) {
+    #catalog-table, #catalog-table tbody, #catalog-table .catalog-row,
+    #catalog-table .catalog-drawer:not(.hidden), #catalog-table .catalog-drawer > td { display: block; }
+    #catalog-table thead { display: none; }
+    #catalog-table .catalog-row {
+      position: relative;
+      padding: 1.25rem;
+      border-bottom: 1px solid #94a3b866;
+    }
+    #catalog-table .catalog-row > * {
+      display: block;
+      border: 0;
+      padding: 0;
+      text-align: start;
+    }
+    #catalog-table .catalog-row > th { margin-inline: 1.75rem 2rem; }
+    #catalog-table .catalog-row > td:first-child,
+    #catalog-table .catalog-row > td:last-child { position: absolute; inset-block-start: 2.1rem; inset-inline-start: 1rem; }
+    #catalog-table .catalog-row > td:last-child { inset-inline: auto 0.75rem; }
+    #catalog-table .catalog-row > td:nth-child(3) { padding-block: 1rem; }
+    #catalog-table .catalog-row > td:nth-child(4)::before { content: var(--col-moq) ': '; font-weight: 500; }
+    #catalog-table .catalog-row > td:nth-child(5) { padding-top: 0.75rem; }
+    #catalog-table .catalog-row .add-to-basket-btn { width: 100%; }
+  }
+  @media (max-width: 767px) {
+    #bulk-action-bar { bottom: 5rem; width: calc(100% - 2rem); flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+
+<script
+  is:inline
+  set:html={`window.__cpLocale="${locale}";window.__cpLink=function(p){return window.__cpLocale==='en'?p:'/'+window.__cpLocale+p;};window.__cpCatalogLabels=${JSON.stringify({
+    showing: __('catalog.showing'),
+    of: __('catalog.of'),
+    parts: __('catalog.parts_unit'),
+    shareLink: __('catalog.share_link'),
+    linkCopied: __('catalog.link_copied'),
+    selectedCount: __('inquiry.selected_count'),
+  })};`}
+/>
 
 <script>
-  const input = document.getElementById('product-search') as HTMLInputElement | null;
-  const clearBtn = document.getElementById('search-clear');
-  const searchMeta = document.getElementById('search-meta');
-  const countEl = document.getElementById('search-results-count');
-  const resetBtn = document.getElementById('search-reset');
+  import { requestedType, searchTerms } from '~/utils/part-search';
+
+  function initCatalog() {
+  const searches = Array.from(document.querySelectorAll<HTMLInputElement>('#header-global-search, #header-mobile-search'));
+  const input = searches[0];
+  const clearAllBtn = document.getElementById('clear-all-filters');
   const resetBtn2 = document.getElementById('reset-search-btn');
-  const wrapper = document.getElementById('catalog-wrapper');
+  const sortSelect = document.getElementById('catalog-sort') as HTMLSelectElement | null;
+  const gridBtn = document.getElementById('view-grid-btn');
+  const tableBtn = document.getElementById('view-table-btn');
+  const gridEl = document.getElementById('catalog-grid');
+  const tableRegion = document.getElementById('catalog-table-region');
+  const tbodyEl = document.getElementById('catalog-tbody');
+  const countEl = document.getElementById('results-count');
+  const chipsEl = document.getElementById('active-chips');
   const noResults = document.getElementById('no-results');
+  const filterPanel = document.getElementById('filter-panel') as HTMLDetailsElement | null;
+  const shareBtn = document.getElementById('share-link-btn');
+  const shareLabel = document.getElementById('share-link-label');
+  const selectAllCb = document.getElementById('select-all-rows') as HTMLInputElement | null;
+  const bulkBar = document.getElementById('bulk-action-bar');
+  const bulkCountText = document.getElementById('bulk-count-text');
+  const bulkAddBtn = document.getElementById('bulk-add-btn');
+  const bulkClearBtn = document.getElementById('bulk-clear-btn');
 
-  if (!input || !wrapper) {
-    // skip
-  } else {
-    const cards = wrapper.querySelectorAll<HTMLElement>('.product-card');
-    const groups = wrapper.querySelectorAll<HTMLElement>('[data-system-group]');
-    const totalCards = cards.length;
+  if (window.innerWidth < 1024 && filterPanel) {
+    filterPanel.open = false;
+  }
 
-    function performSearch() {
-      const q = input!.value.toLowerCase().trim();
-      if (clearBtn) clearBtn.classList.toggle('hidden', !q);
-      if (clearBtn) clearBtn.classList.toggle('flex', !!q);
+  if (gridEl && tbodyEl && filterPanel && tableRegion) {
+    const header = document.querySelector('header');
+    const workspace = tableRegion.closest('section');
+    const updateStickyLayout = () => {
+      const height = header?.offsetHeight ?? 0;
+      workspace?.style.setProperty('--catalog-header-height', height + 'px');
+      filterPanel.toggleAttribute('data-fits', filterPanel.offsetHeight + height + 32 <= window.innerHeight);
+    };
+    const observer = new ResizeObserver(updateStickyLayout);
+    if (header) observer.observe(header);
+    observer.observe(filterPanel);
+    window.addEventListener('resize', updateStickyLayout);
+    document.addEventListener('astro:before-swap', () => {
+      observer.disconnect();
+      window.removeEventListener('resize', updateStickyLayout);
+    }, { once: true });
+    updateStickyLayout();
+    const checkboxes = Array.from(document.querySelectorAll<HTMLInputElement>('input[data-facet]'));
+    const gridItems = Array.from(gridEl.querySelectorAll<HTMLElement>('.catalog-item'));
+    const tableRows = Array.from(tbodyEl.querySelectorAll<HTMLElement>('.catalog-row'));
+    const drawerMap = new Map<string, HTMLElement>();
+    tbodyEl.querySelectorAll<HTMLElement>('.catalog-drawer').forEach((d) => {
+      const slug = d.dataset.parentSlug || '';
+      if (slug) drawerMap.set(slug, d);
+    });
+    const rowCbs = Array.from(tbodyEl.querySelectorAll<HTMLInputElement>('.row-select-cb'));
+    const total = tableRows.length;
+    const labels = (window as unknown as { __cpCatalogLabels?: Record<string, string> }).__cpCatalogLabels || {
+      showing: 'Showing',
+      of: 'of',
+      parts: 'parts',
+      shareLink: 'Share link',
+      linkCopied: 'Link copied',
+      selectedCount: '{count} selected',
+    };
 
-      if (!q) {
-        cards.forEach((c) => (c.style.display = ''));
-        groups.forEach((g) => (g.style.display = ''));
-        if (searchMeta) searchMeta.classList.add('hidden');
-        if (noResults) noResults.classList.add('hidden');
+    // Default to high-density igus-style Engineering Selection Table
+    let viewMode: 'table' | 'grid' = 'table';
+
+    const readSelected = (facet: string) =>
+      checkboxes.filter((cb) => cb.dataset.facet === facet && cb.checked).map((cb) => cb.value);
+
+    const setView = (mode: 'table' | 'grid') => {
+      viewMode = mode;
+      const isTable = mode === 'table';
+      if (tableRegion) tableRegion.classList.toggle('hidden', !isTable);
+      gridEl.classList.toggle('hidden', isTable);
+      gridEl.classList.toggle('grid', !isTable);
+      if (tableBtn) {
+        tableBtn.setAttribute('aria-pressed', String(isTable));
+        tableBtn.className = isTable
+          ? 'inline-flex h-full items-center gap-1.5 bg-[#1B2430] px-3 text-sm font-semibold text-white'
+          : 'inline-flex h-full items-center gap-1.5 bg-white px-3 text-sm font-semibold text-[#1F2933] hover:bg-[#F2F4F7] dark:bg-slate-900 dark:text-slate-200';
+      }
+      if (gridBtn) {
+        gridBtn.setAttribute('aria-pressed', String(!isTable));
+        gridBtn.className = !isTable
+          ? 'inline-flex h-full items-center gap-1.5 bg-[#1B2430] px-3 text-sm font-semibold text-white'
+          : 'inline-flex h-full items-center gap-1.5 bg-white px-3 text-sm font-semibold text-[#1F2933] hover:bg-[#F2F4F7] dark:bg-slate-900 dark:text-slate-200';
+      }
+      syncUrl();
+    };
+
+    let activeArea = '';
+    let activeType = '';
+
+    let queryType = '';
+    const matches = (el: HTMLElement, terms: string[], sysSel: string[], voltSel: string[], ifaceSel: string[], fitSel: string[]) => {
+      if (queryType && el.dataset.type !== queryType) return false;
+      if (!terms.every((term) => (el.dataset.search || '').includes(term))) return false;
+      if (sysSel.length && !sysSel.includes(el.dataset.system || '')) return false;
+      if (activeArea && (el.dataset.area || '') !== activeArea) return false;
+      if (activeType && (el.dataset.type || '') !== activeType) return false;
+      if (voltSel.length) {
+        const vs = (el.dataset.voltages || '').split(',').filter(Boolean);
+        if (!voltSel.some((v) => vs.includes(v))) return false;
+      }
+      if (ifaceSel.length) {
+        const ifs = (el.dataset.ifaces || '').split(',').filter(Boolean);
+        if (!ifaceSel.some((i) => ifs.includes(i))) return false;
+      }
+      if (fitSel.includes('universal') && el.dataset.universal !== '1') return false;
+      return true;
+    };
+
+    const syncUrl = () => {
+      const params = new URLSearchParams();
+      const q = input?.value.trim() || '';
+      if (q) params.set('q', q);
+      for (const f of ['system', 'voltage', 'iface', 'fit']) {
+        const vals = readSelected(f);
+        if (vals.length) params.set(f, vals.join(','));
+      }
+      if (activeArea) params.set('area', activeArea);
+      if (activeType) params.set('type', activeType);
+      if (sortSelect && sortSelect.value !== 'default') params.set('sort', sortSelect.value);
+      if (viewMode === 'grid') params.set('view', 'cards');
+      const qs = params.toString();
+      window.history.replaceState(null, '', qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
+    };
+
+    const syncBulkBar = () => {
+      const checked = rowCbs.filter((cb) => cb.checked);
+      const visibleCbs = rowCbs.filter((cb) => cb.closest('tr')?.style.display !== 'none');
+      const visibleChecked = visibleCbs.filter((cb) => cb.checked);
+      if (selectAllCb) {
+        selectAllCb.checked = visibleCbs.length > 0 && visibleChecked.length === visibleCbs.length;
+        selectAllCb.indeterminate = visibleChecked.length > 0 && visibleChecked.length < visibleCbs.length;
+      }
+      if (bulkBar) bulkBar.hidden = checked.length === 0;
+      if (bulkCountText) {
+        bulkCountText.textContent = labels.selectedCount.replace('{count}', String(checked.length));
+      }
+    };
+
+    const renderChips = (q: string) => {
+      if (!chipsEl) return;
+      chipsEl.textContent = '';
+      const active = checkboxes.filter((cb) => cb.checked);
+      if (!q && active.length === 0 && !activeArea && !activeType) {
+        chipsEl.classList.add('hidden');
+        chipsEl.classList.remove('flex');
         return;
       }
+      chipsEl.classList.remove('hidden');
+      chipsEl.classList.add('flex');
+
+      const makeChip = (label: string, onRemove: () => void) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'inline-flex items-center gap-1 border border-[#9CC2E5] bg-[#EAF2FA] px-2.5 py-0.5 text-xs font-medium text-[#0B5FA5] hover:bg-[#D8E8F8]';
+        btn.textContent = label + ' ';
+        const x = document.createElement('span');
+        x.setAttribute('aria-hidden', 'true');
+        x.textContent = '×';
+        btn.appendChild(x);
+        btn.addEventListener('click', onRemove);
+        chipsEl.appendChild(btn);
+      };
+
+      if (q && input) {
+        makeChip(`"${q}"`, () => {
+          input.value = '';
+          applyAll();
+        });
+      }
+      if (activeArea) {
+        makeChip(activeArea.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()), () => {
+          activeArea = '';
+          activeType = '';
+          applyAll();
+        });
+      }
+      if (activeType) {
+        makeChip(activeType.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()), () => {
+          activeType = '';
+          applyAll();
+        });
+      }
+      for (const cb of active) {
+        const text = cb.parentElement?.querySelector('span')?.textContent?.trim() || cb.value;
+        makeChip(text, () => {
+          cb.checked = false;
+          applyAll();
+        });
+      }
+    };
+
+    const applySort = () => {
+      const mode = sortSelect?.value || 'default';
+      const cmp = (a: HTMLElement, b: HTMLElement) => {
+        if (mode === 'name') return (a.dataset.name || '').localeCompare(b.dataset.name || '');
+        if (mode === 'moq') return (Number(a.dataset.moq) || 0) - (Number(b.dataset.moq) || 0);
+        return (Number(a.dataset.idx) || 0) - (Number(b.dataset.idx) || 0);
+      };
+      [...gridItems].sort(cmp).forEach((el) => gridEl.appendChild(el));
+      // Keep each inline drawer immediately after its parent row
+      [...tableRows].sort(cmp).forEach((row) => {
+        tbodyEl.appendChild(row);
+        const drawer = drawerMap.get(row.dataset.slug || '');
+        if (drawer) tbodyEl.appendChild(drawer);
+      });
+    };
+
+    const applyAll = (updateUrl = true) => {
+      const q = input?.value.toLowerCase().trim() || '';
+      const terms = searchTerms(q);
+      queryType = requestedType(terms);
+      for (const field of searches) {
+        if (field !== input) field.value = input.value;
+      }
+      const sysSel = readSelected('system');
+      const voltSel = readSelected('voltage');
+      const ifaceSel = readSelected('iface');
+      const fitSel = readSelected('fit');
 
       let visible = 0;
-      groups.forEach((group) => {
-        const groupCards = group.querySelectorAll<HTMLElement>('.product-card');
-        let groupVisible = 0;
-        groupCards.forEach((card) => {
-          const text = card.textContent?.toLowerCase() || '';
-          const match = text.includes(q);
-          card.style.display = match ? '' : 'none';
-          if (match) { groupVisible++; visible++; }
-        });
-        group.style.display = groupVisible > 0 ? '' : 'none';
-      });
+      for (const row of tableRows) {
+        const ok = matches(row, terms, sysSel, voltSel, ifaceSel, fitSel);
+        row.style.display = ok ? '' : 'none';
+        const drawer = drawerMap.get(row.dataset.slug || '');
+        if (!ok && drawer) {
+          drawer.classList.add('hidden');
+          const expandBtn = row.querySelector<HTMLButtonElement>('.row-expand-btn');
+          expandBtn?.setAttribute('aria-expanded', 'false');
+        }
+        if (ok) visible++;
+      }
+      for (const item of gridItems) {
+        item.style.display = matches(item, terms, sysSel, voltSel, ifaceSel, fitSel) ? '' : 'none';
+      }
 
       if (countEl) {
         countEl.textContent = '';
         const makeNum = (val: string) => {
           const span = document.createElement('span');
-          span.className = 'font-semibold text-gray-900 dark:text-white';
+          span.className = 'font-bold text-[#1B2430] tabular-nums dark:text-white';
           span.textContent = val;
           return span;
         };
-        countEl.append(
-          'Showing ',
-          makeNum(String(visible)),
-          ' of ',
-          makeNum(String(totalCards)),
-          ' parts matching "',
-          makeNum(q),
-          '"',
-        );
+        countEl.append(labels.showing + ' ', makeNum(String(visible)), ' ' + labels.of + ' ', makeNum(String(total)), ' ' + labels.parts);
       }
-      if (searchMeta) searchMeta.classList.toggle('hidden', visible === 0);
+
       if (noResults) noResults.classList.toggle('hidden', visible > 0);
-    }
+      if (visible === 0) {
+        const link = document.querySelector<HTMLAnchorElement>('#source-missing-part');
+        if (link) link.search = new URLSearchParams({ model: input?.value.trim().slice(0, 300) || '' }).toString();
+        gridEl.classList.add('hidden');
+        if (tableRegion) tableRegion.classList.add('hidden');
+      } else {
+        if (tableRegion) tableRegion.classList.toggle('hidden', viewMode !== 'table');
+        gridEl.classList.toggle('hidden', viewMode === 'table');
+      }
 
-    const initialQuery = new URLSearchParams(window.location.search).get('q')?.trim() || '';
-    if (initialQuery) {
-      input.value = initialQuery;
-      performSearch();
-    }
+      renderChips(input?.value.trim() || '');
+      syncBulkBar();
+      if (updateUrl) {
+        syncUrl();
+        // A shorter result set can otherwise leave the viewport down at the footer.
+        const top = workspace?.getBoundingClientRect().top ?? 0;
+        const offset = header?.offsetHeight ?? 0;
+        if (top < offset) window.scrollBy({ top: top - offset, behavior: 'instant' });
+      }
+    };
 
-    input.addEventListener('input', performSearch);
-    if (clearBtn) { clearBtn.addEventListener('click', () => { input.value = ''; performSearch(); input.focus(); }); }
-    if (resetBtn) { resetBtn.addEventListener('click', () => { input.value = ''; performSearch(); input.focus(); }); }
-    if (resetBtn2) { resetBtn2.addEventListener('click', () => { input.value = ''; performSearch(); input.focus(); }); }
-    input.addEventListener('keydown', (e: KeyboardEvent) => { if (e.key === 'Escape') { input.value = ''; performSearch(); input.blur(); } });
+    const resetAll = () => {
+      if (input) input.value = '';
+      checkboxes.forEach((cb) => (cb.checked = false));
+      activeArea = '';
+      activeType = '';
+      if (sortSelect) sortSelect.value = 'default';
+      applySort();
+      applyAll();
+    };
+
+    // Hydrate from URL params
+    const params = new URLSearchParams(window.location.search);
+    const initialQ = params.get('q')?.trim() || '';
+    if (input) input.value = initialQ;
+    activeArea = (params.get('area') || '').trim().toLowerCase();
+    activeType = (params.get('type') || '').trim().toLowerCase();
+    for (const f of ['system', 'voltage', 'iface', 'fit']) {
+      const vals = (params.get(f) || '')
+        .split(',')
+        .map((v) => v.trim().toLowerCase())
+        .filter(Boolean);
+      if (vals.length) {
+        checkboxes
+          .filter((cb) => cb.dataset.facet === f && vals.includes(cb.value.toLowerCase()))
+          .forEach((cb) => (cb.checked = true));
+      }
+    }
+    const initSort = params.get('sort');
+    if (sortSelect && (initSort === 'name' || initSort === 'moq')) {
+      sortSelect.value = initSort;
+      applySort();
+    }
+    if (params.get('view') === 'cards' || params.get('view') === 'grid') {
+      setView('grid');
+    } else {
+      setView('table');
+    }
+    applyAll(false);
+
+    // Inline expandable drawers
+    tbodyEl.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+
+      const copyBtn = target.closest('.copy-id-btn') as HTMLButtonElement | null;
+      if (copyBtn) {
+        const val = copyBtn.dataset.copyValue || '';
+        navigator.clipboard?.writeText(val).catch(() => {});
+        const label = copyBtn.querySelector<HTMLElement>('[data-copy-label]');
+        if (label) {
+          label.textContent = copyBtn.dataset.labelDone || 'Copied';
+          setTimeout(() => {
+            label.textContent = copyBtn.dataset.labelDefault || 'Copy';
+          }, 1500);
+        }
+        return;
+      }
+
+      const expandBtn = target.closest('.row-expand-btn') as HTMLButtonElement | null;
+      if (expandBtn) {
+        const drawerId = expandBtn.getAttribute('aria-controls');
+        if (!drawerId) return;
+        const drawer = document.getElementById(drawerId);
+        if (!drawer) return;
+        const willOpen = drawer.classList.contains('hidden');
+        drawer.classList.toggle('hidden', !willOpen);
+        expandBtn.setAttribute('aria-expanded', String(willOpen));
+      }
+    });
+
+    // Multi-select & bulk add to inquiry list
+    selectAllCb?.addEventListener('change', () => {
+      const want = selectAllCb.checked;
+      for (const cb of rowCbs) {
+        if (cb.closest('tr')?.style.display !== 'none') cb.checked = want;
+      }
+      syncBulkBar();
+    });
+    rowCbs.forEach((cb) => cb.addEventListener('change', syncBulkBar));
+    bulkClearBtn?.addEventListener('click', () => {
+      rowCbs.forEach((cb) => (cb.checked = false));
+      syncBulkBar();
+    });
+    bulkAddBtn?.addEventListener('click', () => {
+      const selected = rowCbs
+        .filter((cb) => cb.checked)
+        .map((cb) => ({
+          slug: cb.dataset.productSlug || '',
+          name: cb.dataset.productName || '',
+          category: cb.dataset.productCategory || '',
+          typeSlug: cb.dataset.productTypeSlug || '',
+          moq: cb.dataset.productMoq || '',
+          priceRange: cb.dataset.productPrice || '',
+          image: cb.dataset.productImage || '',
+        }));
+      const addFn = (window as unknown as { __cpAddBulkToBasket?: (items: typeof selected) => number }).__cpAddBulkToBasket;
+      if (addFn && selected.length) addFn(selected);
+      rowCbs.forEach((cb) => (cb.checked = false));
+      syncBulkBar();
+    });
+
+    // Share current filtered URL
+    shareBtn?.addEventListener('click', () => {
+      syncUrl();
+      navigator.clipboard?.writeText(window.location.href).catch(() => {});
+      if (shareLabel) {
+        shareLabel.textContent = labels.linkCopied;
+        setTimeout(() => {
+          shareLabel.textContent = labels.shareLink;
+        }, 1800);
+      }
+    });
+
+    for (const field of searches) {
+      field.addEventListener('input', () => {
+        input.value = field.value;
+        applyAll();
+      });
+      field.form?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        input.value = field.value;
+        applyAll();
+        window.scrollTo({ top: 0 });
+      });
+    }
+    clearAllBtn?.addEventListener('click', resetAll);
+    resetBtn2?.addEventListener('click', resetAll);
+    checkboxes.forEach((cb) => cb.addEventListener('change', () => applyAll()));
+    sortSelect?.addEventListener('change', () => {
+      applySort();
+      applyAll();
+    });
+    tableBtn?.addEventListener('click', () => setView('table'));
+    gridBtn?.addEventListener('click', () => setView('grid'));
   }
+  }
+  document.addEventListener('astro:page-load', initCatalog);
 </script>

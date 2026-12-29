@@ -1,10 +1,20 @@
 ---
+// BlogPostPage — wide 2-column technical article layout with SSR TOC & matching replacement parts sidebar
 import Layout from '~/layouts/InquiryLayout.astro';
 import { Icon } from 'astro-icon/components';
-import { render } from 'astro:content';
+import { render, getCollection } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
+import { getAllProducts } from '~/data/product-helpers';
 import StructuredData from '~/components/common/StructuredData.astro';
-import { useTranslations, defaultLang, localeLink, getBlogTitle, getBlogDesc } from '~/i18n/utils';
+import {
+  useTranslations,
+  defaultLang,
+  localeLink,
+  getProductName,
+  getBlogTitle,
+  getBlogDesc,
+  getGuideTitle,
+} from '~/i18n/utils';
 
 export interface Props {
   post: CollectionEntry<'post'>;
@@ -14,32 +24,93 @@ export interface Props {
 const { post, locale = defaultLang } = Astro.props;
 const __ = useTranslations(locale);
 const L = (path: string) => localeLink(path, locale);
-const { Content } = await render(post);
+const backArrow = locale === 'ar' ? 'tabler:arrow-right' : 'tabler:arrow-left';
+const forwardArrow = locale === 'ar' ? 'tabler:arrow-left' : 'tabler:arrow-right';
+const { Content, headings } = await render(post);
+const tocHeadings = headings.filter((h) => h.depth === 2);
 
 const blogSlug = post.id.replace(/\.(md|mdx)$/, '');
 const title = getBlogTitle(blogSlug, post.data.title, locale);
 const excerpt = getBlogDesc(blogSlug, post.data.excerpt || '', locale);
 const publishDate = post.data.publishDate
-  ? new Date(post.data.publishDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  ? new Date(post.data.publishDate).toLocaleDateString(locale === 'ar' ? 'ar-SA' : locale === 'es' ? 'es-MX' : 'en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    })
   : '';
 const isoPublishDate = post.data.publishDate ? new Date(post.data.publishDate).toISOString() : '';
-const isoModifiedDate = post.data.updateDate
-  ? new Date(post.data.updateDate).toISOString()
-  : isoPublishDate;
+const isoModifiedDate = post.data.updateDate ? new Date(post.data.updateDate).toISOString() : isoPublishDate;
 const modifiedDateDisplay = post.data.updateDate
-  ? new Date(post.data.updateDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  ? new Date(post.data.updateDate).toLocaleDateString(locale === 'ar' ? 'ar-SA' : locale === 'es' ? 'es-MX' : 'en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    })
   : '';
 const category = post.data.category || '';
 const tags = post.data.tags || [];
 const image = post.data.image || '';
+const isProductCover = image.startsWith('/images/products/');
 const author = post.data.author || 'EVAPFit';
+
+// Match real products relevant to the article topic
+const allProducts = await getAllProducts();
+const relatedSlugsByPost: Record<string, string[]> = {
+  'how-to-choose-replacement-water-pump': ['replacement-water-pump-110v', 'replacement-water-pump-220v', 'water-strainer-filter'],
+  'how-to-measure-evaporative-cooler-pads': ['cooling-pad-standard', 'cooling-pad-frame', 'pad-water-distributor-standard'],
+  'evaporative-cooler-parts-identification': ['replacement-water-pump-110v', 'replacement-motor-110v', 'cooling-pad-standard'],
+  'evaporative-cooler-v-belt-pulley-guide': ['v-belt-a-type-classic', 'blower-pulley-a-60mm-2a-14mm', 'pillow-block-ucp204-12'],
+  'ucp204-12-vs-ucp204-6204rs-2rz-bearings': ['pillow-block-ucp204-12', 'ball-bearing-6204rs', 'ball-bearing-6204-2rz'],
+  'cbb61-air-cooler-capacitor-selection-guide': ['cbb61-run-capacitor-8uf-spade', 'cbb61-run-capacitor-8uf', 'cbb61-run-capacitor-12uf'],
+  'float-valve-vs-auto-drain-valve-guide': ['float-valve-dn20-long-arm', 'float-valve-mini-tank-dn15', 'auto-drain-valve-opt-a-220v'],
+  'axial-fan-blade-diameter-bore-rotation-guide': ['axial-fan-blade-595mm-3blade', 'centrifugal-fan-wheel-standard', 'fan-blower-motor-110v'],
+};
+const sidebarSlugs = relatedSlugsByPost[blogSlug] || [];
+const sidebarProducts = sidebarSlugs
+  .map((s) => allProducts.find((p) => p.slug === s))
+  .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+// Other articles & guides for bottom strip
+const otherPosts = (await getCollection('post'))
+  .filter((p) => !p.data.draft && p.id !== post.id)
+  .slice(0, 2)
+  .map((p) => {
+    const s = p.id.replace(/\.(md|mdx)$/, '');
+    const img = p.data.image || '';
+    return {
+      href: `/blog/${s}`,
+      title: getBlogTitle(s, p.data.title, locale),
+      image: img,
+      isProduct: img.startsWith('/images/products/'),
+      badge: __('hub.badge_article'),
+    };
+  });
+const relatedGuide = (await getCollection('guide'))
+  .filter((g) => !g.data.draft)
+  .slice(0, 1)
+  .map((g) => {
+    const s = g.id.replace(/\.(md|mdx)$/, '');
+    return {
+      href: `/guides/${s}`,
+      title: getGuideTitle(s, g.data.title, locale),
+      image: g.data.image || '',
+      isProduct: false,
+      badge: __('hub.badge_repair_guide'),
+    };
+  });
+const moreReading = [...otherPosts, ...relatedGuide];
+const tocLabel = locale === 'ar' ? 'محتويات المقال' : locale === 'es' ? 'En esta página' : 'On This Page';
+const partsLabel = locale === 'ar' ? 'قطع غيار مرتبطة' : locale === 'es' ? 'Piezas relacionadas' : 'Matching Replacement Parts';
+const moreLabel = locale === 'ar' ? 'مقالات وأدلة ذات صلة' : locale === 'es' ? 'Lectura recomendada' : 'More Technical Resources';
+const metaTitle = title.length > 50 ? title : `${title} | EVAPFit`;
 ---
 
-<Layout metadata={{ title: `${title} | EVAPFit Blog`, description: excerpt, ignoreTitleTemplate: true }} locale={locale}>
+<Layout metadata={{ title: metaTitle, description: excerpt, ignoreTitleTemplate: true, openGraph: { type: 'article' } }} locale={locale}>
   <StructuredData type="BreadcrumbList" items={[
-    { name: 'Home', url: L('/') },
-    { name: 'Blog', url: L('/blog') },
-    { name: title, url: L(`/blog/${post.id.replace(/\.(md|mdx)$/, '')}`) },
+    { name: __('breadcrumb.home'), url: L('/') },
+    { name: __('nav.blog'), url: L('/blog') },
+    { name: title, url: L(`/blog/${blogSlug}`) },
   ]} />
   <StructuredData type="Article" article={{
     title,
@@ -49,76 +120,162 @@ const author = post.data.author || 'EVAPFit';
     dateModified: isoModifiedDate,
     author,
   }} />
-  <!-- Breadcrumb -->
-  <div class="border-b border-gray-100 bg-white dark:border-slate-800 dark:bg-slate-900">
-    <div class="mx-auto max-w-3xl px-6 py-2.5 text-sm text-muted">
-      <a href={L('/')} class="hover:text-teal-600">Home</a>
-      <span class="mx-1.5 text-gray-300">/</span>
-      <a href={L('/blog')} class="hover:text-teal-600">Blog</a>
-      <span class="mx-1.5 text-gray-300">/</span>
-      <span class="text-gray-700 dark:text-gray-300">{title}</span>
+
+  <div class="border-b border-[#DCE2E8] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 py-2.5 text-xs text-[#4E5D6C] sm:px-6 lg:px-10 2xl:px-12">
+      <a href={L('/')} class="hover:text-[#0B5FA5] hover:underline">{__('breadcrumb.home')}</a>
+      <span class="mx-1.5 text-[#AEB8C2]">/</span>
+      <a href={L('/blog')} class="hover:text-[#0B5FA5] hover:underline">{__('nav.blog')}</a>
+      <span class="mx-1.5 text-[#AEB8C2]">/</span>
+      <span class="font-medium text-[#1B2430] dark:text-slate-200">{title}</span>
     </div>
   </div>
 
-  <!-- Article Header -->
-  <section class="bg-white dark:bg-slate-900">
-    <div class="mx-auto max-w-3xl px-6 pt-10 pb-6 lg:pt-14">
-      <div class="flex flex-wrap items-center gap-3 text-sm text-muted mb-4">
-        {publishDate && (
-          <span class="inline-flex items-center gap-1.5">
-            <Icon name="tabler:calendar" class="h-4 w-4" />
-            {publishDate}
-          </span>
-        )}
-        {modifiedDateDisplay && modifiedDateDisplay !== publishDate && (
-          <span class="inline-flex items-center gap-1.5 text-xs text-muted">
-            <Icon name="tabler:pencil" class="h-3.5 w-3.5" />
-            Updated {modifiedDateDisplay}
-          </span>
-        )}
-        {category && (
-          <span class="rounded-full bg-teal-50 px-3 py-0.5 text-xs font-medium text-teal-700 dark:bg-teal-900/20 dark:text-teal-400">
-            {category}
-          </span>
-        )}
+  <section class="bg-white dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 py-10 sm:px-6 lg:px-10 lg:py-12 2xl:px-12">
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px] items-start">
+        <!-- Main Article Column -->
+        <article class="min-w-0 max-w-[78ch]">
+          <div class="flex flex-wrap items-center gap-3 text-xs text-[#6B7785] dark:text-slate-400 mb-3">
+            {category && (
+              <span class="rounded-[4px] bg-[#EAF2FA] px-2.5 py-0.5 font-semibold text-[#0B5FA5] dark:bg-sky-900/30 dark:text-[#55A9F0]">
+                {category}
+              </span>
+            )}
+            {publishDate && (
+              <span class="inline-flex items-center gap-1">
+                <Icon name="tabler:calendar" class="h-3.5 w-3.5" />
+                {publishDate}
+              </span>
+            )}
+            {modifiedDateDisplay && modifiedDateDisplay !== publishDate && (
+              <span class="inline-flex items-center gap-1">
+                <Icon name="tabler:pencil" class="h-3.5 w-3.5" />
+                Updated {modifiedDateDisplay}
+              </span>
+            )}
+          </div>
+
+          <h1 class="text-2xl font-bold leading-[1.18] tracking-[-0.02em] text-[#1B2430] dark:text-white sm:text-[32px]">
+            {title}
+          </h1>
+          <div class="mt-3 h-[3px] w-10 bg-[#0B5FA5]"></div>
+          {excerpt && (
+            <p class="mt-4 text-base text-[#4E5D6C] leading-relaxed dark:text-slate-300">{excerpt}</p>
+          )}
+
+          {image && (
+            <div class={`mt-6 overflow-hidden rounded-[8px] border border-[#DCE2E8] dark:border-slate-700 ${isProductCover ? 'flex h-72 sm:h-80 w-full items-center justify-center bg-white p-6' : 'aspect-[16/9] max-h-[420px] w-full bg-[#ECEFF3]'}`}>
+              <img
+                src={image}
+                alt={title}
+                width="1200"
+                height="630"
+                class={isProductCover ? 'h-full w-full object-contain' : 'h-full w-full object-cover'}
+                loading="eager"
+                fetchpriority="high"
+              />
+            </div>
+          )}
+
+          <div class="mt-8 prose dark:prose-invert max-w-none prose-headings:font-bold prose-headings:text-[#1B2430] dark:prose-headings:text-white prose-h2:text-xl prose-h2:mt-10 prose-h2:border-b prose-h2:border-[#E2E7EC] prose-h2:pb-2 prose-h3:text-lg prose-a:text-[#0B5FA5] dark:prose-a:text-[#55A9F0] prose-a:no-underline hover:prose-a:underline prose-img:rounded-[8px] [&_table]:border [&_table]:border-[#DCE2E8] [&_thead]:bg-[#1B2430] [&_thead_th]:px-3 [&_thead_th]:py-2.5 [&_thead_th]:text-white [&_thead_th]:text-xs [&_thead_th]:font-semibold [&_tbody_td]:px-3 [&_tbody_td]:py-2.5 [&_tbody_tr]:border-b [&_tbody_tr]:border-[#E2E7EC]">
+            <Content locale={locale} />
+          </div>
+
+          {tags.length > 0 && (
+            <div class="mt-10 flex flex-wrap gap-2 border-t border-[#E2E7EC] pt-6 dark:border-slate-800">
+              {tags.map((tag: string) => (
+                <span class="rounded-[4px] bg-[#F5F7F9] border border-[#DCE2E8] px-3 py-1 text-xs text-[#4E5D6C] dark:border-slate-700 dark:bg-[#161E27] dark:text-slate-300">{tag}</span>
+              ))}
+            </div>
+          )}
+
+          <div class="mt-8">
+            <a href={L('/blog')} class="inline-flex items-center gap-2 text-sm font-semibold text-[#0B5FA5] hover:underline dark:text-[#55A9F0]">
+              <Icon name={backArrow} class="h-4 w-4" />
+              {__('blog.back_to_blog') || 'Back to Blog'}
+            </a>
+          </div>
+        </article>
+
+        <!-- Sticky Right Sidebar (TOC + Matching Parts + Ningbo Support) -->
+        <aside class="space-y-5 lg:sticky lg:top-24">
+          {tocHeadings.length > 0 && (
+            <nav aria-label={tocLabel} class="rounded-[8px] border border-[#DCE2E8] bg-[#F5F7F9] p-5 dark:border-slate-700 dark:bg-[#161E27]">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-[#1B2430] dark:text-slate-200 mb-3">{tocLabel}</h2>
+              <ul class="space-y-2 text-sm">
+                {tocHeadings.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`} class="text-[#3F4D5A] hover:text-[#0B5FA5] hover:underline dark:text-slate-300 dark:hover:text-[#55A9F0]">
+                      {h.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+
+          {sidebarProducts.length > 0 && (
+            <div class="rounded-[8px] border border-[#DCE2E8] bg-white p-5 dark:border-slate-700 dark:bg-[#161E27]">
+              <h2 class="text-xs font-bold uppercase tracking-wider text-[#1B2430] dark:text-slate-200 mb-3">{partsLabel}</h2>
+              <div class="divide-y divide-[#E2E7EC] dark:divide-slate-700">
+                {sidebarProducts.map((p) => (
+                  <a href={L(`/products/${p.slug}`)} class="flex items-center gap-3 py-3 first:pt-0 last:pb-0 group">
+                    <div class="h-14 w-14 shrink-0 rounded-[4px] border border-[#E2E7EC] bg-white p-1.5 flex items-center justify-center">
+                      {p.image && <img src={p.image} alt={getProductName(p, locale)} width="800" height="800" class="h-full w-full object-contain" loading="lazy" />}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-sm font-bold text-[#1B2430] group-hover:text-[#0B5FA5] line-clamp-2 dark:text-white">{getProductName(p, locale)}</p>
+                      <p class="mt-0.5 text-xs text-[#6B7785] tabular-nums">{__('catalog.moq_short')}: {p.moq}</p>
+                    </div>
+                  </a>
+                ))}
+              </div>
+              <a href={L('/collections')} class="mt-4 inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-[4px] bg-[#1B2430] px-4 text-xs font-semibold text-white hover:bg-[#121820] dark:bg-[#0B5FA5]">
+                <Icon name="tabler:table" class="h-3.5 w-3.5" />
+                <span>{__('hub.open_table_view')}</span>
+              </a>
+            </div>
+          )}
+
+          <div class="rounded-[8px] border border-[#DCE2E8] bg-[#F5F7F9] p-5 dark:border-slate-700 dark:bg-[#161E27]">
+            <h2 class="text-sm font-bold text-[#1B2430] dark:text-white">{__('hub.support_match_title')}</h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-[#4E5D6C] dark:text-slate-300">{__('hub.support_match_desc')}</p>
+            <div class="mt-3 flex flex-col gap-2">
+              <a href="https://wa.me/8615608680459" target="_blank" rel="noopener noreferrer" class="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] bg-[#0B5FA5] px-4 text-xs font-semibold text-white hover:bg-[#084D85]" dir="ltr">
+                <Icon name="tabler:brand-whatsapp" class="h-4 w-4" />
+                <span>+86 156 0868 0459</span>
+              </a>
+              <a href={L('/inquiry')} class="inline-flex h-9 items-center justify-center gap-1.5 rounded-[4px] border border-[#BCC5CF] bg-white px-4 text-xs font-semibold text-[#1B2430] hover:bg-[#ECEFF3] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100">
+                {__('cta.request_quote')}
+              </a>
+            </div>
+          </div>
+        </aside>
       </div>
-      <h1 class="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-white sm:text-4xl" style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.02em;">
-        {title}
-      </h1>
-      {excerpt && (
-        <p class="mt-4 text-lg text-muted leading-relaxed">{excerpt}</p>
-      )}
-      {image && (
-        <div class="mt-8 overflow-hidden rounded-xl">
-          <img src={image} alt={title} width="1200" height="630" class="w-full object-cover" loading="eager" fetchpriority="high" />
-        </div>
-      )}
     </div>
   </section>
 
-  <!-- Article Body -->
-  <section class="bg-white dark:bg-slate-900">
-    <div class="mx-auto max-w-3xl px-6 pb-12 lg:pb-16">
-      <div class="prose dark:prose-invert max-w-none prose-headings:font-bold prose-h2:text-xl prose-h2:mt-10 prose-h3:text-lg prose-a:text-teal-600 prose-a:no-underline hover:prose-a:underline prose-img:rounded-lg">
-        <Content locale={locale} />
-      </div>
-
-      <!-- Tags -->
-      {tags.length > 0 && (
-        <div class="mt-10 flex flex-wrap gap-2 border-t border-gray-100 pt-6 dark:border-slate-800">
-          {tags.map((tag: string) => (
-            <span class="rounded-full bg-gray-100 px-3 py-1 text-xs text-muted dark:bg-slate-800">{tag}</span>
+  {moreReading.length > 0 && (
+    <section class="border-t border-[#E2E7EC] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+      <div class="mx-auto max-w-[1680px] px-4 py-12 sm:px-6 lg:px-10 2xl:px-12">
+        <h2 class="text-xl font-bold text-[#1B2430] dark:text-white">{moreLabel}</h2>
+        <div class="mt-2 mb-6 h-[3px] w-10 bg-[#0B5FA5]"></div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {moreReading.map((item) => (
+            <a href={L(item.href)} class="flex h-full flex-col overflow-hidden rounded-[8px] border border-[#DCE2E8] bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-shadow hover:shadow-[0_6px_18px_rgba(15,23,42,0.08)] dark:border-slate-700 dark:bg-[#161E27]">
+              <div class={`relative aspect-[16/10] w-full overflow-hidden ${item.isProduct ? 'border-b border-[#E5E9EE] bg-white p-4' : 'bg-[#ECEFF3]'}`}>
+                {item.image && <img src={item.image} alt={item.title} width="1200" height="630" class={item.isProduct ? 'h-full w-full object-contain' : 'h-full w-full object-cover'} loading="lazy" />}
+                <span class="absolute start-3 top-3 rounded-[4px] bg-[#1B2430]/90 px-2 py-0.5 text-xs font-semibold text-white">{item.badge}</span>
+              </div>
+              <div class="flex flex-1 flex-col p-5">
+                <h3 class="text-base font-bold text-[#1B2430] dark:text-white line-clamp-2">{item.title}</h3>
+                <span class="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#0B5FA5]">{__('hub.read_article')} <Icon name={forwardArrow} class="h-3.5 w-3.5" /></span>
+              </div>
+            </a>
           ))}
         </div>
-      )}
-
-      <!-- Back to Blog -->
-      <div class="mt-8">
-        <a href={L('/blog')} class="inline-flex items-center gap-2 text-sm font-medium text-teal-600 hover:text-teal-700 dark:text-teal-400">
-          <Icon name="tabler:arrow-left" class="h-4 w-4" />
-          {__('blog.back_to_blog') || 'Back to Blog'}
-        </a>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 </Layout>

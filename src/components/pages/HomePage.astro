@@ -1,11 +1,12 @@
 ---
-// Shared HomePage component — locale-aware
-// Imported by src/pages/index.astro, src/pages/ar/index.astro, src/pages/es/index.astro
+// Shared HomePage component — wide calm authoritative industrial catalog (HVAC Blue)
 import Layout from '~/layouts/InquiryLayout.astro';
 import { Icon } from 'astro-icon/components';
+import ProductCard from '~/components/inquiry/ProductCard.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
 import { systemsData } from '~/data/systems';
 import { getAllProducts } from '~/data/product-helpers';
-import { useTranslations, defaultLang, localeLink, getSystemName, getSystemDesc, getAreaName, getProductName } from '~/i18n/utils';
+import { useTranslations, defaultLang, localeLink, getSystemName } from '~/i18n/utils';
 
 export interface Props {
   locale?: 'en' | 'ar' | 'es';
@@ -16,16 +17,121 @@ const __ = useTranslations(locale);
 const L = (path: string) => localeLink(path, locale);
 
 const productsData = await getAllProducts();
-
-const metadata = {
-  title: __('seo.default_title'),
-  description: __('seo.default_desc'),
-  ignoreTitleTemplate: true,
-};
-
 const totalParts = productsData.length;
 const totalTypes = new Set(productsData.map((p) => p.productTypeSlug)).size;
-const totalSystems = systemsData.length;
+const mainSystems = systemsData.filter((s) => s.slug !== 'compatibility');
+
+const countBySystem = (slug: string) => productsData.filter((p) => p.systemSlug === slug).length;
+
+const categoryTiles = [
+  {
+    title: __('home.tile_water_pumps'),
+    meta: '',
+    href: '/water-system/water-pump-power',
+    image: '/images/tiles/water-pumps.webp',
+    alt: __('home.tile_water_pumps'),
+  },
+  {
+    title: __('shop.pads'),
+    meta: '',
+    href: '/collections/air-cooler-cooling-pads',
+    image: '/images/products/cooling-pad-standard.webp',
+    alt: __('shop.pads'),
+  },
+  {
+    title: __('home.tile_motors_caps'),
+    meta: '',
+    href: '/electrical-controls/motors-drive',
+    image: '/images/tiles/motors-caps.webp',
+    alt: __('home.tile_motors_caps'),
+  },
+  {
+    title: __('home.tile_valves'),
+    meta: '',
+    href: '/water-system/valves-water-control',
+    image: '/images/tiles/valves.webp',
+    alt: __('home.tile_valves'),
+  },
+  {
+    title: getSystemName('water-system', locale),
+    meta: `${countBySystem('water-system')} ${__('catalog.parts_unit')}`,
+    href: '/water-system',
+    image: '/images/tiles/water-system.webp',
+    alt: getSystemName('water-system', locale),
+  },
+  {
+    title: getSystemName('evaporation-system', locale),
+    meta: `${countBySystem('evaporation-system')} ${__('catalog.parts_unit')}`,
+    href: '/evaporation-system',
+    image: '/images/tiles/evaporation-system.webp',
+    alt: getSystemName('evaporation-system', locale),
+  },
+  {
+    title: getSystemName('air-system', locale),
+    meta: `${countBySystem('air-system')} ${__('catalog.parts_unit')}`,
+    href: '/air-system',
+    image: '/images/tiles/air-system.webp',
+    alt: getSystemName('air-system', locale),
+  },
+  {
+    title: getSystemName('electrical-controls', locale),
+    meta: `${countBySystem('electrical-controls')} ${__('catalog.parts_unit')}`,
+    href: '/electrical-controls',
+    image: '/images/tiles/electrical-controls.webp',
+    alt: getSystemName('electrical-controls', locale),
+  },
+  {
+    title: getSystemName('structure-mounting', locale),
+    meta: `${countBySystem('structure-mounting')} ${__('catalog.parts_unit')}`,
+    href: '/structure-mounting',
+    image: '/images/tiles/structure-mounting.webp',
+    alt: getSystemName('structure-mounting', locale),
+  },
+  {
+    title: getSystemName('maintenance-consumables', locale),
+    meta: `${countBySystem('maintenance-consumables')} ${__('catalog.parts_unit')}`,
+    href: '/maintenance-consumables',
+    image: '/images/tiles/maintenance-consumables.webp',
+    alt: getSystemName('maintenance-consumables', locale),
+  },
+  {
+    title: getSystemName('drive-transmission', locale),
+    meta: `${countBySystem('drive-transmission')} ${__('catalog.parts_unit')}`,
+    href: '/drive-transmission',
+    image: '/images/products/blower-pulley-a-60mm-2a-14mm.webp',
+    alt: getSystemName('drive-transmission', locale),
+  },
+  {
+    title: __('home.tile_fans_blowers'),
+    meta: '',
+    href: '/air-system/fans-blowers',
+    image: '/images/tiles/fan-blowers.webp',
+    alt: __('home.tile_fans_blowers'),
+  },
+];
+
+const quickSpecLinks = [
+  { label: '110V', href: '/collections?voltage=110v' },
+  { label: '220V', href: '/collections?voltage=220v' },
+  { label: __('home.param_threaded'), href: '/collections?iface=threaded' },
+  { label: __('home.param_pushfit'), href: '/collections?iface=push-fit' },
+  { label: __('home.param_flange'), href: '/collections?iface=flange' },
+  { label: __('home.param_universal'), href: '/collections?fit=universal' },
+  { label: __('home.param_600mm_pad'), href: '/compatibility/dimensions/600mm-pad' },
+  { label: __('home.param_12mm_shaft'), href: '/compatibility/dimensions/12mm-shaft' },
+  { label: __('home.param_250mm_wheel'), href: '/compatibility/dimensions/250mm-wheel' },
+];
+
+const scenarioTiles = [
+  { label: __('home.sc_portable'), href: '/how-to-identify-part-number' },
+  { label: __('home.sc_cabinet'), href: '/compatibility/dimensions' },
+  { label: __('home.sc_pads'), href: '/evaporation-system/cooling-media' },
+  { label: __('home.sc_pump'), href: '/guides/replace-water-pump' },
+  { label: __('home.sc_motor'), href: '/guides/replace-motor' },
+  { label: __('home.sc_nozzle'), href: '/guides/nozzle-clogging' },
+  { label: __('nav.applications'), href: '/applications' },
+  { label: __('home.sc_sample'), href: '/sample-request' },
+];
 
 const priorityPartSlugs = [
   'replacement-water-pump-110v',
@@ -38,511 +144,428 @@ const priorityPartSlugs = [
   'uv-c-water-disinfection-module',
 ];
 const popularParts = priorityPartSlugs
-  .map((slug) => productsData.find((product) => product.slug === slug))
-  .filter((product): product is NonNullable<typeof product> => Boolean(product));
-const mobileSystems = systemsData.filter((system) => system.slug !== 'compatibility');
+  .map((slug) => productsData.find((p) => p.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
-const waterSystem = systemsData.find((s) => s.slug === 'water-system')!;
-const electricalSystem = systemsData.find((s) => s.slug === 'electrical-controls')!;
-const waterPartCount = productsData.filter((p) => p.systemSlug === 'water-system').length;
-const electricalPartCount = productsData.filter((p) => p.systemSlug === 'electrical-controls').length;
-
-const waterSystemName = getSystemName(waterSystem.slug, locale);
-const electricalSystemName = getSystemName(electricalSystem.slug, locale);
-
-const quickMatchSystems = [
-  { slug: 'water-system', icon: 'tabler:droplet', name: 'home.stats_systems', desc: 'system.water_short' },
-  { slug: 'electrical-controls', icon: 'tabler:bolt', name: 'nav.electrical_controls', desc: 'system.electrical_short' },
-];
-
-const filterCategories = [
+const resourceCards = [
   {
-    icon: 'tabler:bolt',
-    title: 'home.filter_voltage',
-    desc: 'home.filter_voltage_desc',
-    cta: 'home.filter_voltage_cta',
-    href: '/compatibility/electrical',
+    tag: __('home.res_tag_id'),
+    title: __('home.guide_parts_id'),
+    href: '/blog/evaporative-cooler-parts-identification',
+    image: '/images/covers/blog-parts-identification.webp',
   },
   {
-    icon: 'tabler:activity',
-    title: 'home.filter_power',
-    desc: 'home.filter_power_desc',
-    cta: 'home.filter_power_cta',
-    href: '/compatibility/electrical',
+    tag: __('home.res_tag_sizing'),
+    title: __('home.guide_measure_pads'),
+    href: '/blog/how-to-measure-evaporative-cooler-pads',
+    image: '/images/covers/blog-measure-pads.webp',
   },
   {
-    icon: 'tabler:rotate-clockwise',
-    title: 'home.filter_rpm',
-    desc: 'home.filter_rpm_desc',
-    cta: 'home.filter_rpm_cta',
-    href: '/compatibility/electrical',
+    tag: __('home.res_tag_pump'),
+    title: __('home.guide_choose_pump'),
+    href: '/blog/how-to-choose-replacement-water-pump',
+    image: '/images/covers/guide-replace-water-pump.webp',
   },
 ];
 
-const trustBlocks = [
-  {
-    title: 'home.trust_response',
-    desc: 'home.trust_response_desc',
-    icon: 'tabler:clock',
-  },
-  {
-    title: 'home.trust_fitment',
-    desc: 'home.trust_fitment_desc',
-    icon: 'tabler:ruler-measure',
-  },
-  {
-    title: 'home.trust_shipping',
-    desc: 'home.trust_shipping_desc',
-    icon: 'tabler:truck-delivery',
-  },
-];
-
-const contentGuides = [
-  {
-    title: 'home.guide_identify',
-    desc: 'home.guide_identify_desc',
-    icon: 'tabler:clipboard-list',
-    href: '/compatibility',
-  },
-  {
-    title: 'home.guide_crossref',
-    desc: 'home.guide_crossref_desc',
-    icon: 'tabler:arrows-exchange',
-    href: '/compatibility',
-  },
-  {
-    title: 'home.guide_install',
-    desc: 'home.guide_install_desc',
-    icon: 'tabler:book',
-    href: '/compatibility',
-  },
-  {
-    title: 'home.guide_rfq',
-    desc: 'home.guide_rfq_desc',
-    icon: 'tabler:mail',
-    href: '/inquiry',
-  },
-];
-
-const systemLabelMap: Record<string, string> = {
-  'water-system': 'product.sku_prefix_water',
-  'electrical-controls': 'product.sku_prefix_elec',
-  'evaporation-system': 'product.sku_prefix_evap',
-  'air-system': 'product.sku_prefix_air',
-  'structure-mounting': 'product.sku_prefix_struct',
-  'maintenance-consumables': 'product.sku_prefix_maint',
-  'compatibility': 'product.sku_prefix_compat',
+const metadata = {
+  title: __('seo.default_title'),
+  description: __('seo.default_desc'),
+  ignoreTitleTemplate: true,
 };
 ---
 
 <Layout metadata={metadata} locale={locale}>
+  <StructuredData type="WebSite" />
   <!-- ═══════════════════════════════════════════════
-       SECTION 1 — HERO + QUICK MATCH
+       ABOVE THE FOLD — SHARP ARCHITECTURAL 12-TILE MATRIX
   ═══════════════════════════════════════════════ -->
-  <section class="bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-800">
-    <div class="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-12 lg:py-20">
-      <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-12 items-start">
-        <!-- LEFT: Headline + CTAs -->
-        <div>
-          <p class="hidden text-xs font-semibold uppercase tracking-[0.18em] text-teal-600 dark:text-teal-400 sm:block">
-            {__('site.direct_factory')}
-          </p>
-          <h1
-            class="text-[1.65rem] font-semibold leading-[1.18] text-gray-900 dark:text-white sm:mt-4 sm:text-5xl sm:font-bold lg:text-6xl text-balance"
-            style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.03em;"
-          >
-            {__('home.hero_title_1')}{' '}
-            <span class="text-gray-900 dark:text-white sm:text-teal-600 sm:dark:text-teal-400">{__('home.hero_title_2')}</span>
-          </h1>
-          <p class="mt-3 text-base leading-relaxed text-gray-600 dark:text-gray-300 sm:mt-6 sm:text-lg max-w-xl">
-            {__('home.hero_desc')}
-          </p>
-
-          <form action={L('/all-products')} method="get" class="mt-5 sm:mt-7" role="search">
-            <label for="home-product-search" class="sr-only">{__('all_products.search_placeholder')}</label>
-            <div class="relative max-w-xl">
-              <Icon name="tabler:search" class="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
-              <input id="home-product-search" name="q" type="search" enterkeyhint="search" autocomplete="off" placeholder={__('all_products.search_placeholder')} class="h-12 w-full rounded-lg border border-gray-300 bg-white pl-11 pr-12 text-base text-gray-900 shadow-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
-              <button type="submit" aria-label={__('all_products.search_placeholder')} class="absolute right-1.5 top-1.5 flex h-9 w-9 items-center justify-center rounded-md bg-teal-600 text-white hover:bg-teal-700">
-                <Icon name="tabler:arrow-right" class="h-4 w-4 rtl:rotate-180" />
-              </button>
-            </div>
-          </form>
-
-          <nav class="mt-4 grid grid-cols-2 gap-2 sm:hidden" aria-label={__('home.browse_by_system')}>
-            {mobileSystems.map((system) => (
-              <a href={L(`/${system.slug}`)} class="flex min-h-11 items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-800 dark:border-slate-700 dark:bg-slate-800 dark:text-gray-100">
-                <Icon name={system.icon} class="h-4 w-4 flex-shrink-0 text-teal-600 dark:text-teal-400" />
-                <span class="truncate">{getSystemName(system.slug, locale)}</span>
-              </a>
-            ))}
-          </nav>
-
-          <div class="mt-8 hidden flex-col gap-3 sm:flex sm:flex-row">
-            <a
-              href={L('/inquiry')}
-              class="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-teal-700 hover:shadow-md"
-            >
-              <Icon name="tabler:mail" class="h-4 w-4" />
-              {__('cta.request_quote')}
-            </a>
-            <a
-              href="#system-entries"
-              class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-900 transition-all hover:border-teal-500 hover:text-teal-600 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:hover:border-teal-400 dark:hover:text-teal-400"
-            >
-              <Icon name="tabler:layout-grid" class="h-4 w-4" />
-              {__('cta.browse_components')}
-            </a>
-          </div>
-
-          <div class="mt-8 hidden flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-500 dark:text-gray-400 sm:flex">
-            <span><span class="font-semibold text-gray-900 dark:text-white tabular-nums">{totalParts}+</span> {__('home.stats_parts')}</span>
-            <span class="h-3 w-px bg-gray-300 dark:bg-slate-700"></span>
-            <span><span class="font-semibold text-gray-900 dark:text-white tabular-nums">{totalTypes}</span> {__('home.stats_types')}</span>
-            <span class="h-3 w-px bg-gray-300 dark:bg-slate-700"></span>
-            <span><span class="font-semibold text-gray-900 dark:text-white tabular-nums">{totalSystems}</span> {__('home.stats_systems')}</span>
-            <span class="h-3 w-px bg-gray-300 dark:bg-slate-700"></span>
-            <span>{__('home.stats_countries')}</span>
-          </div>
+  <section class="bg-white dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 pt-9 pb-10 sm:px-6 lg:px-10 2xl:px-12 sm:pt-12 sm:pb-12">
+      <div class="mb-7 sm:mb-9">
+        <h1 class="text-3xl font-bold tracking-[-0.025em] leading-[1.12] text-[#1B2430] dark:text-white sm:text-4xl lg:text-[40px]">
+          {__('home.catalog_headline')}
+        </h1>
+        <p class="mt-2.5 text-base font-semibold tracking-[-0.01em] text-[#0B5FA5] dark:text-[#55A9F0] sm:text-lg">
+          {__('home.catalog_subhead')}
+        </p>
+        <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
+          <a class="bg-[#0B5FA5] px-4 py-2.5 text-white hover:bg-[#09508C]" href={L('/collections')}>{__('shop.parts')}</a>
+          <a class="py-2 text-[#0B5FA5] hover:underline dark:text-[#55A9F0]" href={L('/applications')}>{__('nav.applications')}</a>
+          <a class="py-2 text-[#0B5FA5] hover:underline dark:text-[#55A9F0]" href={L('/find-a-part')}>{__('source.title')}</a>
+          <a class="py-2 text-[#0B5FA5] hover:underline dark:text-[#55A9F0]" href={L('/wholesale')}>{__('shop.bulk')}</a>
         </div>
+      </div>
 
-        <!-- RIGHT: Quick match card -->
-        <aside class="hidden rounded-xl border border-gray-200 bg-gray-50 p-6 dark:border-slate-700 dark:bg-slate-800/50 lg:block">
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
-              {__('home.quick_match')}
-            </p>
-            <Icon name="tabler:bolt" class="h-4 w-4 text-teal-600 dark:text-teal-400" />
-          </div>
-          <h3
-            class="mt-2 text-lg font-semibold text-gray-900 dark:text-white"
-            style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.02em;"
+      <!-- Sharp 0px architectural solid-color blocks with calm same-hue darken hover -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {categoryTiles.map((tile, idx) => (
+          <a
+            href={L(tile.href)}
+            class="group flex h-[132px] sm:h-[150px] xl:h-[164px] items-center overflow-hidden bg-[#0B5FA5] transition-colors duration-150 hover:bg-[#09508C]"
           >
-            {__('home.pick_system')}
-          </h3>
-          <p class="mt-1.5 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-            {__('home.system_jump_desc')}
-          </p>
-
-          <div class="mt-5 space-y-2.5">
-            {quickMatchSystems.map((sys) => (
-              <a
-                href={L(`/${sys.slug}`)}
-                class="group flex items-center gap-3 rounded-lg border border-gray-200 bg-white px-4 py-3 transition-all hover:border-teal-500 hover:shadow-sm dark:border-slate-700 dark:bg-slate-900/50 dark:hover:border-teal-400"
-              >
-                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-50 text-teal-600 transition-colors group-hover:bg-teal-600 group-hover:text-white dark:bg-teal-500/10 dark:text-teal-400 dark:group-hover:bg-teal-500 dark:group-hover:text-white">
-                  <Icon name={sys.icon} class="h-4 w-4" />
+            <div class="flex h-full w-[46%] shrink-0 items-center justify-center ps-2 pe-1 py-2">
+              <img
+                src={tile.image}
+                alt={tile.alt}
+                width="480"
+                height="360"
+                loading={idx < 8 ? 'eager' : 'lazy'}
+                fetchpriority={idx === 0 ? 'high' : undefined}
+                class="h-full w-full object-contain"
+              />
+            </div>
+            <div class="flex min-w-0 flex-1 flex-col justify-center pe-4 ps-2 py-3 text-white">
+              <span class="text-base sm:text-lg font-bold leading-[1.2] tracking-[-0.015em] line-clamp-3">
+                {tile.title}
+              </span>
+              {tile.meta && (
+                <span class="mt-2 truncate text-xs font-medium text-blue-100 tabular-nums">
+                  {tile.meta}
                 </span>
-                <div class="flex-1 min-w-0">
-                  <p class="text-sm font-semibold text-gray-900 dark:text-white">{__(sys.name)}</p>
-                  <p class="text-xs text-gray-500 dark:text-gray-400">{__(sys.desc)}</p>
-                </div>
-                <Icon name="tabler:arrow-right" class="h-4 w-4 text-gray-400 transition-all group-hover:translate-x-0.5 group-hover:text-teal-600 dark:group-hover:text-teal-400" />
-              </a>
-            ))}
-          </div>
+              )}
+            </div>
+          </a>
+        ))}
 
-          <div class="mt-5 border-t border-gray-200 pt-4 dark:border-slate-700">
-            <p class="text-xs text-gray-500 dark:text-gray-400">
-              {__('home.or_use_fast_filter')}
-            </p>
+        <a
+          href={L('/collections')}
+          class="group flex h-[132px] sm:h-[150px] xl:h-[164px] items-center justify-between gap-4 overflow-hidden bg-[#1B2430] px-6 py-4 text-white transition-colors duration-150 hover:bg-[#121820]"
+        >
+          <div class="min-w-0">
+            <span class="block text-base sm:text-lg font-bold leading-[1.2] tracking-[-0.015em]">
+              {__('home.tile_browse_all').replace('{count}', String(totalParts))}
+            </span>
+            <span class="mt-2 block text-xs text-slate-300 leading-snug">
+              {__('home.tile_browse_all_sub')}
+            </span>
           </div>
-        </aside>
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center bg-[#0B5FA5] text-white transition-colors group-hover:bg-[#09508C]">
+            <Icon name={locale === 'ar' ? 'tabler:arrow-left' : 'tabler:arrow-right'} class="h-5 w-5" />
+          </span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="border-b border-gray-200 bg-white px-4 py-5 dark:border-slate-800 dark:bg-slate-900 sm:hidden">
-    <div class="mb-3 flex items-center justify-between">
-      <h2 class="text-base font-semibold text-gray-900 dark:text-white">{__('home.high_freq_parts')}</h2>
-      <a href={L('/all-products')} class="text-sm font-semibold text-teal-600 dark:text-teal-400">{__('cta.view_all_parts')}</a>
-    </div>
-    <div class="divide-y divide-gray-100 overflow-hidden rounded-lg border border-gray-200 dark:divide-slate-700 dark:border-slate-700">
-      {popularParts.slice(0, 6).map((product) => (
-        <a href={L(`/products/${product.slug}`)} class="flex min-h-14 items-center gap-3 bg-white px-3 py-2.5 active:bg-gray-50 dark:bg-slate-900 dark:active:bg-slate-800">
-          <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center overflow-hidden rounded-md border border-gray-100 bg-white dark:border-slate-700 dark:bg-slate-800">
-            {product.image ? (
-              <img src={product.image} alt={getProductName(product, locale)} width="800" height="800" class="h-full w-full object-contain p-0.5" loading="lazy" />
-            ) : (
-              <Icon name="tabler:package" class="h-4 w-4 text-teal-600 dark:text-teal-400" />
-            )}
-          </span>
-          <span class="min-w-0 flex-1">
-            <span class="block truncate text-sm font-semibold text-gray-900 dark:text-white">{getProductName(product, locale)}</span>
-            <span class="block truncate text-xs text-gray-500 dark:text-gray-400">{getAreaName(product.areaSlug, locale)}</span>
-          </span>
-          <Icon name="tabler:chevron-right" class="h-4 w-4 flex-shrink-0 text-gray-400 rtl:rotate-180" />
+  <!-- ═══════════════════════════════════════════════
+       DIRECT SPEC JUMP STRIP (calm neutral hover — zero flash)
+  ═══════════════════════════════════════════════ -->
+  <section class="border-y border-[#E2E7EC] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 py-5 sm:px-6 lg:px-10 2xl:px-12 flex flex-wrap items-center gap-2.5">
+      <span class="text-sm font-bold uppercase tracking-wide text-[#3B4754] dark:text-slate-200 me-2">
+        {__('home.quick_params_label')}
+      </span>
+      {quickSpecLinks.map((item) => (
+        <a
+          href={L(item.href)}
+          class="inline-flex items-center rounded-full border border-[#CBD3DC] bg-white px-4 py-1.5 text-sm font-semibold text-[#1B2430] transition-colors hover:border-[#8A96A3] hover:bg-[#ECEFF3] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-slate-400 dark:hover:bg-slate-700"
+        >
+          {item.label}
         </a>
       ))}
     </div>
   </section>
 
   <!-- ═══════════════════════════════════════════════
-       SECTION 2 — SYSTEM ENTRIES
+       OPEN EMBEDDED 2-COL SPLIT — FINE-LINE CAD WIREFRAMES VS DUAL-TONE PROCESS ICONS
   ═══════════════════════════════════════════════ -->
-  <section id="system-entries" class="hidden bg-gray-50 dark:bg-slate-800/30 border-b border-gray-200 dark:border-slate-800 sm:block">
-    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-14 lg:py-20">
-      <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
-            {__('home.browse_by_system')}
-          </p>
-          <h2
-            class="mt-2 text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl"
-            style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.03em;"
-          >
-            {__('home.pick_system_need')}
-          </h2>
-        </div>
-        <a
-          href={L('/compatibility')}
-          class="inline-flex items-center gap-1 text-sm font-semibold text-teal-600 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
-        >
-          {__('home.or_match_by_compatibility')}
-          <Icon name="tabler:arrow-right" class="h-4 w-4" />
-        </a>
-      </div>
-
-      <div class="grid gap-5 lg:grid-cols-3">
-        <!-- Card 1: Water System -->
-        <a
-          href={L(`/${waterSystem.slug}`)}
-          class="group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all hover:border-teal-500 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:hover:border-teal-400"
-        >
-          <div class="flex items-center gap-3 border-l-4 border-teal-600 bg-teal-50/50 px-6 py-4 dark:bg-teal-500/5">
-            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-600 text-white">
-              <Icon name="tabler:droplet" class="h-4 w-4" />
-            </span>
-            <div>
-              <p class="text-[10px] font-mono font-semibold uppercase tracking-[0.15em] text-teal-600 dark:text-teal-400">
-                {__('category.mainstream')}
-              </p>
-              <p
-                class="text-xl font-bold text-gray-900 dark:text-white"
-                style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.02em;"
-              >
-                {waterSystemName}
-              </p>
-            </div>
-          </div>
-          <div class="flex-1 p-6">
-            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-              {getSystemDesc(waterSystem.slug, locale)}
-            </p>
-            <div class="mt-5 flex items-center gap-4 text-xs">
-              <span class="font-mono text-gray-500 dark:text-gray-400">
-                <span class="font-semibold text-gray-900 dark:text-white tabular-nums">{waterPartCount}</span> {__('home.stats_parts')}
-              </span>
-              <span class="h-3 w-px bg-gray-300 dark:bg-slate-700"></span>
-              <span class="font-mono text-gray-500 dark:text-gray-400">
-                <span class="font-semibold text-gray-900 dark:text-white tabular-nums">{waterSystem.areas.length}</span> {__('category.categories')}
-              </span>
-            </div>
-            <p class="mt-4 text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-              {__('usecases.water')}
-            </p>
-          </div>
-          <div class="flex items-center justify-between border-t border-gray-100 px-6 py-3 dark:border-slate-800">
-            <span class="text-sm font-semibold text-teal-600 group-hover:text-teal-700 dark:text-teal-400 dark:group-hover:text-teal-300">
-              {__('cta.explore_components')}
-            </span>
-            <Icon name="tabler:arrow-right" class="h-4 w-4 text-teal-600 transition-transform group-hover:translate-x-1 dark:text-teal-400" />
-          </div>
-        </a>
-
-        <!-- Card 2: Electrical & Controls -->
-        <a
-          href={L(`/${electricalSystem.slug}`)}
-          class="group relative flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all hover:border-teal-500 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:hover:border-teal-400"
-        >
-          <div class="flex items-center gap-3 border-l-4 border-slate-700 bg-slate-50 px-6 py-4 dark:bg-slate-800/50">
-            <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-800 text-teal-400 dark:bg-slate-700">
-              <Icon name="tabler:bolt" class="h-4 w-4" />
-            </span>
-            <div>
-              <p class="text-[10px] font-mono font-semibold uppercase tracking-[0.15em] text-slate-500 dark:text-slate-400">
-                {__('category.mainstream')}
-              </p>
-              <p
-                class="text-xl font-bold text-gray-900 dark:text-white"
-                style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.02em;"
-              >
-                {electricalSystemName}
-              </p>
-            </div>
-          </div>
-          <div class="flex-1 p-6">
-            <p class="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-              {getSystemDesc(electricalSystem.slug, locale)}
-            </p>
-            <div class="mt-5 flex items-center gap-4 text-xs">
-              <span class="font-mono text-gray-500 dark:text-gray-400">
-                <span class="font-semibold text-gray-900 dark:text-white tabular-nums">{electricalPartCount}</span> {__('home.stats_parts')}
-              </span>
-              <span class="h-3 w-px bg-gray-300 dark:bg-slate-700"></span>
-              <span class="font-mono text-gray-500 dark:text-gray-400">
-                <span class="font-semibold text-gray-900 dark:text-white tabular-nums">{electricalSystem.areas.length}</span> {__('category.categories')}
-              </span>
-            </div>
-            <p class="mt-4 text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-              {__('usecases.electrical')}
-            </p>
-          </div>
-          <div class="flex items-center justify-between border-t border-gray-100 px-6 py-3 dark:border-slate-800">
-            <span class="text-sm font-semibold text-teal-600 group-hover:text-teal-700 dark:text-teal-400 dark:group-hover:text-teal-300">
-              {__('cta.explore_components')}
-            </span>
-            <Icon name="tabler:arrow-right" class="h-4 w-4 text-teal-600 transition-transform group-hover:translate-x-1 dark:text-teal-400" />
-          </div>
-        </a>
-
-        <!-- Card 3: Compatibility — Full Image -->
-        <a
-          href={L('/compatibility')}
-          class="group relative overflow-hidden rounded-xl border border-gray-200 bg-white transition-all hover:border-teal-500 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:hover:border-teal-400"
-        >
-          <img
-            src="https://cdn.aircoolerparts.com/gallery/swamp-cooler-spare-parts.webp"
-            alt="Evaporative Cooler Spare Parts — Compatibility Guide"
-            width="800"
-            height="800"
-            class="w-full h-auto object-cover"
-            loading="lazy"
-          />
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════════
-       SECTION 3 — FAST FILTER (Voltage / Power / RPM)
-  ═══════════════════════════════════════════════ -->
-  <section id="filter-fast" class="bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-800">
-    <div class="mx-auto max-w-7xl px-6 py-14 lg:py-20">
-      <div class="mb-8 max-w-2xl">
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
-          {__('home.fast_filter_title')}
-        </p>
-        <h2
-          class="mt-2 text-2xl font-bold text-gray-900 dark:text-white sm:text-4xl"
-          style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.03em;"
-        >
-          {__('home.narrow_by_electrical')}
+  <section class="border-b border-[#E2E7EC] bg-white dark:border-slate-800 dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 py-14 sm:px-6 lg:px-10 2xl:px-12 sm:py-16">
+      <div class="mb-10">
+        <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">
+          {__('home.split_heading')}
         </h2>
-        <p class="mt-3 text-base text-gray-600 dark:text-gray-300 leading-relaxed">
-          {__('home.hard_thresholds_desc')}
+        <div class="mt-2 h-[3px] w-10 bg-[#0B5FA5]"></div>
+        <p class="mt-3 text-base text-[#4E5D6C] dark:text-slate-300">
+          {__('home.split_subheading')}
         </p>
       </div>
 
-      <div class="grid gap-4 md:grid-cols-3">
-        {filterCategories.map((f, i) => (
-          <a
-            href={L(f.href)}
-            class="group relative flex flex-col rounded-xl border border-gray-200 bg-white p-4 transition-all hover:border-teal-500 hover:shadow-md dark:border-slate-700 dark:bg-slate-800/50 dark:hover:border-teal-400 sm:p-6"
-          >
-            <div class="flex items-start justify-between">
-              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-teal-600 dark:bg-teal-500/10 dark:text-teal-400">
-                <Icon name={f.icon} class="h-4 w-4" />
-              </span>
-              <span class="font-mono text-xs text-gray-400 dark:text-gray-500 tabular-nums">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-            </div>
-            <h3
-              class="mt-4 text-lg font-semibold text-gray-900 dark:text-white"
-              style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.02em;"
-            >
-              {__(f.title)}
-            </h3>
-            <p class="mt-2 text-sm text-gray-600 dark:text-gray-300 leading-relaxed flex-1">
-              {__(f.desc)}
-            </p>
-            <div class="mt-4 flex items-center gap-1 text-sm font-semibold text-teal-600 group-hover:text-teal-700 dark:text-teal-400 dark:group-hover:text-teal-300">
-              {__(f.cta)}
-              <Icon name="tabler:arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </div>
-          </a>
-        ))}
-      </div>
+      <div class="grid gap-12 md:grid-cols-2 md:gap-0 md:divide-x rtl:md:divide-x-reverse md:divide-[#D8DDE3] dark:md:divide-slate-700">
+        <!-- Left: Standard Replacement Parts (fine-line monochrome CAD wireframes) -->
+        <div class="flex flex-col md:pe-14">
+          <div class="mb-6 flex flex-wrap items-center gap-8 text-[#1B2430] dark:text-slate-200" aria-hidden="true">
+            <!-- SVG 1: Submersible Water Pump CAD Wireframe -->
+            <svg viewBox="0 0 92 68" class="h-[60px] w-auto" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Body isometric shell -->
+              <path d="M18 30 L52 18 L70 27 L70 50 L36 62 L18 53 Z" />
+              <path d="M18 30 L36 39 L70 27" />
+              <path d="M36 39 L36 62" />
+              <!-- Inner recess & base feet -->
+              <path d="M21 55 L21 58 L35 64 L71 51 L71 48" stroke-width="1" opacity="0.65" />
+              <!-- Intake louvers on front face -->
+              <line x1="22" y1="38" x2="32" y2="43" />
+              <line x1="22" y1="42.5" x2="32" y2="47.5" />
+              <line x1="22" y1="47" x2="32" y2="52" />
+              <line x1="22" y1="51.5" x2="32" y2="56.5" />
+              <!-- Vertical threaded outlet nozzle -->
+              <path d="M41 25 L41 11 A7 3 0 0 1 55 11 L55 23" />
+              <ellipse cx="48" cy="11" rx="7" ry="3" />
+              <ellipse cx="48" cy="11" rx="3.8" ry="1.6" stroke-width="1" />
+              <path d="M41 15 A7 3 0 0 0 55 15" stroke-width="1" />
+              <path d="M41 19 A7 3 0 0 0 55 19" stroke-width="1" />
+              <!-- Cord exit -->
+              <path d="M70 39 Q80 39 83 32" stroke-width="1.2" />
+              <circle cx="83.5" cy="31" r="1.4" />
+            </svg>
 
-      <p class="mt-6 text-sm text-gray-500 dark:text-gray-400 leading-relaxed max-w-3xl">
-        <span class="font-mono text-xs uppercase tracking-wider text-gray-400 dark:text-gray-500">{__('note.label')}:</span>
-        {' '}{__('note.mounting_available')}{' '}
-        <a href={L('/structure-mounting')} class="font-medium text-teal-600 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300">
-          {__('note.structure_mounting')}
-        </a>{' '}{__('note.filter_facets')}
-      </p>
+            <!-- SVG 2: Evaporative Cooling Pad Honeycomb CAD Wireframe -->
+            <svg viewBox="0 0 88 68" class="h-[60px] w-auto" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 14 L60 8 L72 14 L72 54 L28 62 L16 56 Z" />
+              <path d="M16 14 L28 20 L72 14" />
+              <path d="M28 20 L28 62" />
+              <!-- Top frame edge thickness -->
+              <path d="M28 20 L28 62 M31 19.5 L31 61.4" stroke-width="0.9" opacity="0.55" />
+              <!-- Diagonal corrugated flute lines -->
+              <g stroke-width="0.9" opacity="0.78">
+                <line x1="34" y1="22" x2="43" y2="59" />
+                <line x1="41" y1="20" x2="50" y2="58" />
+                <line x1="48" y1="19" x2="57" y2="56.5" />
+                <line x1="55" y1="17.5" x2="64" y2="55" />
+                <line x1="62" y1="16" x2="70" y2="48" />
+                <line x1="42" y1="20" x2="34" y2="60" />
+                <line x1="49" y1="18.5" x2="41" y2="59" />
+                <line x1="56" y1="17.5" x2="48" y2="58" />
+                <line x1="63" y1="16" x2="55" y2="56.5" />
+                <line x1="70" y1="16" x2="62" y2="55" />
+              </g>
+              <!-- Side rib lines -->
+              <line x1="18" y1="23" x2="26" y2="27" stroke-width="0.85" opacity="0.65" />
+              <line x1="18" y1="31" x2="26" y2="35" stroke-width="0.85" opacity="0.65" />
+              <line x1="18" y1="39" x2="26" y2="43" stroke-width="0.85" opacity="0.65" />
+              <line x1="18" y1="47" x2="26" y2="51" stroke-width="0.85" opacity="0.65" />
+            </svg>
+
+            <!-- SVG 3: Centrifugal Blower Wheel CAD Wireframe -->
+            <svg viewBox="0 0 80 68" class="h-[60px] w-auto" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Front ring & back depth ring -->
+              <ellipse cx="36" cy="34" rx="22" ry="26" />
+              <ellipse cx="36" cy="34" rx="18" ry="21.5" stroke-width="1" />
+              <path d="M36 8 L48 11 C59 14 66 23 66 34 C66 45 59 54 48 57 L36 60" />
+              <!-- Shaft hub -->
+              <ellipse cx="36" cy="34" rx="7" ry="8.5" />
+              <ellipse cx="36" cy="34" rx="3.2" ry="4" stroke-width="1" />
+              <!-- Blade vane lines -->
+              <g stroke-width="0.95" opacity="0.85">
+                <line x1="36" y1="12.5" x2="36" y2="25.5" />
+                <line x1="43" y1="14.5" x2="40" y2="26.5" />
+                <line x1="49" y1="19" x2="42" y2="29" />
+                <line x1="53" y1="26" x2="43" y2="32" />
+                <line x1="54" y1="34" x2="43" y2="34" />
+                <line x1="53" y1="42" x2="43" y2="37" />
+                <line x1="49" y1="49" x2="42" y2="40" />
+                <line x1="43" y1="53.5" x2="40" y2="41.5" />
+                <line x1="36" y1="55.5" x2="36" y2="42.5" />
+                <line x1="29" y1="53.5" x2="32" y2="41.5" />
+                <line x1="23" y1="49" x2="30" y2="40" />
+                <line x1="19" y1="42" x2="29" y2="37" />
+                <line x1="18" y1="34" x2="29" y2="34" />
+                <line x1="19" y1="26" x2="29" y2="32" />
+                <line x1="23" y1="19" x2="30" y2="29" />
+                <line x1="29" y1="14.5" x2="32" y2="26.5" />
+              </g>
+              <!-- Outer drum side vane ribs -->
+              <line x1="54" y1="17" x2="62" y2="20" stroke-width="0.9" opacity="0.55" />
+              <line x1="58" y1="25" x2="65" y2="27" stroke-width="0.9" opacity="0.55" />
+              <line x1="58" y1="34" x2="66" y2="34" stroke-width="0.9" opacity="0.55" />
+              <line x1="58" y1="43" x2="65" y2="41" stroke-width="0.9" opacity="0.55" />
+              <line x1="54" y1="51" x2="62" y2="48" stroke-width="0.9" opacity="0.55" />
+            </svg>
+          </div>
+
+          <h3 class="text-lg font-bold tracking-[-0.015em] text-[#1F2933] dark:text-white">
+            {__('home.split_std_title')}
+          </h3>
+          <p class="mt-2.5 max-w-[54ch] text-sm leading-[1.6] text-[#4E5D6C] dark:text-slate-300">
+            {__('home.split_std_desc')}
+          </p>
+          <div class="mt-6">
+            <a
+              href={L('/collections')}
+              class="inline-flex h-10 items-center gap-2 rounded-[4px] bg-[#1B2430] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#121820] dark:bg-[#0B5FA5] dark:hover:bg-[#084D85]"
+            >
+              <span>{__('home.split_std_cta')}</span>
+              <Icon name={locale === 'ar' ? 'tabler:arrow-left' : 'tabler:arrow-right'} class="h-4 w-4 text-[#7CC0F5]" />
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Bulk RFQ & OEM Supply (bold dual-tone black + industrial blue technical icons) -->
+        <div class="flex flex-col md:ps-14">
+          <div class="mb-6 flex flex-wrap items-center gap-8 text-[#1B2430] dark:text-slate-100" aria-hidden="true">
+            <!-- Icon 1: BOM / Spec Sheet Matching -->
+            <svg viewBox="0 0 64 64" class="h-[60px] w-auto" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 12 H48 V54 H16 Z" stroke="currentColor" />
+              <rect x="24" y="7" width="16" height="8" rx="1.5" stroke="currentColor" fill="white" class="dark:fill-[#0E141B]" />
+              <path d="M23 26 L26 29 L31 23" stroke="#0B5FA5" class="dark:stroke-[#55A9F0]" />
+              <line x1="35" y1="26.5" x2="43" y2="26.5" stroke="#0B5FA5" class="dark:stroke-[#55A9F0]" />
+              <path d="M23 36 L26 39 L31 33" stroke="#0B5FA5" class="dark:stroke-[#55A9F0]" />
+              <line x1="35" y1="36.5" x2="43" y2="36.5" stroke="#0B5FA5" class="dark:stroke-[#55A9F0]" />
+              <line x1="23" y1="45.5" x2="43" y2="45.5" stroke="currentColor" opacity="0.55" />
+            </svg>
+
+            <!-- Icon 2: Mixed-SKU Carton Consolidation -->
+            <svg viewBox="0 0 72 64" class="h-[60px] w-auto" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Isometric open crate -->
+              <path d="M12 24 L36 12 L60 24 V48 L36 60 L12 48 Z" stroke="currentColor" />
+              <path d="M12 24 L36 36 L60 24" stroke="currentColor" />
+              <path d="M36 36 V60" stroke="currentColor" />
+              <!-- Inner blue part blocks / consolidation strapping -->
+              <path d="M24 18 L48 30 V42" stroke="#0B5FA5" class="dark:stroke-[#55A9F0]" />
+              <path d="M24 30 L36 24 L48 30" stroke="#0B5FA5" class="dark:stroke-[#55A9F0]" />
+              <path d="M36 18 L24 24" stroke="#0B5FA5" class="dark:stroke-[#55A9F0]" />
+              <!-- Open flaps -->
+              <path d="M12 24 L6 17 L29 6 L36 12" stroke="currentColor" />
+              <path d="M60 24 L66 17 L43 6 L36 12" stroke="currentColor" />
+            </svg>
+
+            <!-- Icon 3: Precision Dimension / Sample QC -->
+            <svg viewBox="0 0 68 64" class="h-[60px] w-auto" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Caliper frame -->
+              <path d="M12 10 V52 H20 V38 H48 V52 H56 V30 H20 V10 Z" stroke="currentColor" />
+              <!-- Measured cylinder part in industrial blue -->
+              <rect x="26" y="42" width="16" height="12" rx="1.5" stroke="#0B5FA5" class="dark:stroke-[#55A9F0]" />
+              <!-- Blue dimension tick marks -->
+              <line x1="25" y1="22" x2="49" y2="22" stroke="#0B5FA5" class="dark:stroke-[#55A9F0]" />
+              <path d="M29 18.5 L25 22 L29 25.5" stroke="#0B5FA5" class="dark:stroke-[#55A9F0]" />
+              <path d="M45 18.5 L49 22 L45 25.5" stroke="#0B5FA5" class="dark:stroke-[#55A9F0]" />
+              <line x1="28" y1="30" x2="28" y2="34" stroke="currentColor" stroke-width="1.6" />
+              <line x1="36" y1="30" x2="36" y2="34" stroke="currentColor" stroke-width="1.6" />
+              <line x1="44" y1="30" x2="44" y2="34" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+          </div>
+
+          <h3 class="text-lg font-bold tracking-[-0.015em] text-[#1F2933] dark:text-white">
+            {__('home.split_oem_title')}
+          </h3>
+          <p class="mt-2.5 max-w-[54ch] text-sm leading-[1.6] text-[#4E5D6C] dark:text-slate-300">
+            {__('home.split_oem_desc')}
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              data-astro-reload href={L('/inquiry?source=home&cta=bom#specifications')}
+              class="inline-flex h-10 items-center gap-2 rounded-[4px] bg-[#1B2430] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#121820] dark:bg-[#0B5FA5] dark:hover:bg-[#084D85]"
+            >
+              <span>{__('home.split_oem_cta')}</span>
+              <Icon name="tabler:send" class="h-4 w-4 text-[#7CC0F5]" />
+            </a>
+            <a
+              href={L('/wholesale')}
+              class="inline-flex h-10 items-center gap-2 rounded-[4px] border border-[#BCC5CF] bg-white px-5 text-sm font-semibold text-[#1B2430] transition-colors hover:border-[#8A96A3] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+            >
+              <span>{__('nav.wholesale')}</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- ═══════════════════════════════════════════════
-       SECTION 4 — POPULAR PARTS (8 items)
+       HIGH-FREQUENCY REPLACEMENT PARTS (8 SKUs)
   ═══════════════════════════════════════════════ -->
-  <section class="hidden bg-gray-50 dark:bg-slate-800/30 border-b border-gray-200 dark:border-slate-800 sm:block">
-    <div class="mx-auto max-w-7xl px-6 py-14 lg:py-20">
-      <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+  <section class="border-b border-[#E2E7EC] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 py-14 sm:px-6 lg:px-10 2xl:px-12">
+      <div class="mb-7 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
-            {__('home.popular_parts')}
-          </p>
-          <h2
-            class="mt-2 text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl"
-            style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.03em;"
-          >
+          <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">
             {__('home.high_freq_parts')}
           </h2>
+          <div class="mt-2 h-[3px] w-10 bg-[#0B5FA5]"></div>
+          <p class="mt-2.5 text-sm text-[#4E5D6C] dark:text-slate-400">
+            {totalParts} {__('home.stats_parts')} · {totalTypes} {__('home.stats_types')} · {mainSystems.length} {__('home.stats_systems')}
+          </p>
         </div>
         <a
-          href={L(`/${waterSystem.slug}`)}
-          class="inline-flex items-center gap-1 text-sm font-semibold text-teal-600 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
+          href={L('/collections')}
+          class="inline-flex items-center gap-1.5 text-base font-semibold text-[#0B5FA5] hover:underline dark:text-[#55A9F0]"
         >
-          {__('cta.view_all_parts')}
-          <Icon name="tabler:arrow-right" class="h-4 w-4" />
+          <span>{__('cta.view_all_parts')}</span>
+          <Icon name={locale === 'ar' ? 'tabler:arrow-left' : 'tabler:arrow-right'} class="h-4.5 w-4.5" />
         </a>
       </div>
 
-      <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        {popularParts.map((p) => (
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {popularParts.map((product) => (
+          <ProductCard product={product} locale={locale} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       4×2 APPLICATIONS & COMMON REPAIRS (calm neutral gray shift)
+  ═══════════════════════════════════════════════ -->
+  <section class="border-b border-[#E2E7EC] bg-white dark:border-slate-800 dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 py-14 sm:px-6 lg:px-10 2xl:px-12">
+      <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">
+        {__('home.scenarios_heading')}
+      </h2>
+      <div class="mt-2 mb-6 h-[3px] w-10 bg-[#0B5FA5]"></div>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {scenarioTiles.map((item) => (
           <a
-            href={L(`/products/${p.slug}`)}
-            class="group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all hover:border-teal-500 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 dark:hover:border-teal-400"
+            href={L(item.href)}
+            class="flex items-center justify-between gap-3 rounded-[4px] bg-[#F2F4F7] px-5 py-4 text-sm font-semibold text-[#1B2430] transition-colors hover:bg-[#E7EBF0] dark:bg-[#161E27] dark:text-slate-100 dark:hover:bg-slate-800"
           >
-            <div class={`relative aspect-[4/3] overflow-hidden ${p.image ? 'bg-white dark:bg-slate-800' : 'product-placeholder'}`}>
-              {p.image ? (
-                <img
-                  src={p.image}
-                  alt={getProductName(p, locale)}
-                  width="800"
-                  height="800"
-                  class="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
-                />
-              ) : (
-                <div class="absolute inset-0 flex items-center justify-center transition-transform duration-500 group-hover:scale-105">
-                  <Icon name="tabler:package" class="h-10 w-10 text-teal-500/40" />
-                </div>
-              )}
-              <span class="absolute top-2.5 left-2.5 rounded bg-slate-950/70 px-2 py-0.5 font-mono text-[10px] font-semibold text-teal-400/80">
-                {__(systemLabelMap[p.systemSlug] || 'product.sku_prefix_water')}
+            <span class="truncate">{item.label}</span>
+            <Icon
+              name={locale === 'ar' ? 'tabler:chevron-left' : 'tabler:chevron-right'}
+              class="h-4.5 w-4.5 shrink-0 text-[#0B5FA5] dark:text-[#55A9F0]"
+            />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       REFINED EDITORIAL RESOURCE CARDS (rounded-[8px] + subtle shadow + slim footer)
+  ═══════════════════════════════════════════════ -->
+  <section class="border-b border-[#E2E7EC] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 py-14 sm:px-6 lg:px-10 2xl:px-12">
+      <div class="mb-7 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">
+            {__('home.resources_heading')}
+          </h2>
+          <div class="mt-2 h-[3px] w-10 bg-[#0B5FA5]"></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-6 text-base font-semibold">
+          <a href={L('/compatibility')} class="text-[#0B5FA5] hover:underline dark:text-[#55A9F0]">{__('cta.compatibility_guide')}</a>
+          <a href={L('/guides')} class="text-[#0B5FA5] hover:underline dark:text-[#55A9F0]">{__('nav.guides')}</a>
+          <a href={L('/blog')} class="text-[#0B5FA5] hover:underline dark:text-[#55A9F0]">{__('nav.blog')}</a>
+        </div>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        {resourceCards.map((card) => (
+          <a
+            href={L(card.href)}
+            class="group flex flex-col overflow-hidden rounded-[8px] border border-[#E5E8EC] bg-white shadow-[0_2px_8px_rgba(15,23,42,0.05)] transition-shadow duration-200 hover:shadow-[0_8px_22px_rgba(15,23,42,0.1)] dark:border-slate-700 dark:bg-[#161E27]"
+          >
+            <div class="relative aspect-[1200/630] overflow-hidden bg-[#EEF1F4]">
+              <img
+                src={card.image}
+                alt={card.title}
+                width="1200"
+                height="630"
+                loading="lazy"
+                class="h-full w-full object-cover"
+              />
+              <span class="absolute top-3 start-3 rounded-[4px] bg-white/95 px-2.5 py-1 text-xs font-semibold text-[#1B2430] shadow-[0_1px_4px_rgba(15,23,42,0.12)]">
+                {card.tag}
               </span>
             </div>
-            <div class="flex flex-1 flex-col p-4">
-              <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                {getAreaName(p.areaSlug, locale)}
-              </p>
-              <h3
-                class="mt-1.5 text-sm font-semibold leading-snug text-gray-900 group-hover:text-teal-600 dark:text-white dark:group-hover:text-teal-400 transition-colors line-clamp-2"
-                style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.01em;"
-              >
-                {getProductName(p, locale)}
+            <div class="flex flex-1 items-center justify-between gap-4 px-5 py-4.5">
+              <h3 class="text-base font-bold leading-snug text-[#1B2430] dark:text-white">
+                {card.title}
               </h3>
-              <div class="mt-3 flex items-center justify-between border-t border-gray-100 pt-3 dark:border-slate-800">
-                <span class="font-mono text-xs text-gray-500 dark:text-gray-400">{__('product.moq')} {p.moq}</span>
-                <span class="inline-flex items-center gap-1 text-xs font-semibold text-teal-600 dark:text-teal-400">
-                  {__('cta.details')}
-                  <Icon name="tabler:arrow-right" class="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </div>
+              <Icon
+                name={locale === 'ar' ? 'tabler:arrow-left' : 'tabler:arrow-right'}
+                class="h-5 w-5 shrink-0 text-[#0B5FA5] dark:text-[#55A9F0]"
+              />
             </div>
           </a>
         ))}
@@ -551,67 +574,19 @@ const systemLabelMap: Record<string, string> = {
   </section>
 
   <!-- ═══════════════════════════════════════════════
-       SECTION 5 — TRUST + RFQ ACTION
+       DIRECT RFQ + VERIFIED NINGBO CONTACT (refined rounded-[8px] panels)
   ═══════════════════════════════════════════════ -->
-  <section class="bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-800">
-    <div class="mx-auto max-w-7xl px-6 py-14 lg:py-20">
-      <div class="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-12">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
-            {__('home.why_teams_choose')}
-          </p>
-          <h2
-            class="mt-2 text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl"
-            style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.03em;"
-          >
-            {__('home.rfq_built_around')}{' '}
-            <span class="text-teal-600 dark:text-teal-400">{__('home.fitment_accuracy')}</span>
-          </h2>
-          <div class="mt-8 space-y-6">
-            {trustBlocks.map((t, i) => (
-              <div class="flex gap-4">
-                <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-teal-50 text-teal-600 dark:bg-teal-500/10 dark:text-teal-400">
-                  <Icon name={t.icon} class="h-4 w-4" />
-                </span>
-                <div>
-                  <p class="font-mono text-[10px] uppercase tracking-wider text-gray-400 dark:text-gray-500">
-                    {String(i + 1).padStart(2, '0')}
-                  </p>
-                  <h3
-                    class="mt-0.5 text-base font-semibold text-gray-900 dark:text-white"
-                    style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.02em;"
-                  >
-                    {__(t.title)}
-                  </h3>
-                  <p class="mt-1 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-                    {__(t.desc)}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+  <section class="bg-white dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 py-14 sm:px-6 lg:px-10 2xl:px-12 sm:py-16">
+      <div class="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
+        <div class="rounded-[8px] border border-[#E2E7EC] bg-[#F8FAFC] p-6 shadow-[0_2px_10px_rgba(15,23,42,0.04)] dark:border-slate-700 dark:bg-[#161E27] sm:p-8">
+          <h2 class="text-lg font-bold tracking-[-0.01em] text-[#1B2430] dark:text-white">{__('home.start_rfq_60s')}</h2>
+          <div class="mt-2 h-[3px] w-10 bg-[#0B5FA5]"></div>
+          <p class="mt-3 text-sm text-[#4E5D6C] dark:text-slate-400">{__('home.paste_part_desc')}</p>
 
-        <aside class="rounded-xl border border-gray-200 bg-gray-50 p-6 dark:border-slate-700 dark:bg-slate-800/50 sm:p-8">
-          <div class="flex items-center gap-2">
-            <Icon name="tabler:mail-fast" class="h-5 w-5 text-teal-600 dark:text-teal-400" />
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
-              {__('home.tell_us_requirements')}
-            </p>
-          </div>
-          <h3
-            class="mt-2 text-xl font-bold text-gray-900 dark:text-white"
-            style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.02em;"
-          >
-            {__('home.start_rfq_60s')}
-          </h3>
-          <p class="mt-2 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
-            {__('home.paste_part_desc')}
-          </p>
-
-          <form class="mt-6 space-y-4" action={L('/inquiry')} method="GET">
+          <form class="mt-5 space-y-4" action={L('/inquiry')} method="GET" id="home-rfq">
             <div>
-              <label for="rfq-spec" class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+              <label for="rfq-spec" class="block text-sm font-semibold text-[#1B2430] dark:text-slate-200">
                 {__('home.form_part_desc')}
               </label>
               <textarea
@@ -619,12 +594,12 @@ const systemLabelMap: Record<string, string> = {
                 name="spec"
                 rows="3"
                 placeholder={__('home.form_part_placeholder')}
-                class="mt-1.5 w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 transition-all focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20 dark:border-slate-600 dark:bg-slate-900 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-teal-400"
+                class="mt-1.5 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-3.5 py-2.5 text-sm text-[#1F2933] placeholder:text-[#6B7785] focus:border-[#0B5FA5] focus:outline-none focus:ring-2 focus:ring-[#0B5FA5]/20 dark:border-slate-600 dark:bg-slate-900 dark:text-white"
               ></textarea>
             </div>
-            <div class="grid gap-3 sm:grid-cols-2">
+            <div class="grid gap-4 sm:grid-cols-2">
               <div>
-                <label for="rfq-name" class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                <label for="rfq-name" class="block text-sm font-semibold text-[#1B2430] dark:text-slate-200">
                   {__('home.form_name')}
                 </label>
                 <input
@@ -632,11 +607,11 @@ const systemLabelMap: Record<string, string> = {
                   type="text"
                   name="name"
                   placeholder={__('home.form_name_placeholder')}
-                  class="mt-1.5 w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 transition-all focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20 dark:border-slate-600 dark:bg-slate-900 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-teal-400"
+                  class="mt-1.5 h-10 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-3.5 text-sm text-[#1F2933] placeholder:text-[#6B7785] focus:border-[#0B5FA5] focus:outline-none focus:ring-2 focus:ring-[#0B5FA5]/20 dark:border-slate-600 dark:bg-slate-900 dark:text-white"
                 />
               </div>
               <div>
-                <label for="rfq-email" class="font-mono text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                <label for="rfq-email" class="block text-sm font-semibold text-[#1B2430] dark:text-slate-200">
                   {__('home.form_email')}
                 </label>
                 <input
@@ -644,160 +619,93 @@ const systemLabelMap: Record<string, string> = {
                   type="email"
                   name="email"
                   placeholder={__('home.form_email_placeholder')}
-                  class="mt-1.5 w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 transition-all focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20 dark:border-slate-600 dark:bg-slate-900 dark:text-white dark:placeholder:text-gray-500 dark:focus:border-teal-400"
+                  class="mt-1.5 h-10 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-3.5 text-sm text-[#1F2933] placeholder:text-[#6B7785] focus:border-[#0B5FA5] focus:outline-none focus:ring-2 focus:ring-[#0B5FA5]/20 dark:border-slate-600 dark:bg-slate-900 dark:text-white"
                 />
               </div>
             </div>
             <button
               type="submit"
-              class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-teal-700 hover:shadow-md"
+              class="inline-flex h-10 items-center justify-center gap-2 rounded-[4px] bg-[#1B2430] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#121820] dark:bg-[#0B5FA5] dark:hover:bg-[#084D85]"
             >
-              <Icon name="tabler:send" class="h-4 w-4" />
-              {__('cta.send_rfq')}
+              <Icon name="tabler:send" class="h-4.5 w-4.5 text-[#7CC0F5]" />
+              <span>{__('shop.continue')}</span>
             </button>
-            <p class="text-xs text-gray-500 dark:text-gray-400 text-center">
-              {' '}{__('home.or_full_form')}
-            </p>
           </form>
+        </div>
+
+        <aside class="flex flex-col justify-between rounded-[8px] border border-[#E2E7EC] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.04)] dark:border-slate-700 dark:bg-[#161E27] sm:p-8">
+          <div>
+            <h2 class="text-lg font-bold tracking-[-0.01em] text-[#1B2430] dark:text-white">{__('home.contact_direct_heading')}</h2>
+            <div class="mt-2 h-[3px] w-10 bg-[#0B5FA5]"></div>
+            <p class="mt-3 text-sm leading-relaxed text-[#4E5D6C] dark:text-slate-300">
+              {__('home.contact_direct_note')}
+            </p>
+
+            <dl class="mt-6 space-y-4 border-t border-[#E2E7EC] pt-5 text-base dark:border-slate-700">
+              <div class="flex items-start gap-3">
+                <Icon name="tabler:mail" class="mt-0.5 h-5 w-5 shrink-0 text-[#0B5FA5] dark:text-[#4A9FE8]" />
+                <div>
+                  <dt class="text-xs font-medium text-[#6B7785] dark:text-slate-400">{__('contact.email_label')}</dt>
+                  <dd><a href="mailto:rfq@aircoolerparts.com" class="font-semibold text-[#0B5FA5] hover:underline dark:text-[#4A9FE8]">rfq@aircoolerparts.com</a></dd>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <Icon name="tabler:brand-whatsapp" class="mt-0.5 h-5 w-5 shrink-0 text-[#0B5FA5] dark:text-[#4A9FE8]" />
+                <div>
+                  <dt class="text-xs font-medium text-[#6B7785] dark:text-slate-400">{__('site.whatsapp_label')}</dt>
+                  <dd><a href="https://wa.me/8615608680459" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#0B5FA5] hover:underline tabular-nums dark:text-[#4A9FE8]" dir="ltr">+86 156 0868 0459</a></dd>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <Icon name="tabler:map-pin" class="mt-0.5 h-5 w-5 shrink-0 text-[#0B5FA5] dark:text-[#4A9FE8]" />
+                <div>
+                  <dt class="text-xs font-medium text-[#6B7785] dark:text-slate-400">{__('home.shipping_origin')}</dt>
+                  <dd class="font-medium text-[#1F2933] dark:text-slate-200">{__('site.address_full')}</dd>
+                </div>
+              </div>
+            </dl>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-3 border-t border-[#E2E7EC] pt-5 dark:border-slate-700">
+            <a
+              href="https://wa.me/8615608680459"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-10 items-center gap-2 rounded-[4px] border border-[#BCC5CF] bg-white px-5 text-sm font-semibold text-[#1B2430] transition-colors hover:border-[#8A96A3] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+            >
+              <Icon name="tabler:brand-whatsapp" class="h-4.5 w-4.5 text-[#0B5FA5] dark:text-[#55A9F0]" />
+              <span>{__('site.whatsapp_btn')}</span>
+            </a>
+            <a
+              href={L('/how-to-identify-part-number')}
+              class="inline-flex h-10 items-center gap-2 rounded-[4px] border border-[#BCC5CF] bg-white px-5 text-sm font-semibold text-[#1B2430] transition-colors hover:border-[#8A96A3] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
+            >
+              <Icon name="tabler:ruler-measure" class="h-4.5 w-4.5 text-[#0B5FA5] dark:text-[#55A9F0]" />
+              <span>{__('nav.how_to_identify')}</span>
+            </a>
+          </div>
         </aside>
       </div>
     </div>
   </section>
-
-  <!-- ═══════════════════════════════════════════════
-       SECTION 6 — CONTENT / GUIDE ENTRIES
-  ═══════════════════════════════════════════════ -->
-  <section class="bg-gray-50 dark:bg-slate-800/30 border-b border-gray-200 dark:border-slate-800">
-    <div class="mx-auto max-w-7xl px-6 py-14 lg:py-20">
-      <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gray-500 dark:text-gray-400">
-            {__('home.install_guides')}
-          </p>
-          <h2
-            class="mt-2 text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl"
-            style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.03em;"
-          >
-            {__('home.help_before_rfq')}
-          </h2>
-        </div>
-      </div>
-
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {contentGuides.map((g, i) => (
-          <a
-            href={L(g.href)}
-            class="group flex flex-col rounded-xl border border-gray-200 bg-white p-6 transition-all hover:border-teal-500 hover:shadow-md dark:border-slate-700 dark:bg-slate-900 dark:hover:border-teal-400"
-          >
-            <div class="flex items-start justify-between">
-              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-teal-50 text-teal-600 dark:bg-teal-500/10 dark:text-teal-400">
-                <Icon name={g.icon} class="h-4 w-4" />
-              </span>
-              <span class="font-mono text-xs text-gray-400 dark:text-gray-500 tabular-nums">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-            </div>
-            <h3
-              class="mt-4 text-base font-semibold text-gray-900 group-hover:text-teal-600 dark:text-white dark:group-hover:text-teal-400 transition-colors"
-              style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.02em;"
-            >
-              {__(g.title)}
-            </h3>
-            <p class="mt-2 text-sm text-gray-600 dark:text-gray-300 leading-relaxed flex-1">
-              {__(g.desc)}
-            </p>
-            <div class="mt-4 flex items-center gap-1 text-sm font-semibold text-teal-600 dark:text-teal-400">
-              {__('cta.read_guide')}
-              <Icon name="tabler:arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════════
-       SECTION 7 — BRAND STORY
-  ═══════════════════════════════════════════════ -->
-  <section class="bg-white dark:bg-slate-900">
-    <div class="mx-auto max-w-7xl px-6 py-14 lg:py-20">
-      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <h2
-            class="text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl"
-            style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.03em;"
-          >
-            {__('home.brand_title')}{' '}
-            <span class="text-teal-600 dark:text-teal-400">{__('home.brand_subtitle')}</span>
-          </h2>
-          <p class="mt-4 text-lg font-medium text-gray-700 dark:text-gray-200">
-            {__('home.brand_tagline')}
-          </p>
-          <div class="mt-6 space-y-4 text-base text-gray-600 dark:text-gray-300 leading-relaxed">
-            <p>{__('home.brand_p1')}</p>
-            <p>{__('home.brand_p2')}</p>
-          </div>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a
-              href={L('/inquiry')}
-              class="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-teal-700 hover:shadow-md"
-            >
-              <Icon name="tabler:mail" class="h-4 w-4" />
-              {__('cta.start_rfq')}
-            </a>
-            <a
-              href={L('/compatibility')}
-              class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-900 transition-all hover:border-teal-500 hover:text-teal-600 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:hover:border-teal-400 dark:hover:text-teal-400"
-            >
-              <Icon name="tabler:ruler-measure" class="h-4 w-4" />
-              {__('cta.compatibility_guide')}
-            </a>
-          </div>
-        </div>
-
-        <div class="relative">
-          <div class="absolute -top-3 -right-3 z-10 hidden sm:block">
-            <div class="rounded-lg border border-gray-200 bg-white px-3 py-2 text-right shadow-sm dark:border-slate-700 dark:bg-slate-800">
-              <p class="font-mono text-[10px] uppercase tracking-wider text-gray-500 dark:text-gray-400">
-                {__('stats.factory_since')}
-              </p>
-              <p class="font-mono text-lg font-bold text-gray-900 dark:text-white tabular-nums">2018</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div class="rounded-xl border border-gray-200 bg-gray-50 p-5 dark:border-slate-700 dark:bg-slate-800/50">
-              <p class="font-mono text-3xl font-bold text-teal-600 dark:text-teal-400 tabular-nums">{String(totalParts).padStart(3, '0')}</p>
-              <p class="mt-1.5 font-mono text-[10px] uppercase tracking-wider text-gray-500 dark:text-gray-400">{__('stats.parts_catalog')}</p>
-            </div>
-            <div class="rounded-xl border border-gray-200 bg-gray-50 p-5 dark:border-slate-700 dark:bg-slate-800/50">
-              <p class="font-mono text-3xl font-bold text-teal-600 dark:text-teal-400 tabular-nums">{String(totalTypes).padStart(2, '0')}</p>
-              <p class="mt-1.5 font-mono text-[10px] uppercase tracking-wider text-gray-500 dark:text-gray-400">{__('stats.product_types')}</p>
-            </div>
-            <div class="rounded-xl border border-gray-200 bg-gray-50 p-5 dark:border-slate-700 dark:bg-slate-800/50">
-              <p class="font-mono text-3xl font-bold text-teal-600 dark:text-teal-400 tabular-nums">24h</p>
-              <p class="mt-1.5 font-mono text-[10px] uppercase tracking-wider text-gray-500 dark:text-gray-400">{__('stats.rfq_response')}</p>
-            </div>
-            <div class="rounded-xl border border-gray-200 bg-gray-50 p-5 dark:border-slate-700 dark:bg-slate-800/50">
-              <p class="font-mono text-3xl font-bold text-teal-600 dark:text-teal-400 tabular-nums">30+</p>
-              <p class="mt-1.5 font-mono text-[10px] uppercase tracking-wider text-gray-500 dark:text-gray-400">{__('stats.countries_shipped')}</p>
-            </div>
-          </div>
-
-          <div class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white px-5 py-3 dark:border-slate-700 dark:bg-slate-900">
-            <span class="font-mono text-[10px] uppercase tracking-wider text-gray-500 dark:text-gray-400">{__('stats.compliance')}</span>
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-gray-600 dark:text-gray-300">
-              <span>ISO 9001</span>
-              <span class="h-3 w-px bg-gray-300 dark:bg-slate-700"></span>
-              <span>CE</span>
-              <span class="h-3 w-px bg-gray-300 dark:bg-slate-700"></span>
-              <span>RoHS</span>
-              <span class="h-3 w-px bg-gray-300 dark:bg-slate-700"></span>
-              <span>12-mo warranty</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 </Layout>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const form = document.querySelector<HTMLFormElement>('#home-rfq');
+    if (!form) return;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      try {
+        sessionStorage.setItem('evapfit-home-rfq', JSON.stringify(Object.fromEntries(new FormData(form))));
+        window.location.assign(form.action + '?source=home&cta=quick');
+      } catch {
+        const error = document.createElement('a');
+        error.href = form.action;
+        error.textContent = form.querySelector('button')?.innerText || 'Continue';
+        error.className = 'block underline';
+        form.append(error);
+      }
+    });
+  });
+</script>

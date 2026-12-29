@@ -1,6 +1,7 @@
 ---
 import Layout from '~/layouts/InquiryLayout.astro';
 import { Icon } from 'astro-icon/components';
+import StructuredData from '~/components/common/StructuredData.astro';
 import { useTranslations, defaultLang, localeLink } from '~/i18n/utils';
 
 export interface Props {
@@ -21,30 +22,56 @@ const faqKeys = [
   { q: 'faq.q7', a: 'faq.a7' },
   { q: 'faq.q8', a: 'faq.a8' },
 ];
+const faqStructured = faqKeys.map((f) => ({ question: __(f.q), answer: __(f.a) }));
 ---
 
 <Layout metadata={{ title: __('faq.title'), description: __('faq.desc'), ignoreTitleTemplate: true }} locale={locale}>
-  <section class="overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
-    <div class="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 sm:py-20">
-      <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">{__('faq.heading')}</h1>
-      <p class="mt-4 text-lg text-gray-300">{__('faq.subtitle')}</p>
+  <StructuredData
+    type="BreadcrumbList"
+    items={[
+      { name: __('breadcrumb.home'), url: L('/') },
+      { name: __('faq.heading'), url: L('/faq') },
+    ]}
+  />
+  <StructuredData type="FAQPage" faqs={faqStructured} />
+  <div class="border-b border-[#DCE2E8] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 py-2.5 text-xs text-[#4E5D6C] sm:px-6 lg:px-10 2xl:px-12">
+      <a href={L('/')} class="hover:text-[#0B5FA5] hover:underline">{__('breadcrumb.home')}</a>
+      <span class="mx-1.5 text-[#AEB8C2]">/</span>
+      <span class="font-medium text-[#1B2430] dark:text-slate-200">{__('faq.heading')}</span>
+    </div>
+  </div>
+
+  <section class="border-b border-[#E2E7EC] bg-white dark:border-slate-800 dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 py-10 sm:px-6 lg:px-10 2xl:px-12">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wide text-[#0B5FA5] dark:text-[#55A9F0]">FAQ</p>
+        <h1 class="mt-1.5 text-2xl font-bold leading-[1.18] tracking-[-0.02em] text-[#1B2430] dark:text-white sm:text-[32px]">{__('faq.heading')}</h1>
+        <div class="mt-2.5 h-[3px] w-10 bg-[#0B5FA5]"></div>
+        <p class="mt-3 text-base text-[#4E5D6C] leading-relaxed dark:text-slate-300">{__('faq.subtitle')}</p>
+      </div>
     </div>
   </section>
-  <section class="bg-white dark:bg-slate-900">
-    <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
-      <div class="space-y-4">
+
+  <section class="bg-[#F5F7F9] dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 py-12 sm:px-6 lg:px-10 lg:py-14 2xl:px-12">
+      <div class="grid gap-x-10 lg:grid-cols-2">
         {faqKeys.map((faq) => (
-          <details class="group rounded-xl border border-gray-200 dark:border-slate-700">
-            <summary class="flex cursor-pointer items-center justify-between px-6 py-4 text-sm font-semibold text-gray-900 dark:text-white">{__(faq.q)}<Icon name="tabler:chevron-down" class="h-4 w-4 flex-shrink-0 transition-transform group-open:rotate-180"/></summary>
-            <div class="px-6 pb-4 text-sm text-muted">{__(faq.a)}</div>
+          <details class="group border-b border-[#DCE2E8] dark:border-slate-700">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-semibold text-[#1B2430] hover:text-[#0B5FA5] dark:text-white dark:hover:text-[#55A9F0]">
+              <span>{__(faq.q)}</span>
+              <Icon name="tabler:chevron-down" class="h-4 w-4 flex-shrink-0 text-[#0B5FA5] transition-transform group-open:rotate-180"/>
+            </summary>
+            <div class="pb-4 pe-8 text-sm text-[#4E5D6C] leading-relaxed dark:text-slate-300">{__(faq.a)}</div>
           </details>
         ))}
       </div>
-      <div class="mt-10 rounded-xl bg-teal-50 p-6 text-center dark:bg-teal-900/20">
-        <p class="font-semibold text-teal-800 dark:text-teal-200">{__('faq.ready_cta')}</p>
-        <div class="mt-3 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-          <a href={L('/all-products')} class="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-700">{__('faq.browse_products')}</a>
-          <a href={L('/inquiry')} class="inline-flex items-center gap-2 rounded-xl border border-teal-300 px-6 py-3 text-sm font-semibold text-teal-700 hover:bg-teal-100 dark:border-teal-700 dark:text-teal-400 dark:hover:bg-teal-900/20"><Icon name="tabler:mail" class="h-4 w-4"/> {__('faq.contact_us')}</a>
+
+      <div class="mt-10 max-w-3xl rounded-[8px] border border-[#BFD6EE] bg-[#EAF2FA]/60 p-6 dark:border-sky-800 dark:bg-sky-900/15">
+        <p class="font-bold text-[#084D85] dark:text-[#7CC0F8]">{__('faq.ready_cta')}</p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href={L('/collections')} class="inline-flex h-10 items-center gap-2 rounded-[4px] bg-[#1B2430] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#121820] dark:bg-[#0B5FA5] dark:hover:bg-[#084D85]">{__('faq.browse_products')}</a>
+          <a href={L('/inquiry')} class="inline-flex h-10 items-center gap-2 rounded-[4px] border border-[#BCC5CF] bg-white px-5 text-sm font-semibold text-[#1B2430] transition-colors hover:border-[#8A96A3] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"><Icon name="tabler:mail" class="h-4 w-4"/> {__('faq.contact_us')}</a>
         </div>
       </div>
     </div>

@@ -12,7 +12,7 @@ tags: ["evaporative cooler pump", "swamp cooler pump replacement", "water pump",
 
 import { localeLink } from '~/i18n/utils';
 
-<div class="rounded-xl border border-amber-200 bg-amber-50 p-6 dark:border-amber-800 dark:bg-amber-900/10">
+<div class="rounded-[8px] border border-amber-200 bg-amber-50 p-5 dark:border-amber-800 dark:bg-amber-900/10">
 <p class="text-sm text-amber-800 dark:text-amber-300"><strong>Before you start:</strong> Disconnect power and drain the water tank. Have your replacement pump ready — verify the interface type matches (threaded, push-fit, or hose barb).</p>
 </div>
 
@@ -54,10 +54,15 @@ Refit the service panel, fill the tank to the specified level and check for leak
 
 Not sure which pump fits? <a href={localeLink('/inquiry', props.locale)}>Send an inquiry</a> with your cooler or pump model, nameplate voltage and measured outlet size. Photos can follow by email or online chat.
 
-<div class="mt-10 rounded-xl bg-teal-50 p-6 text-center dark:bg-teal-900/20">
-<h3 class="text-lg font-semibold text-teal-800 dark:text-teal-200">Need a replacement pump?</h3>
-<p class="mt-2 text-sm text-teal-700 dark:text-teal-400">Find an evaporative or swamp cooler replacement pump by interface, voltage, flow rate and head height.</p>
-<a href={localeLink('/water-system/water-pump-power', props.locale)} class="mt-4 inline-flex items-center gap-2 rounded-xl bg-teal-600 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-700">
+<div class="mt-10 rounded-[8px] border border-[#DCE2E8] bg-[#F5F7F9] p-6 text-center dark:border-slate-700 dark:bg-[#161E27]">
+<h3 class="mt-0 text-lg font-bold text-[#1B2430] dark:text-white">Need a replacement pump?</h3>
+<p class="mt-2 text-sm text-[#4E5D6C] dark:text-slate-300">Match your old pump nameplate against published voltage, 50/60 Hz frequency, outlet and head specs — with unpublished fields flagged clearly.</p>
+<div class="mt-4 flex flex-wrap justify-center gap-3">
+<a href={localeLink('/tools/water-pump-match', props.locale)} class="inline-flex h-10 items-center gap-2 rounded-[4px] bg-[#0B5FA5] px-6 text-sm font-semibold !text-white !no-underline transition-colors hover:bg-[#084D85]">
+Match Your Pump →
+</a>
+<a href={localeLink('/water-system/water-pump-power', props.locale)} class="inline-flex h-10 items-center gap-2 rounded-[4px] bg-[#1B2430] px-6 text-sm font-semibold !text-white !no-underline transition-colors hover:bg-[#121820]">
 Browse Water Pumps →
 </a>
+</div>
 </div>

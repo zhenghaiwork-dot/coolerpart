@@ -1,0 +1,776 @@
+---
+import { Icon } from 'astro-icon/components';
+import {
+  COOLING_PAD_TOOL_PATH,
+  PAD_REFERENCE_RULES,
+  PAD_TOOL_COPY,
+} from '~/data/cooling-pad-tool';
+import { localeLink, type Locale } from '~/i18n/utils';
+
+interface Props {
+  locale: Locale;
+  compact?: boolean;
+}
+
+const { locale, compact = false } = Astro.props;
+const c = PAD_TOOL_COPY[locale];
+const L = (path: string) => localeLink(path, locale);
+const forwardArrow = locale === 'ar' ? 'tabler:arrow-left' : 'tabler:arrow-right';
+
+const clientPayload = {
+  locale,
+  inquiryUrl: L('/inquiry'),
+  rules: PAD_REFERENCE_RULES.map((r) => ({
+    id: r.id,
+    href: L(r.href),
+    label: r.label[locale],
+    note: r.note[locale],
+    badge: r.badge[locale],
+    match: r.match,
+  })),
+  copy: {
+    colPosition: c.colPosition,
+    colHeight: c.colHeight,
+    colWidth: c.colWidth,
+    colDepth: c.colDepth,
+    colUnit: c.colUnit,
+    colQty: c.colQty,
+    colArea: c.colArea,
+    colVolume: c.colVolume,
+    colFrameOuter: c.colFrameOuter,
+    colFrameOpening: c.colFrameOpening,
+    positionPlaceholder: c.positionPlaceholder,
+    frameOuterPlaceholder: c.frameOuterPlaceholder,
+    frameOpeningPlaceholder: c.frameOpeningPlaceholder,
+    removeRow: c.removeRow,
+    summaryEmpty: c.summaryEmpty,
+    copiedCta: c.copiedCta,
+    copyCta: c.copyCta,
+    validationBasis: c.validationBasis,
+    validationRow: c.validationRow,
+    refsEmpty: c.refsEmpty,
+    note5090: c.note5090,
+    noteFrameConfirm: c.noteFrameConfirm,
+    specHeader: c.specHeader,
+    specBasis: c.specBasis,
+    specGrade: c.specGrade,
+    specFrame: c.specFrame,
+    specCoating: c.specCoating,
+    specSeparateFrame: c.specSeparateFrame,
+    specNotes: c.specNotes,
+    specRows: c.specRows,
+    specTotal: c.specTotal,
+    specUnitNote: c.specUnitNote,
+    basisLabels: {
+      old_pad: c.basisOldPad,
+      frame_opening: c.basisOpening,
+      drawing: c.basisDrawing,
+    },
+    gradeLabels: {
+      '7090': c.grade7090,
+      '5090': c.grade5090,
+      match: c.gradeMatch,
+      unsure: c.gradeUnsure,
+    },
+    frameLabels: {
+      frameless: c.frameNone,
+      aluminum: c.frameAluminum,
+      galvanized: c.frameGalvanized,
+      stainless: c.frameStainless,
+      other: c.frameOther,
+      unsure: c.frameUnsure,
+    },
+    coatingLabels: {
+      no: c.coatingNo,
+      black_confirm: c.coatingBlack,
+      match: c.coatingMatch,
+      unsure: c.coatingUnsure,
+    },
+    separateFrameLabels: {
+      no: c.separateFrameNo,
+      yes: c.separateFrameYes,
+      unsure: c.separateFrameUnsure,
+    },
+  },
+};
+---
+
+<div
+  class={`pad-quote-tool rounded-[8px] border border-[#DCE2E8] bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] dark:border-slate-700 dark:bg-[#161E27] ${compact ? 'p-5 sm:p-6' : 'p-5 sm:p-8'}`}
+  data-pad-tool
+>
+  <script is:inline type="application/json" data-pad-tool-config set:html={JSON.stringify(clientPayload)} />
+
+  {compact && (
+    <div class="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-[#E2E7EC] pb-4 dark:border-slate-700">
+      <div class="max-w-2xl">
+        <p class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#0B5FA5] dark:text-[#55A9F0]">
+          <Icon name="tabler:ruler-measure" class="h-4 w-4" />
+          <span>{c.kicker}</span>
+        </p>
+        <h2 class="mt-1 text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white">{c.title}</h2>
+      </div>
+      <a
+        href={L(COOLING_PAD_TOOL_PATH)}
+        class="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-[#BCC5CF] bg-white px-3.5 text-xs font-semibold text-[#1B2430] transition-colors hover:border-[#8A96A3] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+      >
+        <span>{c.openFullTool}</span>
+        <Icon name={forwardArrow} class="h-3.5 w-3.5" />
+      </a>
+    </div>
+  )}
+
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+    <!-- Left column: inputs -->
+    <div class="space-y-7 min-w-0">
+      <!-- Step 1: Measurement basis (required) -->
+      <fieldset class="space-y-3" data-basis-fieldset>
+        <legend class="text-sm font-bold text-[#1B2430] dark:text-white">{c.basisLegend}</legend>
+        <div class="grid gap-2.5 sm:grid-cols-3">
+          {[
+            { value: 'old_pad', label: c.basisOldPad },
+            { value: 'frame_opening', label: c.basisOpening },
+            { value: 'drawing', label: c.basisDrawing },
+          ].map((opt) => (
+            <label class="flex cursor-pointer items-start gap-2.5 rounded-[4px] border border-[#DCE2E8] bg-[#F8FAFC] p-3 text-sm text-[#1B2430] transition-colors hover:border-[#0B5FA5] has-[:checked]:border-[#0B5FA5] has-[:checked]:bg-[#EAF2FA] dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-100 dark:has-[:checked]:border-[#55A9F0] dark:has-[:checked]:bg-sky-950/40">
+              <input
+                type="radio"
+                name={`pad-basis-${compact ? 'embed' : 'page'}`}
+                value={opt.value}
+                class="mt-0.5 h-4 w-4 shrink-0 accent-[#0B5FA5]"
+                data-pad-basis
+              />
+              <span class="leading-snug">{opt.label}</span>
+            </label>
+          ))}
+        </div>
+        <div
+          class="hidden rounded-[4px] border-s-4 border-[#B45309] bg-[#FFFBEB] p-3 text-xs leading-relaxed text-[#78350F] dark:bg-amber-950/40 dark:text-amber-200"
+          data-opening-alert
+          role="status"
+        >
+          <strong>{c.warnOpeningActive}</strong> {c.basisOpeningHint}
+        </div>
+        <p class="hidden text-xs font-semibold text-[#B91C1C] dark:text-red-400" data-basis-error role="alert">
+          {c.basisRequired}
+        </p>
+      </fieldset>
+
+      <!-- Step 2: Multi-row dimensions -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-[#1B2430] dark:text-white">{c.rowsTitle}</h3>
+            <p class="mt-1 text-xs text-[#4E5D6C] dark:text-slate-400">{c.rowsHint}</p>
+          </div>
+          <span class="text-[11px] font-medium text-[#6B7785] tabular-nums dark:text-slate-400">{c.unitHint}</span>
+        </div>
+
+        <div class="space-y-3" data-pad-rows></div>
+
+        <button
+          type="button"
+          class="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-[#0B5FA5] bg-white px-3.5 text-xs font-semibold text-[#0B5FA5] transition-colors hover:bg-[#EAF2FA] dark:border-[#55A9F0] dark:bg-transparent dark:text-[#55A9F0] dark:hover:bg-sky-950/40"
+          data-pad-add-row
+        >
+          <Icon name="tabler:plus" class="h-4 w-4" />
+          <span>{c.addRow}</span>
+        </button>
+
+        <p class="hidden text-xs font-semibold text-[#B91C1C] dark:text-red-400" data-row-error role="alert">
+          {c.validationRow}
+        </p>
+      </div>
+
+      <!-- Step 3: Construction options -->
+      <div class="space-y-4 border-t border-[#E2E7EC] pt-6 dark:border-slate-700">
+        <h3 class="text-sm font-bold text-[#1B2430] dark:text-white">{c.constructionTitle}</h3>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class="mb-1.5 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`pad-grade-${compact ? 'e' : 'p'}`}>
+              {c.gradeLabel}
+            </label>
+            <select
+              id={`pad-grade-${compact ? 'e' : 'p'}`}
+              data-pad-grade
+              class="h-10 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-3 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+            >
+              <option value="7090">{c.grade7090}</option>
+              <option value="5090">{c.grade5090}</option>
+              <option value="match">{c.gradeMatch}</option>
+              <option value="unsure">{c.gradeUnsure}</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1.5 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`pad-frame-${compact ? 'e' : 'p'}`}>
+              {c.frameLabel}
+            </label>
+            <select
+              id={`pad-frame-${compact ? 'e' : 'p'}`}
+              data-pad-frame
+              class="h-10 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-3 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+            >
+              <option value="frameless">{c.frameNone}</option>
+              <option value="aluminum">{c.frameAluminum}</option>
+              <option value="galvanized">{c.frameGalvanized}</option>
+              <option value="stainless">{c.frameStainless}</option>
+              <option value="other">{c.frameOther}</option>
+              <option value="unsure">{c.frameUnsure}</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1.5 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`pad-coating-${compact ? 'e' : 'p'}`}>
+              {c.coatingLabel}
+            </label>
+            <select
+              id={`pad-coating-${compact ? 'e' : 'p'}`}
+              data-pad-coating
+              class="h-10 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-3 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+            >
+              <option value="no">{c.coatingNo}</option>
+              <option value="black_confirm">{c.coatingBlack}</option>
+              <option value="match">{c.coatingMatch}</option>
+              <option value="unsure">{c.coatingUnsure}</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1.5 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`pad-holder-${compact ? 'e' : 'p'}`}>
+              {c.separateFrameLabel}
+            </label>
+            <select
+              id={`pad-holder-${compact ? 'e' : 'p'}`}
+              data-pad-holder
+              class="h-10 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-3 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+            >
+              <option value="no">{c.separateFrameNo}</option>
+              <option value="yes">{c.separateFrameYes}</option>
+              <option value="unsure">{c.separateFrameUnsure}</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="mb-1.5 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`pad-notes-${compact ? 'e' : 'p'}`}>
+            {c.notesLabel}
+          </label>
+          <textarea
+            id={`pad-notes-${compact ? 'e' : 'p'}`}
+            rows="2"
+            data-pad-notes
+            placeholder={c.notesPlaceholder}
+            class="w-full rounded-[4px] border border-[#BCC5CF] bg-white px-3 py-2 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+          ></textarea>
+          <p class="mt-1.5 text-xs text-[#6B7785] dark:text-slate-400">{c.photosNote}</p>
+        </div>
+      </div>
+
+      <!-- Mistake-prevention checklist -->
+      <div class="rounded-[4px] border border-[#DCE2E8] bg-[#F5F7F9] p-4 dark:border-slate-700 dark:bg-[#141C25]">
+        <p class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#1B2430] dark:text-slate-200">
+          <Icon name="tabler:info-circle" class="h-4 w-4 text-[#0B5FA5] dark:text-[#55A9F0]" />
+          <span>{c.warningsTitle}</span>
+        </p>
+        <ul class="mt-2.5 space-y-1.5 text-xs leading-relaxed text-[#4E5D6C] dark:text-slate-300">
+          <li>· {c.warnOrientation}</li>
+          <li>· {c.warnMultiSide}</li>
+          <li>· {c.warnThickness}</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Right column: live summary + primary CTA + secondary reference styles -->
+    <aside class="space-y-5 lg:sticky lg:top-20">
+      <div class="rounded-[8px] border border-[#1B2430] bg-[#1B2430] p-5 text-white dark:border-slate-600 dark:bg-[#0E141B]">
+        <h3 class="text-sm font-bold uppercase tracking-wide text-[#7CC0F5]">{c.summaryTitle}</h3>
+        <div class="mt-4 space-y-3" aria-live="polite">
+          <div class="flex items-baseline justify-between gap-3 border-b border-white/15 pb-2.5">
+            <span class="text-xs text-slate-300">{c.totalPcs}</span>
+            <output class="text-lg font-bold tabular-nums" data-total-pcs>—</output>
+          </div>
+          <div class="flex items-baseline justify-between gap-3 border-b border-white/15 pb-2.5">
+            <span class="text-xs text-slate-300">{c.totalArea}</span>
+            <output class="text-end text-base font-bold tabular-nums" data-total-area>—</output>
+          </div>
+          <div class="flex items-baseline justify-between gap-3">
+            <span class="text-xs text-slate-300">{c.totalVolume}</span>
+            <output class="text-lg font-bold tabular-nums" data-total-vol>—</output>
+          </div>
+        </div>
+        <p class="mt-3 text-[11px] leading-relaxed text-slate-300" data-summary-status>{c.summaryEmpty}</p>
+
+        <div class="mt-5 space-y-2.5">
+          <button
+            type="button"
+            data-pad-submit
+            class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-[#0B5FA5] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#084D85]"
+          >
+            <Icon name="tabler:send" class="h-4 w-4 shrink-0" />
+            <span>{c.primaryCta}</span>
+          </button>
+          <button
+            type="button"
+            data-pad-copy
+            class="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-[4px] border border-white/25 bg-white/5 px-4 text-xs font-semibold text-white transition-colors hover:bg-white/15"
+          >
+            <Icon name="tabler:copy" class="h-3.5 w-3.5 shrink-0" />
+            <span data-copy-text>{c.copyCta}</span>
+          </button>
+        </div>
+
+        <p class="mt-4 text-[11px] leading-relaxed text-slate-400">{c.summaryNote}</p>
+      </div>
+
+      <!-- Secondary block: Reference styles (NOT "recommended purchase") -->
+      <div class="rounded-[8px] border border-[#DCE2E8] bg-[#F8FAFC] p-4 dark:border-slate-700 dark:bg-[#141C25]">
+        <h3 class="text-xs font-bold uppercase tracking-wide text-[#1B2430] dark:text-slate-200">{c.refsTitle}</h3>
+        <p class="mt-1 text-[11px] leading-relaxed text-[#6B7785] dark:text-slate-400">{c.refsDisclaimer}</p>
+        <div class="mt-3 space-y-2" data-pad-refs></div>
+        <div class="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 border-t border-[#E2E7EC] pt-3 text-xs font-semibold text-[#0B5FA5] dark:border-slate-700 dark:text-[#55A9F0]">
+          <a href={L('/collections/cooling-pad-frame')} class="hover:underline">{c.frameCollectionLink}</a>
+          <span class="text-[#CBD5E1] dark:text-slate-600" aria-hidden="true">·</span>
+          <a href={L('/blog/how-to-measure-evaporative-cooler-pads')} class="hover:underline">{c.measureGuideLink}</a>
+          <span class="text-[#CBD5E1] dark:text-slate-600" aria-hidden="true">·</span>
+          <a href={L('/find-a-part')} class="hover:underline">{c.findPartLink}</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+  interface MatchRule {
+    depthMinMm?: number;
+    depthMaxMm?: number;
+    frames?: string[];
+    excludeFrames?: string[];
+    separateFrame?: 'yes';
+  }
+  interface RefRule {
+    id: string;
+    href: string;
+    label: string;
+    note: string;
+    badge: string;
+    match: MatchRule;
+  }
+  interface ToolConfig {
+    locale: string;
+    inquiryUrl: string;
+    rules: RefRule[];
+    copy: Record<string, any>;
+  }
+  interface RowCalc {
+    position: string;
+    rawH: string;
+    rawW: string;
+    rawD: string;
+    unit: 'mm' | 'cm' | 'inch';
+    qty: number;
+    hMm: number;
+    wMm: number;
+    dMm: number;
+    areaM2: number;
+    areaFt2: number;
+    volM3: number;
+    frameOuter: string;
+    frameOpening: string;
+    valid: boolean;
+  }
+
+  const MM_PER_INCH = 25.4;
+  const FT2_PER_M2 = 10.763910416709722;
+
+  function parseDimension(raw: string): number {
+    const cleaned = raw.trim().replace(/[″"′']/g, '').replace(/\u00a0/g, ' ').replace(/,/g, '.');
+    if (!cleaned) return NaN;
+    // Mixed fraction: "24 1/2" or "24-1/2"
+    const mixed = cleaned.match(/^(\d+(?:\.\d+)?)[\s-]+(\d+)\s*\/\s*(\d+)$/);
+    if (mixed) {
+      const den = Number(mixed[3]);
+      if (den <= 0) return NaN;
+      const val = Number(mixed[1]) + Number(mixed[2]) / den;
+      return val > 0 ? val : NaN;
+    }
+    // Simple fraction: "3/8"
+    const frac = cleaned.match(/^(\d+)\s*\/\s*(\d+)$/);
+    if (frac) {
+      const den = Number(frac[2]);
+      if (den <= 0) return NaN;
+      const val = Number(frac[1]) / den;
+      return val > 0 ? val : NaN;
+    }
+    const num = Number(cleaned);
+    return Number.isFinite(num) && num > 0 ? num : NaN;
+  }
+
+  function toMm(val: number, unit: 'mm' | 'cm' | 'inch'): number {
+    if (unit === 'cm') return val * 10;
+    if (unit === 'inch') return val * MM_PER_INCH;
+    return val;
+  }
+
+  function fmt(num: number, digits: number): string {
+    return num.toFixed(digits);
+  }
+
+  function esc(str: string): string {
+    return str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function initPadTool(root: HTMLElement) {
+    if (root.dataset.initialized === 'true') return;
+    root.dataset.initialized = 'true';
+
+    const cfgEl = root.querySelector<HTMLScriptElement>('[data-pad-tool-config]');
+    if (!cfgEl) return;
+    const cfg = JSON.parse(cfgEl.textContent || '{}') as ToolConfig;
+    const t = cfg.copy;
+
+    const rowsHost = root.querySelector<HTMLElement>('[data-pad-rows]')!;
+    const addBtn = root.querySelector<HTMLButtonElement>('[data-pad-add-row]')!;
+    const basisRadios = root.querySelectorAll<HTMLInputElement>('[data-pad-basis]');
+    const openingAlert = root.querySelector<HTMLElement>('[data-opening-alert]')!;
+    const basisError = root.querySelector<HTMLElement>('[data-basis-error]')!;
+    const rowError = root.querySelector<HTMLElement>('[data-row-error]')!;
+    const gradeEl = root.querySelector<HTMLSelectElement>('[data-pad-grade]')!;
+    const frameEl = root.querySelector<HTMLSelectElement>('[data-pad-frame]')!;
+    const coatingEl = root.querySelector<HTMLSelectElement>('[data-pad-coating]')!;
+    const holderEl = root.querySelector<HTMLSelectElement>('[data-pad-holder]')!;
+    const notesEl = root.querySelector<HTMLTextAreaElement>('[data-pad-notes]')!;
+    const totalPcsEl = root.querySelector<HTMLElement>('[data-total-pcs]')!;
+    const totalAreaEl = root.querySelector<HTMLElement>('[data-total-area]')!;
+    const totalVolEl = root.querySelector<HTMLElement>('[data-total-vol]')!;
+    const statusEl = root.querySelector<HTMLElement>('[data-summary-status]')!;
+    const refsHost = root.querySelector<HTMLElement>('[data-pad-refs]')!;
+    const submitBtn = root.querySelector<HTMLButtonElement>('[data-pad-submit]')!;
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-pad-copy]')!;
+    const copyText = root.querySelector<HTMLElement>('[data-copy-text]')!;
+
+    let rowSeq = 0;
+
+    function isFramed(): boolean {
+      return ['aluminum', 'galvanized', 'stainless'].includes(frameEl.value);
+    }
+
+    function getBasis(): string {
+      for (const r of basisRadios) {
+        if (r.checked) return r.value;
+      }
+      return '';
+    }
+
+    function createRow(defaults?: { unit?: string; qty?: string }) {
+      rowSeq += 1;
+      const idx = rowSeq;
+      const row = document.createElement('div');
+      row.className = 'rounded-[4px] border border-[#DCE2E8] bg-[#F8FAFC] p-3.5 dark:border-slate-700 dark:bg-slate-800/50';
+      row.dataset.padRow = String(idx);
+      const unitVal = defaults?.unit || 'mm';
+      const qtyVal = defaults?.qty || '1';
+
+      row.innerHTML = `
+        <div class="grid gap-2.5 sm:grid-cols-12 items-end">
+          <div class="sm:col-span-3">
+            <label class="mb-1 block text-[11px] font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-pos-${idx}">${esc(t.colPosition)}</label>
+            <input id="pad-pos-${idx}" type="text" data-f="position" placeholder="${esc(t.positionPlaceholder)}" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-white" />
+          </div>
+          <div class="grid grid-cols-3 gap-2 sm:col-span-5">
+            <div>
+              <label class="mb-1 block text-[11px] font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-h-${idx}">${esc(t.colHeight)}</label>
+              <input id="pad-h-${idx}" type="text" inputmode="decimal" dir="ltr" data-f="h" placeholder="670" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2 text-sm tabular-nums text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="mb-1 block text-[11px] font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-w-${idx}">${esc(t.colWidth)}</label>
+              <input id="pad-w-${idx}" type="text" inputmode="decimal" dir="ltr" data-f="w" placeholder="770" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2 text-sm tabular-nums text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="mb-1 block text-[11px] font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-d-${idx}">${esc(t.colDepth)}</label>
+              <input id="pad-d-${idx}" type="text" inputmode="decimal" dir="ltr" data-f="d" placeholder="100" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2 text-sm tabular-nums text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-white" />
+            </div>
+          </div>
+          <div class="grid grid-cols-[1fr_72px_36px] gap-2 sm:col-span-4">
+            <div>
+              <label class="mb-1 block text-[11px] font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-u-${idx}">${esc(t.colUnit)}</label>
+              <select id="pad-u-${idx}" data-f="unit" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-1.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-white">
+                <option value="mm"${unitVal === 'mm' ? ' selected' : ''}>mm</option>
+                <option value="cm"${unitVal === 'cm' ? ' selected' : ''}>cm</option>
+                <option value="inch"${unitVal === 'inch' ? ' selected' : ''}>inch</option>
+              </select>
+            </div>
+            <div>
+              <label class="mb-1 block text-[11px] font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-q-${idx}">${esc(t.colQty)}</label>
+              <input id="pad-q-${idx}" type="number" min="1" step="1" dir="ltr" data-f="qty" value="${esc(qtyVal)}" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2 text-sm tabular-nums text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-white" />
+            </div>
+            <button type="button" data-f="remove" aria-label="${esc(t.removeRow)}" title="${esc(t.removeRow)}" class="mt-[19px] inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-[#DCE2E8] bg-white text-[#6B7785] transition-colors hover:border-[#B91C1C] hover:text-[#B91C1C] disabled:opacity-35 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-400">×</button>
+          </div>
+        </div>
+        <div class="mt-2.5 grid gap-2 sm:grid-cols-2 ${isFramed() ? '' : 'hidden'}" data-frame-fields>
+          <div>
+            <label class="mb-1 block text-[11px] font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-fo-${idx}">${esc(t.colFrameOuter)}</label>
+            <input id="pad-fo-${idx}" type="text" dir="ltr" data-f="frameOuter" placeholder="${esc(t.frameOuterPlaceholder)}" class="h-8 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-xs text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-white" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-fi-${idx}">${esc(t.colFrameOpening)}</label>
+            <input id="pad-fi-${idx}" type="text" dir="ltr" data-f="frameOpening" placeholder="${esc(t.frameOpeningPlaceholder)}" class="h-8 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-xs text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-white" />
+          </div>
+        </div>
+        <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#4E5D6C] tabular-nums dark:text-slate-300" data-row-metrics></div>
+      `;
+
+      row.querySelectorAll('input, select').forEach((el) => {
+        el.addEventListener('input', update);
+        el.addEventListener('change', update);
+      });
+      row.querySelector<HTMLButtonElement>('[data-f="remove"]')?.addEventListener('click', () => {
+        if (rowsHost.children.length > 1) {
+          row.remove();
+          update();
+        }
+      });
+
+      rowsHost.appendChild(row);
+      syncRemoveButtons();
+      syncFrameFields();
+    }
+
+    function syncRemoveButtons() {
+      const rows = rowsHost.querySelectorAll<HTMLElement>('[data-pad-row]');
+      rows.forEach((row) => {
+        const btn = row.querySelector<HTMLButtonElement>('[data-f="remove"]');
+        if (btn) btn.disabled = rows.length <= 1;
+      });
+    }
+
+    function syncFrameFields() {
+      const show = isFramed();
+      rowsHost.querySelectorAll<HTMLElement>('[data-frame-fields]').forEach((el) => {
+        el.classList.toggle('hidden', !show);
+      });
+    }
+
+    function collectRows(): RowCalc[] {
+      const rows = [...rowsHost.querySelectorAll<HTMLElement>('[data-pad-row]')];
+      return rows.map((row) => {
+        const position = (row.querySelector<HTMLInputElement>('[data-f="position"]')?.value || '').trim();
+        const rawH = (row.querySelector<HTMLInputElement>('[data-f="h"]')?.value || '').trim();
+        const rawW = (row.querySelector<HTMLInputElement>('[data-f="w"]')?.value || '').trim();
+        const rawD = (row.querySelector<HTMLInputElement>('[data-f="d"]')?.value || '').trim();
+        const unit = (row.querySelector<HTMLSelectElement>('[data-f="unit"]')?.value || 'mm') as 'mm' | 'cm' | 'inch';
+        const qtyRaw = Number(row.querySelector<HTMLInputElement>('[data-f="qty"]')?.value || '0');
+        const qty = Number.isInteger(qtyRaw) && qtyRaw >= 1 ? qtyRaw : 0;
+        const frameOuter = (row.querySelector<HTMLInputElement>('[data-f="frameOuter"]')?.value || '').trim();
+        const frameOpening = (row.querySelector<HTMLInputElement>('[data-f="frameOpening"]')?.value || '').trim();
+
+        const pH = parseDimension(rawH);
+        const pW = parseDimension(rawW);
+        const pD = parseDimension(rawD);
+        const valid = Number.isFinite(pH) && Number.isFinite(pW) && Number.isFinite(pD) && qty >= 1;
+
+        const hMm = valid ? toMm(pH, unit) : 0;
+        const wMm = valid ? toMm(pW, unit) : 0;
+        const dMm = valid ? toMm(pD, unit) : 0;
+        const areaM2 = valid ? (hMm / 1000) * (wMm / 1000) * qty : 0;
+        const areaFt2 = areaM2 * FT2_PER_M2;
+        const volM3 = valid ? areaM2 * (dMm / 1000) : 0;
+
+        const metricsEl = row.querySelector<HTMLElement>('[data-row-metrics]');
+        if (metricsEl) {
+          if (valid) {
+            metricsEl.innerHTML = `<span dir="ltr">${fmt(hMm, 0)} × ${fmt(wMm, 0)} × ${fmt(dMm, 0)} mm</span> · <span>${esc(t.colArea)}: <strong dir="ltr">${fmt(areaM2, 3)} m² (${fmt(areaFt2, 2)} ft²)</strong></span> · <span>${esc(t.colVolume)}: <strong dir="ltr">${fmt(volM3, 4)} m³</strong></span>`;
+          } else {
+            metricsEl.textContent = '';
+          }
+        }
+
+        return { position, rawH, rawW, rawD, unit, qty, hMm, wMm, dMm, areaM2, areaFt2, volM3, frameOuter, frameOpening, valid };
+      });
+    }
+
+    function renderReferences(validRows: RowCalc[]) {
+      const depths = validRows.map((r) => r.dMm);
+      const frameVal = frameEl.value;
+      const gradeVal = gradeEl.value;
+      const holderVal = holderEl.value;
+
+      const matched = cfg.rules.filter((rule) => {
+        const m = rule.match;
+        if (m.separateFrame === 'yes') return holderVal === 'yes';
+        if (m.frames && m.frames.length > 0) return m.frames.includes(frameVal);
+        if (m.depthMinMm !== undefined && m.depthMaxMm !== undefined) {
+          if (m.excludeFrames && m.excludeFrames.includes(frameVal)) return false;
+          if (depths.length === 0) return false;
+          return depths.some((d) => d >= m.depthMinMm! && d <= m.depthMaxMm!);
+        }
+        return false;
+      });
+
+      const parts: string[] = [];
+      if (gradeVal === '5090') {
+        parts.push(`<div class="rounded-[4px] border border-[#DCE2E8] bg-white p-2.5 text-xs text-[#4E5D6C] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">${esc(t.note5090)}</div>`);
+      }
+      if (frameVal === 'galvanized' || frameVal === 'stainless') {
+        parts.push(`<div class="rounded-[4px] border border-[#DCE2E8] bg-white p-2.5 text-xs text-[#4E5D6C] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">${esc(t.noteFrameConfirm)}</div>`);
+      }
+
+      const toShow = matched.length > 0 || parts.length > 0 ? matched : validRows.length === 0 ? cfg.rules.slice(0, 4) : [];
+
+      for (const r of toShow) {
+        parts.push(`
+          <a href="${esc(r.href)}" class="block rounded-[4px] border border-[#DCE2E8] bg-white p-2.5 transition-colors hover:border-[#0B5FA5] dark:border-slate-700 dark:bg-slate-800 dark:hover:border-[#55A9F0]">
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-xs font-bold leading-snug text-[#1B2430] dark:text-white">${esc(r.label)}</span>
+              <span class="shrink-0 rounded-[3px] bg-[#EAF2FA] px-1.5 py-0.5 text-[10px] font-semibold text-[#0B5FA5] dark:bg-sky-900/40 dark:text-[#7CC0F5]">${esc(r.badge)}</span>
+            </div>
+            <p class="mt-1 text-[11px] leading-snug text-[#4E5D6C] dark:text-slate-400">${esc(r.note)}</p>
+          </a>
+        `);
+      }
+
+      if (parts.length === 0) {
+        parts.push(`<p class="text-xs text-[#4E5D6C] dark:text-slate-400">${esc(t.refsEmpty)}</p>`);
+      }
+      refsHost.innerHTML = parts.join('');
+    }
+
+    function buildSpecText(validRows: RowCalc[]): string {
+      const basis = getBasis();
+      const pcs = validRows.reduce((s, r) => s + r.qty, 0);
+      const areaM2 = validRows.reduce((s, r) => s + r.areaM2, 0);
+      const areaFt2 = validRows.reduce((s, r) => s + r.areaFt2, 0);
+      const volM3 = validRows.reduce((s, r) => s + r.volM3, 0);
+
+      const lines: string[] = [
+        t.specHeader,
+        `${t.specBasis}: ${t.basisLabels[basis] || basis}`,
+        `${t.specGrade}: ${t.gradeLabels[gradeEl.value] || gradeEl.value}`,
+        `${t.specFrame}: ${t.frameLabels[frameEl.value] || frameEl.value}`,
+        `${t.specCoating}: ${t.coatingLabels[coatingEl.value] || coatingEl.value}`,
+        `${t.specSeparateFrame}: ${t.separateFrameLabels[holderEl.value] || holderEl.value}`,
+        '',
+        `${t.specRows}:`,
+      ];
+
+      validRows.forEach((r, i) => {
+        const label = r.position ? `${r.position}` : `#${i + 1}`;
+        let line = `- ${label}: ${r.rawH} × ${r.rawW} × ${r.rawD} ${r.unit} (${fmt(r.hMm, 0)} × ${fmt(r.wMm, 0)} × ${fmt(r.dMm, 0)} mm) × ${r.qty} pcs | ${fmt(r.areaM2, 3)} m² | ${fmt(r.volM3, 4)} m³`;
+        if (isFramed() && (r.frameOuter || r.frameOpening)) {
+          line += ` [Frame outer: ${r.frameOuter || '—'}, Opening: ${r.frameOpening || '—'}]`;
+        }
+        lines.push(line);
+      });
+
+      lines.push('');
+      lines.push(`${t.specTotal}: ${pcs} pcs | ${fmt(areaM2, 3)} m² (${fmt(areaFt2, 2)} ft²) | ${fmt(volM3, 4)} m³`);
+
+      const notes = notesEl.value.trim();
+      if (notes) lines.push(`${t.specNotes}: ${notes}`);
+      lines.push(t.specUnitNote);
+      return lines.join('\n');
+    }
+
+    function update() {
+      syncRemoveButtons();
+      syncFrameFields();
+      const basis = getBasis();
+      openingAlert.classList.toggle('hidden', basis !== 'frame_opening');
+      if (basis) basisError.classList.add('hidden');
+
+      const allRows = collectRows();
+      const validRows = allRows.filter((r) => r.valid);
+      if (validRows.length > 0) rowError.classList.add('hidden');
+
+      if (validRows.length > 0) {
+        const pcs = validRows.reduce((s, r) => s + r.qty, 0);
+        const areaM2 = validRows.reduce((s, r) => s + r.areaM2, 0);
+        const areaFt2 = validRows.reduce((s, r) => s + r.areaFt2, 0);
+        const volM3 = validRows.reduce((s, r) => s + r.volM3, 0);
+        totalPcsEl.textContent = String(pcs);
+        totalAreaEl.innerHTML = `<span dir="ltr">${fmt(areaM2, 3)} m²</span><span class="block text-xs font-medium text-slate-300" dir="ltr">${fmt(areaFt2, 2)} ft²</span>`;
+        totalVolEl.textContent = `${fmt(volM3, 4)} m³`;
+        statusEl.textContent = '';
+      } else {
+        totalPcsEl.textContent = '—';
+        totalAreaEl.textContent = '—';
+        totalVolEl.textContent = '—';
+        statusEl.textContent = t.summaryEmpty;
+      }
+
+      renderReferences(validRows);
+    }
+
+    addBtn.addEventListener('click', () => {
+      const lastUnit = rowsHost.querySelector<HTMLSelectElement>('[data-pad-row]:last-child [data-f="unit"]')?.value || 'mm';
+      createRow({ unit: lastUnit, qty: '1' });
+      update();
+    });
+
+    basisRadios.forEach((r) => r.addEventListener('change', update));
+    [gradeEl, frameEl, coatingEl, holderEl, notesEl].forEach((el) => {
+      el.addEventListener('change', update);
+      el.addEventListener('input', update);
+    });
+
+    submitBtn.addEventListener('click', () => {
+      const basis = getBasis();
+      const validRows = collectRows().filter((r) => r.valid);
+      let ok = true;
+      if (!basis) {
+        basisError.classList.remove('hidden');
+        ok = false;
+      }
+      if (validRows.length === 0) {
+        rowError.classList.remove('hidden');
+        ok = false;
+      }
+      if (!ok) {
+        const firstErr = !basis ? basisError : rowError;
+        firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      const spec = buildSpecText(validRows);
+      const model = 'Custom cooling pad';
+      try {
+        sessionStorage.setItem(
+          'evapfit-tool-rfq',
+          JSON.stringify({ model, spec, source: 'tool-cooling-pad-spec', cta: 'pad-spec-quote' })
+        );
+      } catch {}
+
+      const qs = new URLSearchParams({
+        source: 'tool-cooling-pad-spec',
+        cta: 'pad-spec-quote',
+        model,
+      });
+      if (spec.length < 900) qs.set('spec', spec);
+      window.location.href = `${cfg.inquiryUrl}?${qs.toString()}`;
+    });
+
+    copyBtn.addEventListener('click', () => {
+      const validRows = collectRows().filter((r) => r.valid);
+      if (validRows.length === 0) {
+        rowError.classList.remove('hidden');
+        return;
+      }
+      const spec = buildSpecText(validRows);
+      navigator.clipboard?.writeText(spec).then(() => {
+        copyText.textContent = t.copiedCta;
+        setTimeout(() => { copyText.textContent = t.copyCta; }, 1600);
+      }).catch(() => {});
+    });
+
+    createRow({ unit: 'mm', qty: '1' });
+    update();
+  }
+
+  function bootAll() {
+    document.querySelectorAll<HTMLElement>('[data-pad-tool]').forEach(initPadTool);
+  }
+
+  document.addEventListener('astro:page-load', bootAll);
+  bootAll();
+</script>

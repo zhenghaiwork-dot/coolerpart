@@ -28,16 +28,16 @@ const flagIcon: Record<string, string> = {
 };
 ---
 
-<div class={`relative inline-flex items-center gap-1.5 ${className}`} data-language-switcher>
-  <span class="flex items-center gap-1 text-xs font-semibold text-gray-500 uppercase tracking-wider dark:text-gray-400">
-    <Icon name={flagIcon[currentLocale] ?? 'tabler:world'} class="h-3.5 w-3.5" />
+<div class={`relative inline-flex items-center gap-2 ${className}`} data-language-switcher>
+  <span class="flex items-center gap-1 text-xs font-semibold uppercase tracking-wide text-current">
+    <Icon name={flagIcon[currentLocale] ?? 'tabler:world'} class="h-3.5 w-3.5 opacity-80" />
     <span class="hidden sm:inline">{currentLocale.toUpperCase()}</span>
   </span>
 
   {availableLocales.map((loc) => (
     <a
       href={loc === defaultLang ? cleanPath : `/${loc}${cleanPath === '/' ? '' : cleanPath}`}
-      class="text-xs text-gray-400 hover:text-teal-600 dark:text-gray-500 dark:hover:text-teal-400 transition-colors"
+      class="text-xs font-medium opacity-75 hover:opacity-100 hover:underline transition-opacity"
       title={languages[loc].label}
       hreflang={loc === 'en' ? 'en' : loc}
       lang={loc}

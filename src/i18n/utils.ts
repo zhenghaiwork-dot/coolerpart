@@ -1,3 +1,4 @@
+import { catalogPath } from '../data/collection-paths';
 import ui, { defaultLang, supportedLocales, type Locale } from './ui';
 
 export { defaultLang, supportedLocales };
@@ -37,7 +38,7 @@ export function getLocaleFromUrl(url: URL): Locale {
 
 /** Convert a path (like "/water-system") to the localized version for a given locale. */
 export function localePath(path: string, locale: string): string {
-  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  const cleanPath = catalogPath(path.startsWith('/') ? path : `/${path}`);
   if (locale === defaultLang) return cleanPath;
   return `/${locale}${cleanPath}`;
 }
@@ -81,7 +82,7 @@ export function siteUrl(site?: URL | string): string {
 
 /** Prefix a path with the locale for internal links (preserves current locale context). */
 export function localeLink(path: string, locale: string): string {
-  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  const cleanPath = catalogPath(path.startsWith('/') ? path : `/${path}`);
   if (locale === defaultLang) return cleanPath;
   return `/${locale}${cleanPath}`;
 }

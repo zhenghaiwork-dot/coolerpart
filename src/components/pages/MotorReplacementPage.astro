@@ -1,8 +1,13 @@
 ---
 import Layout from '~/layouts/InquiryLayout.astro';
 import { Icon } from 'astro-icon/components';
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 import { getAllProducts } from '~/data/product-helpers';
-import { useTranslations, defaultLang, localeLink, getProductName, getProductDescription } from '~/i18n/utils';
+import StructuredData from '~/components/common/StructuredData.astro';
+import ProductCard from '~/components/inquiry/ProductCard.astro';
+import CapacitorToolBanner from '~/components/tools/CapacitorToolBanner.astro';
+import { useTranslations, defaultLang, localeLink, getProductName, getSpecLabel, getSpecValue, getBlogTitle, getBlogDesc, getGuideTitle, getGuideDesc } from '~/i18n/utils';
 
 export interface Props {
   locale?: 'en' | 'ar' | 'es';
@@ -11,37 +16,199 @@ export interface Props {
 const { locale = defaultLang } = Astro.props;
 const __ = useTranslations(locale);
 const L = (path: string) => localeLink(path, locale);
+const forwardArrow = locale === 'ar' ? 'tabler:arrow-left' : 'tabler:arrow-right';
+const forwardChevron = locale === 'ar' ? 'tabler:chevron-left' : 'tabler:chevron-right';
 
 const allProducts = await getAllProducts();
-const motors = allProducts.filter(p => p.systemSlug === 'electrical-controls' && (p.areaSlug === 'motors-drive' || p.areaSlug === 'control-board-protection'));
+const motors = allProducts.filter((p) => p.systemSlug === 'electrical-controls' && (p.areaSlug === 'motors-drive' || p.areaSlug === 'control-board-protection'));
+
+const allPosts = (await getCollection('post')).filter((p: CollectionEntry<'post'>) => !p.data.draft);
+const allGuides = (await getCollection('guide')).filter((g: CollectionEntry<'guide'>) => !g.data.draft);
+const motorGuide = allGuides.find((g) => g.id.startsWith('replace-motor'));
+const idPost = allPosts.find((p) => p.id.startsWith('evaporative-cooler-parts-identification'));
+
+const resources = [
+  motorGuide && { kind: 'guide' as const, href: '/guides/replace-motor', title: getGuideTitle('replace-motor', motorGuide.data.title, locale), excerpt: getGuideDesc('replace-motor', motorGuide.data.excerpt || '', locale), image: motorGuide.data.image || '' },
+  idPost && { kind: 'post' as const, href: '/blog/evaporative-cooler-parts-identification', title: getBlogTitle('evaporative-cooler-parts-identification', idPost.data.title, locale), excerpt: getBlogDesc('evaporative-cooler-parts-identification', idPost.data.excerpt || '', locale), image: idPost.data.image || '' },
+].filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+const faqs = locale === 'ar'
+  ? [
+      { question: 'ما الفرق بين تثبيت المحرك B3 و B5؟', answer: 'B3 يستخدم أرجل تثبيت سفلية على قاعدة (مثل محرك 110V 550W)، بينما B5 يستخدم فلنجة أمامية دائرية (مثل محرك 220V 750W). تحقق من شكل القاعدة قبل الطلب.' },
+      { question: 'هل أحتاج إلى مطابقة سعة المكثف µF تماماً؟', answer: 'نعم. استخدم نفس السعة (مثل 6 µF) وبجهد لا يقل عن قيمة المكثف الأصلي (450V AC).' },
+    ]
+  : locale === 'es'
+    ? [
+        { question: '¿Qué diferencia existe entre montaje B3 y B5?', answer: 'B3 emplea patas inferiores (p. ej. motor 110V 550W) y B5 usa brida circular frontal (p. ej. motor 220V 750W). Verifique el soporte actual.' },
+        { question: '¿Debo igualar exactamente los µF del capacitor?', answer: 'Sí. Mantenga la capacitancia (p. ej. 6 µF) y un voltaje nominal igual o mayor (450V AC).' },
+      ]
+    : [
+        { question: 'What is the difference between B3 and B5 motor mounting?', answer: 'B3 mounts via bottom base feet (such as the 110V/60Hz 550W motor), while B5 uses a face-mounted circular flange (such as the 220V/50Hz 750W motor). Verify your existing bracket before ordering.' },
+        { question: 'Must I match the exact µF rating on a replacement run capacitor?', answer: 'Yes. Match capacitance (e.g. 6 µF) and use a voltage rating equal to or higher than original (e.g. 450V AC) to avoid overheating or weak starting torque.' },
+      ];
 ---
 <Layout metadata={{ title: __('motor.title'), description: __('motor.desc'), ignoreTitleTemplate: true }} locale={locale}>
-  <section class="overflow-hidden bg-gradient-to-br from-slate-900 via-teal-900 to-slate-900 text-white">
-    <div class="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 sm:py-20">
-      <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">{__('motor.heading')}</h1>
-      <p class="mt-4 text-lg text-gray-300">{__('motor.desc')}</p>
-      <div class="mt-6 flex justify-center gap-3"><a href={L('/electrical-controls/motors-drive')} class="rounded-xl bg-teal-600 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-700">{__('motor.browse_all')}</a><a href={L('/inquiry')} class="rounded-xl border border-gray-500 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10">{__('cta.request_quote')}</a></div>
+  <StructuredData
+    type="BreadcrumbList"
+    items={[
+      { name: __('breadcrumb.home'), url: L('/') },
+      { name: __('motor.heading'), url: L('/motor-replacement-parts') },
+    ]}
+  />
+  <StructuredData type="FAQPage" faqs={faqs} />
+
+  <div class="border-b border-[#DCE2E8] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 py-2.5 text-xs text-[#4E5D6C] sm:px-6 lg:px-10 2xl:px-12">
+      <a href={L('/')} class="hover:text-[#0B5FA5] hover:underline">{__('breadcrumb.home')}</a>
+      <span class="mx-1.5 text-[#AEB8C2]">/</span>
+      <span class="font-medium text-[#1B2430] dark:text-slate-200">{__('motor.heading')}</span>
+    </div>
+  </div>
+
+  <!-- Industrial Blue Banner + Intro + 4 Quick Tiles -->
+  <section class="bg-white dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 pt-6 pb-10 sm:px-6 lg:px-10 lg:pb-12 2xl:px-12">
+      <div class="relative overflow-hidden bg-gradient-to-r from-[#0C68B5] via-[#0B5FA5] to-[#084D85] px-6 py-7 sm:px-10 sm:py-8 lg:px-12">
+        <div class="pointer-events-none absolute -end-10 top-1/2 h-72 w-80 -translate-y-1/2 rounded-full bg-white/15 blur-2xl" aria-hidden="true"></div>
+        <div class="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div class="max-w-lg">
+            <p class="text-xs font-semibold uppercase tracking-widest text-white/80">{__('nav.electrical_controls')}</p>
+            <p class="mt-1.5 text-2xl font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-[32px]">
+              {__('motor.heading')}
+            </p>
+            <p class="mt-3 text-xs font-medium text-white/85 tabular-nums">{motors.length} {__('system.products_count')} · B3 / B5 · 110V / 220V</p>
+          </div>
+          <div class="flex shrink-0 items-center gap-4">
+            <img src="/images/tiles/motors-caps.webp" alt={__('motor.heading')} width="480" height="360" class="h-36 w-44 sm:h-44 sm:w-52 object-contain drop-shadow-[0_10px_18px_rgba(8,28,54,0.28)]" loading="eager" fetchpriority="high" />
+            <img src="/images/tiles/electrical-controls.webp" alt="Control board" width="480" height="360" class="hidden sm:block h-32 w-40 object-contain drop-shadow-[0_10px_18px_rgba(8,28,54,0.28)]" loading="eager" fetchpriority="high" />
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 max-w-4xl">
+        <h1 class="text-2xl font-bold leading-[1.18] tracking-[-0.02em] text-[#1B2430] dark:text-white sm:text-[32px]">{__('motor.heading')}</h1>
+        <p class="mt-2.5 text-base leading-relaxed text-[#4E5D6C] dark:text-slate-300">{__('motor.desc')}</p>
+        <p class="mt-2 text-sm font-semibold text-[#0B5FA5] dark:text-[#55A9F0]">{__('motor.filter_tip')}</p>
+      </div>
+
+      <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <a href={L('/collections?system=electrical-controls&area=motors-drive')} class="flex items-center justify-between gap-3 rounded-[4px] bg-[#F2F4F7] px-4 py-3.5 text-sm font-semibold text-[#1B2430] hover:bg-[#E7EBF0] dark:bg-[#161E27] dark:text-slate-100">
+          <span>{__('hub.filter_in_table')}</span>
+          <Icon name={forwardChevron} class="h-4 w-4 shrink-0 text-[#0B5FA5]" />
+        </a>
+        <a href={L('/electrical-controls/motors-drive')} class="flex items-center justify-between gap-3 rounded-[4px] bg-[#F2F4F7] px-4 py-3.5 text-sm font-semibold text-[#1B2430] hover:bg-[#E7EBF0] dark:bg-[#161E27] dark:text-slate-100">
+          <span>{__('motor.browse_all')}</span>
+          <Icon name={forwardChevron} class="h-4 w-4 shrink-0 text-[#0B5FA5]" />
+        </a>
+        <a href={L('/guides/replace-motor')} class="flex items-center justify-between gap-3 rounded-[4px] bg-[#F2F4F7] px-4 py-3.5 text-sm font-semibold text-[#1B2430] hover:bg-[#E7EBF0] dark:bg-[#161E27] dark:text-slate-100">
+          <span>{__('hub.quick_guide')}</span>
+          <Icon name={forwardChevron} class="h-4 w-4 shrink-0 text-[#0B5FA5]" />
+        </a>
+        <a href={L('/inquiry')} class="flex items-center justify-between gap-3 rounded-[4px] bg-[#F2F4F7] px-4 py-3.5 text-sm font-semibold text-[#1B2430] hover:bg-[#E7EBF0] dark:bg-[#161E27] dark:text-slate-100">
+          <span>{__('cta.request_quote')}</span>
+          <Icon name={forwardChevron} class="h-4 w-4 shrink-0 text-[#0B5FA5]" />
+        </a>
+      </div>
     </div>
   </section>
-  <section class="bg-white dark:bg-slate-900">
-    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
-      <div class="mb-8 flex flex-wrap gap-3"><span class="rounded-full bg-teal-50 px-3 py-1 text-xs font-medium text-teal-700 dark:bg-teal-900/20 dark:text-teal-400">{__('motor.filter_tip')}</span></div>
-      <h2 class="mb-8 text-2xl font-bold">{__('motor.available')} ({motors.length})</h2>
-      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {motors.map(p => (
-          <a href={L(`/products/${p.slug}`)} class="group flex flex-col overflow-hidden rounded-xl border p-5 hover:shadow-md transition-all dark:border-slate-700">
-            <div class="mb-3 flex aspect-[4/3] items-center justify-center overflow-hidden rounded-lg bg-slate-50 dark:bg-slate-800">
-              {p.image ? (
-                <img src={p.image} alt={getProductName(p, locale)} width="800" height="800" class="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-105" loading="lazy" />
-              ) : (
-                <Icon name="tabler:package" class="h-8 w-8 text-slate-300 dark:text-slate-600" />
-              )}
-            </div>
-            <h3 class="font-semibold text-gray-900 group-hover:text-teal-600 dark:text-white">{getProductName(p, locale)}</h3>
-            <p class="mt-1 text-sm text-muted line-clamp-2">{getProductDescription(p, locale)}</p>
-            <div class="mt-2 flex flex-wrap gap-1">{p.specs.slice(0,4).map(s=><span class="rounded bg-gray-100 px-2 py-0.5 text-xs text-muted dark:bg-slate-700">{s.value}</span>)}</div>
-            <span class="mt-3 inline-block text-xs text-teal-600">{p.moq} &rarr;</span>
-          </a>
+
+  <!-- Flat #1B2430 Comparison Table -->
+  <section class="border-t border-[#E2E7EC] bg-white py-6 dark:border-slate-800 dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 sm:px-6 lg:px-10 2xl:px-12">
+      <CapacitorToolBanner locale={locale} />
+    </div>
+  </section>
+
+  <section class="border-t border-[#E2E7EC] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 py-12 sm:px-6 lg:px-10 2xl:px-12">
+      <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">{__('hub.compare_table_title')}</h2>
+      <div class="mt-2 h-[3px] w-10 bg-[#0B5FA5]"></div>
+      <div class="mt-6 overflow-x-auto border border-[#DCE2E8] bg-white dark:border-slate-700 dark:bg-[#161E27]" tabindex="0" role="region" aria-label={__('hub.compare_table_title')}>
+        <table class="w-full min-w-[680px] text-sm">
+          <thead>
+            <tr class="bg-[#1B2430] text-white">
+              <th scope="col" class="px-4 py-3 text-start text-xs font-semibold uppercase tracking-wide">{__('hub.col_part')}</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-semibold uppercase tracking-wide">{__('hub.col_key_specs')}</th>
+              <th scope="col" class="px-4 py-3 text-start text-xs font-semibold uppercase tracking-wide">{__('catalog.moq_short')}</th>
+              <th scope="col" class="px-4 py-3 text-end text-xs font-semibold uppercase tracking-wide">{__('catalog.col_action')}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E2E7EC] dark:divide-slate-700">
+            {motors.map((p) => (
+              <tr class="transition-colors hover:bg-[#F5F9FD] dark:hover:bg-slate-800/60">
+                <td class="px-4 py-3">
+                  <a href={L(`/products/${p.slug}`)} class="font-bold text-[#1B2430] hover:text-[#0B5FA5] dark:text-white">{getProductName(p, locale)}</a>
+                  <div class="mt-0.5 text-xs text-[#6B7785]" dir="ltr">{p.slug}</div>
+                </td>
+                <td class="px-4 py-3 text-sm text-[#3F4D5A] dark:text-slate-300">
+                  <div class="flex flex-wrap gap-x-4 gap-y-1">
+                    {p.specs.slice(0, 3).map((s) => (
+                      <span class="tabular-nums"><span class="text-[#6B7785]">{getSpecLabel(s.label, locale)}:</span> <span class="font-medium text-[#1B2430] dark:text-slate-200">{getSpecValue(s.value, locale)}</span></span>
+                    ))}
+                  </div>
+                </td>
+                <td class="px-4 py-3 whitespace-nowrap text-sm font-semibold text-[#1B2430] tabular-nums dark:text-slate-200">{p.moq}</td>
+                <td class="px-4 py-3 text-end whitespace-nowrap">
+                  <a href={L(`/products/${p.slug}`)} class="inline-flex items-center gap-1 text-xs font-semibold text-[#0B5FA5] hover:underline">{__('catalog.view_product_page')} <Icon name={forwardArrow} class="h-3.5 w-3.5" /></a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Grid -->
+  <section class="border-t border-[#E2E7EC] bg-white dark:border-slate-800 dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 py-12 sm:px-6 lg:px-10 2xl:px-12">
+      <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">{__('motor.available')} ({motors.length})</h2>
+      <div class="mt-2 mb-6 h-[3px] w-10 bg-[#0B5FA5]"></div>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {motors.map((p) => <ProductCard product={p} locale={locale} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Guides -->
+  {resources.length > 0 && (
+    <section class="border-t border-[#E2E7EC] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+      <div class="mx-auto max-w-[1680px] px-4 py-12 sm:px-6 lg:px-10 2xl:px-12">
+        <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">{__('hub.guides_title')}</h2>
+        <div class="mt-2 mb-6 h-[3px] w-10 bg-[#0B5FA5]"></div>
+        <div class="grid gap-5 sm:grid-cols-2 max-w-4xl">
+          {resources.map((res) => (
+            <a href={L(res.href)} class="flex h-full flex-col overflow-hidden rounded-[8px] border border-[#DCE2E8] bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-shadow hover:shadow-[0_6px_18px_rgba(15,23,42,0.08)] dark:border-slate-700 dark:bg-[#161E27]">
+              <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#ECEFF3]">
+                {res.image && <img src={res.image} alt={res.title} width="1200" height="630" class="h-full w-full object-cover" loading="lazy" />}
+                <span class="absolute start-3 top-3 rounded-[4px] bg-[#1B2430]/90 px-2 py-0.5 text-xs font-semibold text-white">{res.kind === 'guide' ? __('hub.badge_repair_guide') : __('hub.badge_article')}</span>
+              </div>
+              <div class="flex flex-1 flex-col p-5">
+                <h3 class="text-base font-bold text-[#1B2430] dark:text-white line-clamp-2">{res.title}</h3>
+                {res.excerpt && <p class="mt-2 text-sm text-[#4E5D6C] line-clamp-2 dark:text-slate-300">{res.excerpt}</p>}
+                <span class="mt-auto pt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0B5FA5]">{res.kind === 'guide' ? __('hub.read_guide') : __('hub.read_article')} <Icon name={forwardArrow} class="h-3.5 w-3.5" /></span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- FAQ -->
+  <section class="border-t border-[#E2E7EC] bg-white dark:border-slate-800 dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 py-12 sm:px-6 lg:px-10 2xl:px-12">
+      <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">{__('hub.faq_title')}</h2>
+      <div class="mt-2 mb-5 h-[3px] w-10 bg-[#0B5FA5]"></div>
+      <div class="grid gap-x-10 lg:grid-cols-2">
+        {faqs.map((faq) => (
+          <details class="group border-b border-[#DCE2E8] dark:border-slate-700">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-semibold text-[#1B2430] hover:text-[#0B5FA5] dark:text-white">
+              <span>{faq.question}</span>
+              <Icon name="tabler:chevron-down" class="h-4 w-4 shrink-0 text-[#0B5FA5] transition-transform group-open:rotate-180" />
+            </summary>
+            <p class="pb-4 pe-8 text-sm leading-relaxed text-[#4E5D6C] dark:text-slate-300">{faq.answer}</p>
+          </details>
         ))}
       </div>
     </div>

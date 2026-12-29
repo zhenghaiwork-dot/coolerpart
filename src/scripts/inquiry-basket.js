@@ -21,6 +21,7 @@ const STORAGE_KEY = "coolerparts_inquiry_basket";
  * @property {string} moq
  * @property {string} priceRange
  * @property {string} image
+ * @property {number} [quantity]
  * @property {number} addedAt
  */
 
@@ -58,6 +59,20 @@ export function addToBasket(item) {
   items.push({ ...item, addedAt: Date.now() });
   saveBasket(items);
   return true;
+}
+
+// Quantity edits must not rebuild the sidebar while the buyer is typing.
+export function setBasketQuantity(slug, quantity) {
+  const items = getBasket();
+  const item = items.find((entry) => entry.slug === slug);
+  if (!item) return;
+  if (Number.isSafeInteger(quantity) && quantity > 0) item.quantity = quantity;
+  else delete item.quantity;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  } catch {
+    // The current form still carries the requested quantity.
+  }
 }
 
 export function removeFromBasket(slug) {

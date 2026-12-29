@@ -21,11 +21,31 @@ const MAX_FIELD_LENGTHS = [
     'destination' => 300,
     'notes' => 10000,
     'inquiry_basket' => 20000,
+    'source_page' => 500,
+    'source_cta' => 100,
+    'locale' => 10,
+    'utm_source' => 100,
+    'utm_medium' => 100,
+    'utm_campaign' => 150,
+];
+
+const ALLOWED_ORIGINS = [
+    'https://aircoolerparts.com',
+    'https://www.aircoolerparts.com',
 ];
 
 header('Content-Type: application/json; charset=UTF-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
+
+$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+if ($origin !== '') {
+    if (!in_array($origin, ALLOWED_ORIGINS, true)) {
+        fail(403, 'Origin not allowed.');
+    }
+    header('Access-Control-Allow-Origin: ' . $origin);
+    header('Vary: Origin');
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(204);
@@ -43,9 +63,12 @@ if (!ensureDirectory($dataDir) || !ensureDirectory($dataDir . '/inquiries') || !
     fail(503, 'The inquiry service is temporarily unavailable. Please try again.');
 }
 
+$rawLocale = stringField('locale', 10);
+$locale = in_array($rawLocale, ['en', 'ar', 'es'], true) ? $rawLocale : 'en';
+
 // Honeypot: return a fake success without storing or sending anything.
 if (!empty($_POST['website'])) {
-    redirectSuccess();
+    redirectSuccess($locale);
 }
 
 $token = stringField('form_token', 100);
@@ -95,10 +118,11 @@ appendRecord($monthlyFile, $inquiry);
 
 $sanitizeHeader = static fn(string $value): string => str_replace(["\r", "\n", "\0"], '', $value);
 $display = $sanitizeHeader($inquiry['company'] ?: $inquiry['name']);
+$safeReplyTo = $sanitizeHeader($inquiry['email']);
 $subject = 'New Inquiry: ' . $display . ' — EVAPFit';
 $headers = [
     'From: EVAPFit Inquiry <rfq@aircoolerparts.com>',
-    'Reply-To: ' . $inquiry['email'],
+    'Reply-To: ' . $safeReplyTo,
     'Content-Type: text/plain; charset=UTF-8',
 ];
 
@@ -106,7 +130,7 @@ $headers = [
 // then send the notification email asynchronously on LiteSpeed / PHP-FPM so
 // slow SMTP/MTA handshakes never block the browser redirect.
 ignore_user_abort(true);
-sendRedirectResponse();
+sendRedirectResponse($locale);
 
 if (function_exists('litespeed_finish_request')) {
     litespeed_finish_request();
@@ -214,16 +238,17 @@ function appendRecord(string $file, array $record): void
     if ($written !== strlen($line)) fail(503, 'Unable to save the inquiry. Please try again.');
 }
 
-function sendRedirectResponse(): void
+function sendRedirectResponse(string $locale = 'en'): void
 {
-    header('Location: /inquiry?success=1', true, 303);
+    $prefix = ($locale === 'ar' || $locale === 'es') ? '/' . $locale : '';
+    header('Location: ' . $prefix . '/inquiry?success=1', true, 303);
     header('Content-Length: 0');
     header('Connection: close');
 }
 
-function redirectSuccess(): never
+function redirectSuccess(string $locale = 'en'): never
 {
-    sendRedirectResponse();
+    sendRedirectResponse($locale);
     exit;
 }
 
@@ -261,6 +286,14 @@ function buildEmailBody(array $inquiry): string
         '',
         '── Notes ──',
         $inquiry['notes'] ?: '(none)',
+        '',
+        '── Attribution ──',
+        'Locale: ' . ($inquiry['locale'] ?: 'en'),
+        'Source Page: ' . ($inquiry['source_page'] ?: '(direct)'),
+        'Source CTA: ' . ($inquiry['source_cta'] ?: '(none)'),
+        'UTM Source: ' . ($inquiry['utm_source'] ?: '(none)'),
+        'UTM Medium: ' . ($inquiry['utm_medium'] ?: '(none)'),
+        'UTM Campaign: ' . ($inquiry['utm_campaign'] ?: '(none)'),
         '',
         'Inquiry ID: ' . $inquiry['id'],
     ]);

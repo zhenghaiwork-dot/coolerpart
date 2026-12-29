@@ -6,6 +6,7 @@ import type { System, SystemArea } from '~/data/inquiry-types';
 export async function getStaticPaths() {
   const paths: { params: { system: string; area: string }; props: { system: System; area: SystemArea } }[] = [];
   for (const system of systemsData) {
+    if (system.slug !== 'compatibility') continue;
     for (const area of system.areas) {
       // /compatibility/cross-reference has a dedicated static route
       // (compatibility/[method]) that takes priority over this dynamic

@@ -1,0 +1,94 @@
+---
+import Layout from '~/layouts/InquiryLayout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { getAllProducts } from '~/data/product-helpers';
+import { localeLink, useTranslations, getProductName, type Locale } from '~/i18n/utils';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const L = (p: string) => localeLink(p, locale);
+const tr = (en: string, es: string, ar: string) => ({ en, es, ar })[locale];
+const title = tr('Air cooler parts by application', 'Refacciones por tipo de enfriador', 'قطع الغيار حسب نوع المبرد');
+const description = tr('Choose the closest equipment type. Compare the original part with the dimensions and electrical ratings below before requesting a quote.', 'Elige el equipo más parecido. Compara medidas y datos eléctricos con la pieza original antes de cotizar.', 'اختر أقرب نوع من الأجهزة وقارن الأبعاد والبيانات الكهربائية بالقطعة الأصلية قبل طلب السعر.');
+const catalog = await getAllProducts();
+const groups = [
+  {
+    id: 'portable',
+    name: tr('Portable air coolers', 'Enfriadores portátiles', 'مبردات متنقلة'),
+    check: tr('Measure the tank clearance, pump outlet and caster stem.', 'Mide el espacio del depósito, la salida de la bomba y el vástago de la rueda.', 'قس مساحة الخزان ومخرج المضخة وساق العجلة.'),
+    parts: ['replacement-water-pump-220v', 'caster-wheel-kit', 'drain-plug-standard'],
+  },
+  {
+    id: 'desert',
+    name: tr('Desert coolers', 'Enfriadores de desierto', 'مكيفات صحراوية'),
+    check: tr('Check pad width, height and depth, then match the float valve thread.', 'Revisa ancho, alto y grosor del panel y la rosca del flotador.', 'تحقق من عرض الوسادة وارتفاعها وسماكتها ومقاس سن العوامة.'),
+    parts: ['cooling-pad-standard', 'float-valve-universal', 'pad-water-distributor-standard'],
+  },
+  {
+    id: 'swamp',
+    name: tr('Residential swamp coolers', 'Aire lavado residencial', 'مبردات تبخيرية منزلية'),
+    check: tr('Read voltage and frequency on the pump label. Check the water inlet and outlet fittings.', 'Verifica voltaje y frecuencia en la placa de la bomba y revisa las conexiones de agua.', 'اقرأ الجهد والتردد على لوحة المضخة وتحقق من وصلات المياه.'),
+    parts: ['replacement-water-pump-110v', 'water-strainer-filter', 'distribution-tube-standard'],
+  },
+  {
+    id: 'industrial',
+    name: tr('Industrial blower units', 'Equipos industriales con turbina', 'وحدات صناعية بمنفاخ'),
+    check: tr('Compare shaft diameter, wheel bore, housing clearance and motor mount.', 'Compara el diámetro del eje, el orificio de la turbina, el espacio libre y el montaje del motor.', 'قارن قطر المحور وفتحة المروحة والخلوص وقاعدة المحرك.'),
+    parts: ['centrifugal-fan-wheel-standard', 'bearing-block-standard', 'replacement-motor-220v'],
+  },
+  {
+    id: 'commercial',
+    name: tr('Commercial cabinet coolers', 'Enfriadores comerciales de gabinete', 'مبردات تجارية ثابتة'),
+    check: tr('Check service access, pad frame size and water distribution length.', 'Revisa el acceso de servicio, el marco del panel y el largo del distribuidor.', 'تحقق من فتحة الصيانة وأبعاد إطار الوسادة وطول موزع المياه.'),
+    parts: ['cooling-pad-frame', 'water-distribution-manifold-600mm', 'water-level-sensor-float'],
+  },
+];
+const sections = groups.map((group) => ({ ...group, products: group.parts.map((slug) => {
+  const product = catalog.find((p) => p.slug === slug);
+  if (!product) throw new Error('Unknown application part ' + slug);
+  return product;
+}) }));
+---
+<Layout metadata={{title: title + ' | EVAPFit', description, ignoreTitleTemplate: true}} locale={locale}>
+  <StructuredData type="BreadcrumbList" items={[{name: t('breadcrumb.home'), url:L('/')}, {name:title,url:L('/applications')}]} />
+  <div class="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 dark:text-white">
+    <h1 class="text-3xl font-bold">{title}</h1>
+    <p class="mt-3 max-w-3xl">{description}</p>
+    <nav class="mt-5 flex flex-wrap gap-2" aria-label={title}>
+      {groups.map((g) => <a class="bg-[#0B5FA5] px-4 py-3 text-sm font-bold text-white hover:bg-[#084D85]" href={'#'+g.id}>{g.name}</a>)}
+    </nav>
+    <p class="mt-6 text-sm font-medium">{tr('Examples only. A cooler type alone does not establish compatibility.', 'Son ejemplos. El tipo de equipo por sí solo no garantiza compatibilidad.', 'أمثلة فقط. نوع المبرد وحده لا يضمن التوافق.')}</p>
+    {sections.map((g) => (
+      <section id={g.id} class="mt-6 grid scroll-mt-48 gap-5 border-t border-slate-300 pt-6 lg:grid-cols-4">
+        <div>
+          <h2 class="text-xl font-bold">{g.name}</h2>
+          <p class="my-3 text-sm leading-relaxed">{g.check}</p>
+          <a class="text-sm font-semibold text-[#0B5FA5] underline dark:text-sky-300" href={L('/find-a-part?model='+encodeURIComponent(g.name))}>{t('shop.match')}</a>
+          {(g.id === 'swamp' || g.id === 'desert') && (
+            <p class="mt-3 text-xs leading-relaxed text-[#4E5D6C] dark:text-slate-300">
+              {tr('Off-season weather cover:', 'Funda para invierno:', 'غطاء حماية للشتاء:')}{' '}
+              <a href="https://aircoolercover.com" target="_blank" rel="noopener" class="font-semibold text-[#0B5FA5] underline dark:text-sky-300">CoolerFit (aircoolercover.com) ↗</a>
+            </p>
+          )}
+        </div>
+        {g.products.map((p) => (
+          <a href={L('/products/'+p.slug)} class="flex items-center gap-4 bg-[#F5F7F9] p-4 hover:bg-sky-50 dark:bg-slate-800 lg:flex-col lg:items-start">
+            <img src={p.image} alt={getProductName(p,locale)} loading="lazy" width="160" height="120" class="h-24 w-24 shrink-0 object-contain lg:w-full" />
+            <div><h3 class="font-bold text-[#0B5FA5] dark:text-sky-300">{getProductName(p,locale)}</h3>
+            <p dir="ltr" class="mt-2 text-sm">{p.specs.slice(0,2).map((s)=>s.value).join(' · ')}</p></div>
+          </a>
+        ))}
+      </section>
+    ))}
+    <div class="mt-10 rounded-[8px] border border-[#DCE2E8] bg-[#F5F7F9] p-5 flex flex-wrap items-center justify-between gap-4 dark:border-slate-700 dark:bg-slate-800">
+      <div class="text-sm">
+        <strong class="block text-[#1B2430] dark:text-white">{tr('Ordering several related parts together?', '¿Pides varias piezas relacionadas?', 'تطلب عدة قطع مترابطة معًا؟')}</strong>
+        <span class="text-[#4E5D6C] dark:text-slate-300">{tr('Use our Bundle & Verify Quote Sets to check off matching parts and add them to your Inquiry List at once.', 'Usa nuestros juegos de cotización agrupada para añadir varias piezas a la vez.', 'استخدم مجموعات الصيانة والتسعير لإضافة عدة قطع معًا في طلب واحد.')}</span>
+      </div>
+      <a href={L('/kits')} class="inline-flex h-10 items-center rounded-[4px] bg-[#0B5FA5] px-4 text-xs font-semibold text-white hover:bg-[#084D85]">
+        {tr('Browse quote sets →', 'Ver juegos →', 'تصفح المجموعات ←')}
+      </a>
+    </div>
+  </div>
+</Layout>

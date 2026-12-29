@@ -1,0 +1,78 @@
+---
+import Layout from '~/layouts/InquiryLayout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { localeLink, useTranslations, type Locale } from '~/i18n/utils';
+import { getAllProducts } from '~/data/product-helpers';
+import PadToolBanner from '~/components/tools/PadToolBanner.astro';
+import PumpToolBanner from '~/components/tools/PumpToolBanner.astro';
+import CapacitorToolBanner from '~/components/tools/CapacitorToolBanner.astro';
+import VBeltToolBanner from '~/components/tools/VBeltToolBanner.astro';
+
+interface Props { locale: Locale; custom?: boolean }
+const { locale, custom = false } = Astro.props;
+const t = useTranslations(locale);
+const L = (path: string) => localeLink(path, locale);
+const tr = (en: string, es: string, ar: string) => ({ en, es, ar })[locale];
+const title = custom
+  ? tr('Custom air cooler part requests','Solicitudes de piezas especiales','طلبات قطع بمواصفات خاصة')
+  : tr('Wholesale air cooler parts','Refacciones para aire lavado al mayoreo','قطع غيار مبردات الهواء بالجملة');
+const description = custom
+  ? tr('Need a different dimension, connector or label? Send the original part reference and the change you need. Feasibility, minimum quantities and timing depend on the part.', '¿Necesitas otra medida, conexión o etiqueta? Indica la referencia original y el cambio. La viabilidad, el mínimo y el plazo dependen de la pieza.', 'هل تحتاج إلى مقاس أو موصل أو ملصق مختلف؟ أرسل مرجع القطعة والتعديل المطلوب. تعتمد الإمكانية والحد الأدنى والمدة على القطعة.')
+  : tr('For distributors, repair shops and maintenance teams. Select several parts or send your own list for a quote by model and destination.', 'Para distribuidores, talleres y equipos de mantenimiento. Selecciona varias piezas o envía tu lista para cotizar por modelo y destino.', 'للموزعين وورش الإصلاح وفرق الصيانة. اختر عدة قطع أو أرسل قائمتك لطلب سعر حسب الطراز والوجهة.');
+const steps = custom ? [
+  [tr('Original part','Pieza original','القطعة الأصلية'),tr('Identify the current part and the matching surface or connector.','Identifica la pieza y la superficie de montaje o conexión.','حدد القطعة وسطح التثبيت أو الموصل.')],
+  [tr('Requested change','Cambio solicitado','التعديل المطلوب'),tr('Specify dimensions, tolerances and units. For packaging, include label language and pack size.','Indica medidas, tolerancias y unidades. Para empaque, incluye idioma y piezas por caja.','اذكر الأبعاد والسماحات والوحدات وللتغليف حدد اللغة والعدد في العبوة.')],
+  [tr('Order size','Cantidad','الكمية'),tr('Include sample needs, expected order quantity and delivery country.','Incluye muestras, cantidad prevista y país de entrega.','اذكر احتياجات العينات والكمية المتوقعة وبلد التسليم.')],
+] : [
+  [tr('List your parts','Prepara tu lista','جهّز قائمتك'),t('shop.bom_hint')],
+  [tr('Check the specification','Verifica los datos','تحقق من المواصفات'),tr('For pumps and motors, include voltage and frequency. For pads, give width, height and depth with units.','Para bombas y motores, indica voltaje y frecuencia. Para paneles, ancho, alto y grosor con unidades.','للمضخات والمحركات اذكر الجهد والتردد. للوسادات اذكر العرض والارتفاع والسماكة مع الوحدات.')],
+  [tr('Confirm terms','Confirma las condiciones','تأكد من الشروط'),tr('Ask for minimum quantities, unit prices, samples, lead times and freight from Ningbo for your destination.','Solicita mínimos, precios unitarios, muestras, plazos y flete desde Ningbo a tu destino.','استفسر عن الحد الأدنى وسعر الوحدة والعينات والمدة والشحن من نينغبو إلى وجهتك.')],
+];
+const header = tr('Part number,Description,Specifications,Quantity,Unit,City,Country','Código,Descripción,Especificaciones,Cantidad,Unidad,Ciudad,País','رقم القطعة,الوصف,المواصفات,الكمية,الوحدة,المدينة,الدولة');
+const examples = (await getAllProducts()).filter((p) => ['replacement-water-pump-110v','replacement-water-pump-220v','cooling-pad-standard'].includes(p.slug));
+const path = custom ? '/oem' : '/wholesale';
+---
+<Layout metadata={{title: title+' | EVAPFit',description,ignoreTitleTemplate:true}} locale={locale}>
+  <StructuredData type="BreadcrumbList" items={[{name:t('breadcrumb.home'),url:L('/')},{name:title,url:L(path)}]} />
+  <section class="bg-[#F5F7F9] dark:bg-slate-900 dark:text-white">
+    <div class="mx-auto grid max-w-[1440px] items-center gap-8 px-5 py-12 sm:px-10 lg:grid-cols-[3fr_2fr]">
+      <div>
+        <p class="mb-3 text-sm font-bold text-[#0B5FA5] dark:text-sky-300">{t('site.tagline')}</p>
+        <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+        <p class="my-5 max-w-2xl leading-relaxed">{description}</p>
+        <div class="flex flex-wrap gap-3 text-sm font-bold">
+          <a class="bg-[#0B5FA5] px-5 py-3 text-white hover:bg-[#084D85]" href={L('/inquiry?source='+path.slice(1)+'&cta='+(custom?'custom':'bulk')+'#specifications')}>{custom?t('product.oem_learn'):t('home.split_oem_cta')}</a>
+          <a class="border border-slate-400 px-5 py-3" href={L('/collections')}>{t('shop.parts')}</a>
+        </div>
+      </div>
+      <div class="border-t-4 border-[#0B5FA5] bg-white p-6 dark:bg-slate-800">
+        <h2 class="text-xl font-bold">{custom ? tr('Drawings and photos','Planos y fotos','الرسومات والصور') : tr('Parts list template','Plantilla de compra','نموذج قائمة القطع')}</h2>
+        <p class="my-3 text-sm leading-relaxed">{custom ? t('source.photo') : tr('Open the CSV in Excel. Paste the completed rows into the quote form or attach the file to an email.','Abre el CSV en Excel. Pega las filas en la solicitud o adjunta el archivo a un correo.','افتح ملف CSV في Excel ثم الصق الصفوف في الطلب أو أرفق الملف بالبريد.')}</p>
+        <div class="flex flex-wrap gap-4 text-sm font-bold text-[#0B5FA5] underline dark:text-sky-300">
+          {!custom && <a download="EVAPFit-RFQ.csv" data-astro-reload href={'data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+header+'\r\n')}>{tr('Download CSV','Descargar CSV','تنزيل CSV')}</a>}
+          <a href={'mailto:rfq@aircoolerparts.com?subject='+encodeURIComponent(title)}>rfq@aircoolerparts.com</a>
+          {custom && <a href="https://wa.me/8615608680459">WhatsApp</a>}
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="mx-auto max-w-[1440px] px-5 py-10 sm:px-10 dark:text-white">
+    <div class="grid gap-7 md:grid-cols-3">
+      {steps.map(([name,body],i)=><section class="border-t border-slate-300 pt-5"><h2 class="text-lg font-bold"><span class="me-3 text-[#0B5FA5] dark:text-sky-300">0{i+1}</span>{name}</h2><p class="mt-3 text-sm leading-relaxed">{body}</p></section>)}
+    </div>
+    {!custom && <div class="mt-8 grid gap-4 md:grid-cols-2"><PadToolBanner locale={locale} /><PumpToolBanner locale={locale} /><CapacitorToolBanner locale={locale} /><VBeltToolBanner locale={locale} /></div>}
+    {!custom && <section class="mt-10">
+      <h2 class="mb-4 text-xl font-bold">{tr('Example catalog references','Ejemplos del catálogo','أمثلة من الكتالوج')}</h2>
+      <div class="grid gap-3 md:grid-cols-3">
+        {examples.map((p)=><a href={L('/products/'+p.slug)} class="flex items-center gap-3 bg-slate-50 p-3 text-sm dark:bg-slate-800">
+          <img src={p.image} alt="" width="80" height="80" class="h-20 w-20 object-contain" />
+          <div class="min-w-0"><strong dir="ltr" class="block break-words text-[#0B5FA5] dark:text-sky-300">{p.slug}</strong><span dir="ltr">{p.specs[0]?.value} · MOQ {p.moq}</span></div>
+        </a>)}
+      </div>
+    </section>}
+    <div class="mt-8 flex flex-wrap gap-6 text-sm font-bold text-[#0B5FA5] underline dark:text-sky-300">
+      <a href={L('/kits')}>{tr('Repair & maintenance sets','Juegos de mantenimiento','مجموعات الصيانة')}</a><a href={L('/find-a-part')}>{t('source.title')}</a><a href={L('/sample-request')}>{t('nav.sample_request')}</a>
+      <a href={L('/shipping')}>{t('nav.shipping')}</a><a href={L(custom?'/wholesale':'/oem')}>{t(custom?'nav.wholesale':'nav.oem')}</a>
+    </div>
+  </div>
+</Layout>

@@ -2,9 +2,26 @@
 import Layout from '~/layouts/InquiryLayout.astro';
 import { Icon } from 'astro-icon/components';
 import { getProductsByArea, getProductTypeMeta } from '~/data/product-helpers';
+import StructuredData from '~/components/common/StructuredData.astro';
 import ProductCard from '~/components/inquiry/ProductCard.astro';
+import CoolingPadQuoteTool from '~/components/tools/CoolingPadQuoteTool.astro';
+import WaterPumpMatchTool from '~/components/tools/WaterPumpMatchTool.astro';
+import CapacitorToolBanner from '~/components/tools/CapacitorToolBanner.astro';
+import VBeltLengthCheckTool from '~/components/tools/VBeltLengthCheckTool.astro';
+import VBeltToolBanner from '~/components/tools/VBeltToolBanner.astro';
 import type { System, SystemArea } from '~/data/inquiry-types';
-import { useTranslations, defaultLang, localeLink, getSystemName, getAreaName, getAreaShortDesc, getProductTypeName, getProductName, getSpecValue } from '~/i18n/utils';
+import {
+  useTranslations,
+  defaultLang,
+  localeLink,
+  getSystemName,
+  getAreaName,
+  getAreaShortDesc,
+  getProductTypeName,
+  getProductName,
+  getSpecLabel,
+  getSpecValue,
+} from '~/i18n/utils';
 
 export interface Props {
   system: System;
@@ -15,6 +32,8 @@ export interface Props {
 const { system, area, locale = defaultLang } = Astro.props;
 const __ = useTranslations(locale);
 const L = (path: string) => localeLink(path, locale);
+const forwardArrow = locale === 'ar' ? 'tabler:arrow-left' : 'tabler:arrow-right';
+const forwardChevron = locale === 'ar' ? 'tabler:chevron-left' : 'tabler:chevron-right';
 
 const sysName = getSystemName(system.slug, locale);
 const areaName = getAreaName(area.slug, locale);
@@ -22,27 +41,27 @@ const areaShortDesc = getAreaShortDesc(area.slug, locale);
 
 const englishAreaSeo: Record<string, { title: string; heading: string; description: string }> = {
   'water-pump-power': {
-    title: 'Evaporative & Swamp Cooler Pumps and Replacement Parts | EVAPFit',
-    heading: 'Evaporative & Swamp Cooler Pumps & Parts',
+    title: 'Air Cooler Pumps & Replacement Parts | EVAPFit',
+    heading: 'Air Cooler Pumps & Parts',
     description: 'Compare evaporative and swamp cooler pumps, motors, impellers, seals and housings by voltage, flow, head height, connection and dimensions.',
   },
   'cooling-media': {
-    title: 'Evaporative & Swamp Cooler Pads and Replacement Media | EVAPFit',
-    heading: 'Evaporative & Swamp Cooler Pads',
+    title: 'Air Cooler Cooling Pads & Replacement Media | EVAPFit',
+    heading: 'Cooling Pads for Evaporative Air Coolers',
     description: 'Find evaporative and swamp cooler pads, replacement cooling media, pad frames and holders by dimensions, thickness and installation requirements.',
   },
   'motors-drive': {
-    title: 'Evaporative & Swamp Cooler Motors and Drive Parts | EVAPFit',
-    heading: 'Evaporative & Swamp Cooler Motors & Drive Parts',
+    title: 'Air Cooler Motors, Capacitors & Drive Parts | EVAPFit',
+    heading: 'Air Cooler Motors & Drive Parts',
     description: 'Compare evaporative and swamp cooler replacement motors, capacitors and speed controllers by voltage, power, RPM, shaft and mounting dimensions.',
   },
   'air-outlet-grilles': {
-    title: 'Evaporative Cooler Louvers, Outlet Grilles and Parts | EVAPFit',
+    title: 'Evaporative Cooler Louvers & Outlet Grilles | EVAPFit',
     heading: 'Evaporative Cooler Louvers & Outlet Grilles',
     description: 'Find evaporative cooler louvers, outlet grilles and safety guards by opening size, mounting points, blade layout and cabinet dimensions.',
   },
   'control-board-protection': {
-    title: 'Evaporative Cooler Control Boards and Protection Parts | EVAPFit',
+    title: 'Evaporative Cooler Control Boards & Relays | EVAPFit',
     heading: 'Evaporative Cooler Controls & Protection Parts',
     description: 'Compare evaporative cooler control boards, relays, contactors, fuses and thermal protection parts by voltage, terminals and electrical specifications.',
   },
@@ -56,31 +75,92 @@ const areaMetaTitle = locale === 'es'
   ? `${areaName} | EVAPFit`
   : locale === 'ar'
     ? `${areaName} | EVAPFit`
-    : englishSeo?.title || `${areaName} — Cooler Parts | EVAPFit`;
+    : englishSeo?.title || `${areaName} | EVAPFit`;
 const areaMetaDescription = locale === 'es'
   ? `Encuentre ${areaName.toLowerCase()} compatibles para enfriadores evaporativos. Compare medidas, conexiones y specs y solicite cotización.`
   : locale === 'ar'
     ? `اعثر على ${areaName} متوافقة للمبردات التبخيرية. طابق المقاسات والتوصيلات والمواصفات واطلب عرض سعر.`
     : englishSeo?.description || `Find compatible ${areaName.toLowerCase()} for evaporative coolers. Compare dimensions, connections and specs, then request bulk pricing.`;
-const areaSeoLead = locale === 'es'
-  ? `Busque ${areaName.toLowerCase()} por tipo de conexión, dimensiones clave o especificaciones eléctricas, incluso si no conoce el número de modelo del enfriador.`
-  : locale === 'ar'
-    ? `ابحث عن ${areaName} حسب نوع التوصيل أو المقاسات الأساسية أو المواصفات الكهربائية، حتى إذا لم تعرف رقم موديل المبرد.`
-    : `Search ${areaName.toLowerCase()} by connection type, key dimensions or electrical specifications—even when the swamp cooler model number is unavailable.`;
+const isMechanicalArea = system.slug === 'drive-transmission' || system.slug === 'air-system' || area.slug === 'cooling-media';
+const areaSeoLead = isMechanicalArea
+  ? locale === 'es'
+    ? `Compare ${areaName.toLowerCase()} por dimensiones clave, perfil, diámetro de eje/agujero o montaje, incluso sin conocer el número de modelo del enfriador.`
+    : locale === 'ar'
+      ? `قارن ${areaName} حسب المقاسات الأساسية أو المقطع أو قطر العمود والتثبيت، حتى إذا لم تعرف رقم موديل المبرد.`
+      : `Compare ${areaName.toLowerCase()} by key dimensions, profile, bore or mounting fit — even when the evaporative cooler model number is unavailable.`
+  : locale === 'es'
+    ? `Busque ${areaName.toLowerCase()} por tipo de conexión, dimensiones clave o especificaciones eléctricas, incluso si no conoce el número de modelo del enfriador.`
+    : locale === 'ar'
+      ? `ابحث عن ${areaName} حسب نوع التوصيل أو المقاسات الأساسية أو المواصفات الكهربائية، حتى إذا لم تعرف رقم موديل المبرد.`
+      : `Search ${areaName.toLowerCase()} by connection type, key dimensions or electrical specifications — even when the evaporative cooler model number is unavailable.`;
 const browseByType = locale === 'es' ? 'Buscar por tipo de producto' : locale === 'ar' ? 'تصفح حسب نوع المنتج' : 'Browse by Product Type';
 const selectProductType = locale === 'es' ? 'Seleccione un tipo para ver repuestos compatibles.' : locale === 'ar' ? 'اختر نوع المنتج لعرض قطع الغيار المتوافقة.' : 'Select a product type to view compatible replacement parts.';
 
+function pluralProducts(count: number): string {
+  return count === 1
+    ? __('hub.product_one')
+    : __('hub.product_multi').replace('{count}', String(count));
+}
+
 const productTypes = await getProductTypeMeta(system.slug, area.slug);
 const allProducts = await getProductsByArea(system.slug, area.slug);
-const pumpModels = system.slug === 'water-system' && area.slug === 'water-pump-power'
-  ? allProducts.filter(({ slug }) => ['replacement-water-pump-110v', 'replacement-water-pump-220v'].includes(slug))
-  : [];
-const pumpCopy = {
-  en: ['Compare replacement water pumps', 'Check thread standard, electrical connector and mounting dimensions before ordering. Matching voltage alone does not guarantee fit.'],
-  es: ['Compare bombas de agua de repuesto', 'Compruebe la rosca, el conector eléctrico y las dimensiones de montaje antes de pedir. El voltaje por sí solo no garantiza la compatibilidad.'],
-  ar: ['قارن مضخات المياه البديلة', 'تحقق من معيار اللولب والموصل الكهربائي وأبعاد التثبيت قبل الطلب. تطابق الجهد وحده لا يضمن التوافق.'],
-}[locale];
+
+const typeCards = productTypes.map((type) => {
+  const matching = allProducts.filter((p) => p.productTypeSlug === type.slug);
+  const firstWithImg = matching.find((p) => Boolean(p.image));
+  return {
+    type,
+    name: getProductTypeName(type.slug, locale),
+    image: firstWithImg?.image || '',
+    count: type.productCount,
+  };
+});
+
 const relatedAreas = system.areas.filter((a) => a.slug !== area.slug).slice(0, 4);
+
+// Build factual area FAQ from real catalog specs (no fabricated claims)
+const moqValues = allProducts.map((p) => p.moq === 'On request' ? __('uv.quote') : p.moq).filter(Boolean);
+const uniqueMoqs = [...new Set(moqValues)].slice(0, 3).join(', ');
+const areaFaqs = allProducts.length > 0
+  ? locale === 'ar'
+    ? [
+        {
+          question: `كيف أتحقق من توافق ${areaName} مع المبرد الخاص بي؟`,
+          answer: isMechanicalArea
+            ? `تحقق من الأبعاد الفعلية ومقطع القطعة وقطر العمود أو التجويف وتفاصيل التثبيت مقارنة بالقطعة الحالية.`
+            : `تحقق من المقاسات الفعلية ونوع التوصيل أو الفلنجة والجهد الكهربائي (إن وجد) مقارنة بالقطعة الحالية. تتضمن كل صفحة منتج في هذه الفئة جدول مواصفات كامل.`,
+        },
+        {
+          question: `ما هو الحد الأدنى للطلب (MOQ) لفئة ${areaName}؟`,
+          answer: `تتراوح الكميات الدنيا للطلب حسب القطعة (${uniqueMoqs}). يمكنك دمج عدة قطع في قائمة استفسار واحدة وطلب عرض سعر مجمّع من نينغبو، الصين.`,
+        },
+      ]
+    : locale === 'es'
+      ? [
+          {
+            question: `¿Cómo verifico si ${areaName.toLowerCase()} son compatibles con mi equipo?`,
+            answer: isMechanicalArea
+              ? `Verifique medidas físicas, perfil, diámetro de eje o agujero y geometría de montaje frente a la pieza actual.`
+              : `Verifique medidas físicas, tipo de rosca o montaje y voltaje (si aplica) frente a la pieza actual. Cada ficha de producto incluye una tabla técnica completa.`,
+          },
+          {
+            question: `¿Cuál es el MOQ para ${areaName.toLowerCase()}?`,
+            answer: `El pedido mínimo varía por SKU (${uniqueMoqs}). Puede combinar distintas piezas en una sola consulta y solicitar envío consolidado desde Ningbo, China.`,
+          },
+        ]
+      : [
+          {
+            question: `How do I verify fit for replacement ${areaName.toLowerCase()}?`,
+            answer: isMechanicalArea
+              ? `Confirm physical dimensions, belt/groove profile, bore or shaft diameter, keyway and mounting geometry against your existing part.`
+              : `Confirm physical dimensions, port thread or mounting geometry, and voltage/frequency (where applicable) against your existing part. Every product page in this category lists full technical specifications.`,
+          },
+          {
+            question: `What is the typical MOQ for ${areaName.toLowerCase()}?`,
+            answer: `Minimum order quantities vary by SKU (${uniqueMoqs}). You can mix multiple items into one Inquiry List for a consolidated quotation shipped from Ningbo, Zhejiang, China.`,
+          },
+        ]
+  : [];
 ---
 
 <Layout metadata={{
@@ -88,124 +168,272 @@ const relatedAreas = system.areas.filter((a) => a.slug !== area.slug).slice(0, 4
   description: areaMetaDescription,
   ignoreTitleTemplate: true,
 }} locale={locale}>
+  <StructuredData
+    type="BreadcrumbList"
+    items={[
+      { name: __('breadcrumb.home'), url: L('/') },
+      ...(system.slug !== 'compatibility' ? [{ name: __('nav.all_products'), url: L('/collections') }] : []),
+      { name: sysName, url: L(`/${system.slug}`) },
+      { name: areaName, url: L(`/${system.slug}/${area.slug}`) },
+    ]}
+  />
+  <StructuredData
+    type="CollectionPage"
+    collection={{
+      name: areaHeading,
+      description: areaMetaDescription,
+      url: L(`/${system.slug}/${area.slug}`),
+      items: allProducts.map((p) => ({ name: p.name, url: L(`/products/${p.slug}`) })),
+    }}
+  />
+  {areaFaqs.length > 0 && <StructuredData type="FAQPage" faqs={areaFaqs} />}
+
   <!-- Breadcrumb -->
-  <div class="border-b border-gray-100 bg-white dark:border-slate-800 dark:bg-slate-900">
-    <div class="mx-auto max-w-7xl px-6 py-2.5 text-sm text-muted">
-      <a href={L('/')} class="hover:text-teal-600">{__('breadcrumb.home')}</a>
-      <span class="mx-1.5 text-gray-300">/</span>
-      <a href={L(`/${system.slug}`)} class="hover:text-teal-600">{sysName}</a>
-      <span class="mx-1.5 text-gray-300">/</span>
-      <span class="text-gray-700 dark:text-gray-300">{areaName}</span>
+  <div class="border-b border-[#DCE2E8] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 py-2.5 text-xs text-[#4E5D6C] sm:px-6 lg:px-10 2xl:px-12">
+      <a href={L('/')} class="hover:text-[#0B5FA5] hover:underline">{__('breadcrumb.home')}</a>
+      {system.slug !== 'compatibility' && (<><span class="mx-1.5 text-[#AEB8C2]">/</span><a href={L('/collections')} class="hover:text-[#0B5FA5] hover:underline">{__('nav.all_products')}</a></>)}
+      <span class="mx-1.5 text-[#AEB8C2]">/</span>
+      <a href={L(`/${system.slug}`)} class="hover:text-[#0B5FA5] hover:underline">{sysName}</a>
+      <span class="mx-1.5 text-[#AEB8C2]">/</span>
+      <span class="font-medium text-[#1B2430] dark:text-slate-200">{areaName}</span>
     </div>
   </div>
 
-  <!-- Header -->
-  <section class="border-b border-gray-100 bg-white dark:border-slate-800 dark:bg-slate-900">
-    <div class="mx-auto max-w-7xl px-6 py-10 lg:py-14">
-      <p class="text-xs font-medium uppercase tracking-wide text-teal-600 dark:text-teal-400 mb-1">{sysName}</p>
-      <h1 class="text-2xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-3xl">{areaHeading}</h1>
-      <p class="mt-2 max-w-2xl text-sm text-muted leading-relaxed">{areaShortDesc}</p>
-      <p class="mt-3 text-xs text-muted">{allProducts.length} {__('system.products_count')} · {productTypes.length} {__('system.sub_categories')}</p>
+  <!-- Crisp Editorial Header -->
+  <section class="border-b border-[#E2E7EC] bg-white dark:border-slate-800 dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 py-10 sm:px-6 lg:px-10 2xl:px-12">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl">
+          <p class="text-xs font-semibold uppercase tracking-wide text-[#0B5FA5] dark:text-[#55A9F0]">{sysName}</p>
+          <h1 class="mt-1.5 text-2xl font-bold leading-[1.18] tracking-[-0.02em] text-[#1B2430] dark:text-white sm:text-[32px]">{areaHeading}</h1>
+          <div class="mt-2.5 h-[3px] w-10 bg-[#0B5FA5]"></div>
+          <p class="mt-3 text-base leading-relaxed text-[#4E5D6C] dark:text-slate-300">{areaShortDesc}</p>
+          <p class="mt-2 text-sm leading-relaxed text-[#4E5D6C] dark:text-slate-300">
+            {areaSeoLead}{' '}
+            <a href={L('/compatibility')} class="font-semibold text-[#0B5FA5] hover:underline dark:text-[#55A9F0]">
+              {__('cta.compatibility_guide')}
+            </a>
+          </p>
+        </div>
+        <div class="flex shrink-0 flex-wrap gap-2.5">
+          <a
+            href={L(`/collections?system=${system.slug}&area=${area.slug}`)}
+            class="inline-flex h-10 items-center gap-1.5 rounded-[4px] bg-[#1B2430] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#121820] dark:bg-[#0B5FA5] dark:hover:bg-[#084D85]"
+          >
+            <Icon name="tabler:table" class="h-4 w-4" />
+            <span>{__('hub.filter_in_table')}</span>
+          </a>
+          <a
+            href={L('/how-to-identify-part-number')}
+            class="inline-flex h-10 items-center gap-1.5 rounded-[4px] border border-[#BCC5CF] bg-white px-4 text-xs font-semibold text-[#1B2430] transition-colors hover:border-[#8A96A3] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+          >
+            {__('area.how_to_identify')}
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- SEO text -->
-  <section class="border-b border-gray-100 bg-gray-50 dark:border-slate-800 dark:bg-slate-800/30">
-    <div class="mx-auto max-w-7xl px-6 py-4">
-      <p class="text-sm text-muted leading-relaxed max-w-3xl">
-        {areaSeoLead} <a href={L('/compatibility')} class="text-teal-600 hover:underline">{__('cta.compatibility_guide')} &rarr;</a>
-      </p>
-    </div>
-  </section>
-
-  {pumpModels.length > 0 && (
-    <section class="border-b border-gray-100 bg-white dark:border-slate-800 dark:bg-slate-900">
-      <div class="mx-auto max-w-7xl px-6 py-5">
-        <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{pumpCopy[0]}</h2>
-        <p class="mt-2 text-sm text-muted">{pumpCopy[1]}</p>
-        <ul class="mt-3 grid gap-3 sm:grid-cols-2">
-          {pumpModels.map((product) => (
-            <li class="rounded-lg border border-gray-200 p-3 dark:border-slate-700">
-              <a href={L(`/products/${product.slug}`)} class="font-semibold text-teal-700 underline dark:text-teal-300">
-                {getProductName(product, locale)}
-              </a>
-              <p class="mt-1 text-sm text-gray-700 dark:text-gray-300">
-                {product.specs.filter(({ label }) => ['Voltage', 'Inlet/Outlet'].includes(label))
-                  .map(({ value }) => getSpecValue(value, locale)).join(' · ')}
-              </p>
-            </li>
-          ))}
-        </ul>
+  {area.slug === 'cooling-media' && (
+    <section class="border-b border-[#E2E7EC] bg-[#F5F7F9] py-8 dark:border-slate-800 dark:bg-[#141C25]">
+      <div class="mx-auto max-w-[1680px] px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <CoolingPadQuoteTool locale={locale} compact={true} />
+      </div>
+    </section>
+  )}
+  {area.slug === 'water-pump-power' && (
+    <section class="border-b border-[#E2E7EC] bg-[#F5F7F9] py-8 dark:border-slate-800 dark:bg-[#141C25]">
+      <div class="mx-auto max-w-[1680px] px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <WaterPumpMatchTool locale={locale} compact={true} />
+      </div>
+    </section>
+  )}
+  {area.slug === 'motors-drive' && (
+    <section class="border-b border-[#E2E7EC] bg-white py-6 dark:border-slate-800 dark:bg-[#0E141B]">
+      <div class="mx-auto max-w-[1680px] px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <CapacitorToolBanner locale={locale} />
+      </div>
+    </section>
+  )}
+  {area.slug === 'v-belts' && (
+    <section class="border-b border-[#E2E7EC] bg-[#F5F7F9] py-8 dark:border-slate-800 dark:bg-[#141C25]">
+      <div class="mx-auto max-w-[1680px] px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <VBeltLengthCheckTool locale={locale} compact={true} />
+      </div>
+    </section>
+  )}
+  {area.slug === 'pulleys' && (
+    <section class="border-b border-[#E2E7EC] bg-white py-6 dark:border-slate-800 dark:bg-[#0E141B]">
+      <div class="mx-auto max-w-[1680px] px-4 sm:px-6 lg:px-10 2xl:px-12">
+        <VBeltToolBanner locale={locale} />
       </div>
     </section>
   )}
 
-  <!-- Product Types -->
-  <section class="bg-white dark:bg-slate-900">
-    <div class="mx-auto max-w-7xl px-6 py-10 lg:py-14">
-      <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-1">{browseByType}</h2>
-      <p class="text-sm text-muted mb-6">{selectProductType}</p>
-      {productTypes.length > 0 ? (
-        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {productTypes.map((type) => (
-            <a
-              href={L(`/${system.slug}/${area.slug}/${type.slug}`)}
-              class="group flex items-start gap-3 rounded-lg border border-gray-200 bg-white p-4 transition hover:border-gray-300 hover:shadow-sm dark:border-slate-700 dark:bg-slate-800/50"
-            >
-              <Icon name={area.icon} class="h-5 w-5 text-teal-500 mt-0.5 flex-shrink-0" />
-              <div class="min-w-0">
-                <span class="text-sm font-medium text-gray-900 dark:text-white group-hover:text-teal-600">{getProductTypeName(type.slug, locale)}</span>
-                <p class="text-xs text-muted mt-0.5 line-clamp-2">{type.description}</p>
-                <p class="text-xs text-teal-600 dark:text-teal-400 mt-1">{type.productCount !== 1 ? __('area.product_count').replace('{count}', String(type.productCount)) : __('area.product_count_one').replace('{count}', String(type.productCount))}</p>
+  <!-- Product Types with Real Thumbnails -->
+  <section class="bg-[#F5F7F9] dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 py-12 sm:px-6 lg:px-10 2xl:px-12">
+      <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">{browseByType}</h2>
+      <div class="mt-2 h-[3px] w-10 bg-[#0B5FA5]"></div>
+      <p class="mt-3 text-sm text-[#4E5D6C] dark:text-slate-400">{selectProductType}</p>
+
+      {typeCards.length > 0 ? (
+        <div class={`mt-6 grid gap-5 sm:grid-cols-2 ${typeCards.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
+          {typeCards.map(({ type, name, image, count }) => (
+            <article class="flex h-full flex-col overflow-hidden rounded-[8px] border border-[#DCE2E8] bg-white shadow-[0_1px_4px_rgba(15,23,42,0.03)] transition-shadow hover:shadow-[0_6px_16px_rgba(15,23,42,0.08)] dark:border-slate-700 dark:bg-[#161E27]">
+              <a href={L(`/${system.slug}/${area.slug}/${type.slug}`)} class="flex aspect-[16/10] w-full items-center justify-center border-b border-[#E5E9EE] bg-[#F5F7F9] p-4 dark:border-slate-700 dark:bg-slate-800/70">
+                {image ? (
+                  <img src={image} alt={name} width="800" height="800" class="h-full w-full object-contain" loading="lazy" />
+                ) : (
+                  <Icon name={area.icon} class="h-9 w-9 text-[#0B5FA5]" />
+                )}
+              </a>
+              <div class="flex flex-1 flex-col p-4">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-base font-bold leading-snug text-[#1B2430] dark:text-white">
+                    <a href={L(`/${system.slug}/${area.slug}/${type.slug}`)} class="hover:text-[#0B5FA5] dark:hover:text-[#55A9F0]">
+                      {name}
+                    </a>
+                  </h3>
+                  <span class="shrink-0 rounded-[4px] bg-[#EAF2FA] px-2 py-0.5 text-xs font-semibold text-[#0B5FA5] tabular-nums dark:bg-sky-900/30 dark:text-[#55A9F0]">
+                    {pluralProducts(count)}
+                  </span>
+                </div>
+                <p class="mt-2 text-sm leading-relaxed text-[#4E5D6C] line-clamp-2 dark:text-slate-300">{type.description}</p>
+                <div class="mt-auto grid gap-2 pt-4">
+                  <a
+                    href={L(`/${system.slug}/${area.slug}/${type.slug}`)}
+                    class="inline-flex h-8 w-full items-center justify-center gap-1 rounded-[4px] border border-[#0B5FA5] bg-white px-3 text-xs font-semibold text-[#0B5FA5] transition-colors hover:bg-[#EAF2FA] dark:bg-transparent dark:text-[#55A9F0]"
+                  >
+                    <span>{__('hub.explore_type')}</span>
+                    <Icon name={forwardArrow} class="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={L(`/collections?system=${system.slug}&area=${area.slug}&type=${type.slug}`)}
+                    class="inline-flex h-8 w-full items-center justify-center gap-1 rounded-[4px] bg-[#1B2430] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#121820] dark:bg-[#0B5FA5] dark:hover:bg-[#084D85]"
+                  >
+                    <Icon name="tabler:table" class="h-3.5 w-3.5" />
+                    <span>{__('hub.filter_in_table')}</span>
+                  </a>
+                </div>
               </div>
-            </a>
+            </article>
           ))}
         </div>
       ) : (
-        <p class="text-sm text-muted py-8 text-center">{__('area.no_product_types')} <a href={L('/inquiry')} class="text-teal-600 hover:underline">{__('area.submit_inquiry')}</a>.</p>
+        <p class="mt-6 text-sm text-[#4E5D6C] py-8 text-center">{__('area.no_product_types')} <a href={L('/inquiry')} class="font-semibold text-[#0B5FA5] hover:underline">{__('area.submit_inquiry')}</a>.</p>
       )}
     </div>
   </section>
 
-  {/* All Products */}
+  <!-- Flat dark-header Specification Comparison Table -->
+  {allProducts.length >= 2 && (
+    <section class="border-t border-[#E2E7EC] bg-white dark:border-slate-800 dark:bg-[#0E141B]">
+      <div class="mx-auto max-w-[1680px] px-4 py-12 sm:px-6 lg:px-10 2xl:px-12">
+        <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">{__('hub.compare_table_title')}</h2>
+        <div class="mt-2 h-[3px] w-10 bg-[#0B5FA5]"></div>
+        <p class="mt-3 text-sm text-[#4E5D6C] dark:text-slate-400">{__('hub.compare_table_desc')}</p>
+
+        <div class="mt-6 overflow-x-auto border border-[#DCE2E8] bg-white dark:border-slate-700 dark:bg-[#161E27]" tabindex="0" role="region" aria-label={__('hub.compare_table_title')}>
+          <table class="w-full min-w-[700px] text-sm">
+            <thead>
+              <tr class="bg-[#1B2430] text-white">
+                <th scope="col" class="px-4 py-3 text-start text-xs font-semibold uppercase tracking-wide">{__('hub.col_part')}</th>
+                <th scope="col" class="px-4 py-3 text-start text-xs font-semibold uppercase tracking-wide">{__('hub.col_key_specs')}</th>
+                <th scope="col" class="px-4 py-3 text-start text-xs font-semibold uppercase tracking-wide">{__('catalog.moq_short')}</th>
+                <th scope="col" class="px-4 py-3 text-end text-xs font-semibold uppercase tracking-wide">{__('catalog.col_action')}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E2E7EC] dark:divide-slate-700">
+              {allProducts.map((p) => {
+                const name = getProductName(p, locale);
+                return (
+                  <tr class="transition-colors hover:bg-[#F5F9FD] dark:hover:bg-slate-800/60">
+                    <td class="px-4 py-3">
+                      <a href={L(`/products/${p.slug}`)} class="font-bold text-[#1B2430] hover:text-[#0B5FA5] dark:text-white dark:hover:text-[#55A9F0]">
+                        {name}
+                      </a>
+                      <div class="mt-0.5 text-xs text-[#6B7785] tabular-nums" dir="ltr">{p.slug}</div>
+                    </td>
+                    <td class="px-4 py-3 text-sm text-[#3F4D5A] dark:text-slate-300">
+                      <div class="flex flex-wrap gap-x-4 gap-y-1">
+                        {p.specs.slice(0, 3).map((s) => (
+                          <span class="tabular-nums">
+                            <span class="text-[#6B7785]">{getSpecLabel(s.label, locale)}:</span>{' '}
+                            <span class="font-medium text-[#1B2430] dark:text-slate-200">{getSpecValue(s.value, locale)}</span>
+                          </span>
+                        ))}
+                      </div>
+                    </td>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm font-semibold text-[#1B2430] tabular-nums dark:text-slate-200">{p.moq}</td>
+                    <td class="px-4 py-3 text-end whitespace-nowrap">
+                      <a href={L(`/products/${p.slug}`)} class="inline-flex items-center gap-1 text-xs font-semibold text-[#0B5FA5] hover:underline dark:text-[#55A9F0]">
+                        {__('catalog.view_product_page')} <Icon name={forwardArrow} class="h-3.5 w-3.5" />
+                      </a>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- All Products Cards -->
   {allProducts.length > 0 && (
-    <section class="border-t border-gray-100 bg-gray-50 dark:border-slate-700 dark:bg-slate-800/30">
-      <div class="mx-auto max-w-7xl px-6 py-10 lg:py-14">
-        <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-1">{__('system.all_products_title').replace('{name}', areaName)}</h2>
-        <p class="text-sm text-muted mb-6">{allProducts.length} {__('system.compatible_parts')}{allProducts.length !== 1 ? 's' : ''}. {__('system.click_for_specs')}</p>
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <section class="border-t border-[#E2E7EC] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+      <div class="mx-auto max-w-[1680px] px-4 py-12 sm:px-6 lg:px-10 2xl:px-12">
+        <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">{__('system.all_products_title').replace('{name}', areaName)}</h2>
+        <div class="mt-2 h-[3px] w-10 bg-[#0B5FA5]"></div>
+        <p class="mt-3 text-sm text-[#4E5D6C] mb-6 dark:text-slate-400">{pluralProducts(allProducts.length)} — {__('system.click_for_specs')}</p>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {allProducts.map((product) => (<ProductCard product={product} locale={locale} />))}
         </div>
       </div>
     </section>
   )}
 
-  {/* Related Areas */}
-  {relatedAreas.length > 0 && (
-    <section class="border-t border-gray-100 bg-white dark:border-slate-800 dark:bg-slate-900">
-      <div class="mx-auto max-w-7xl px-6 py-10 lg:py-14">
-        <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">{__('system.related_categories').replace('{name}', sysName)}</h2>
-        <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-          {relatedAreas.map((ra) => (
-            <a href={L(`/${system.slug}/${ra.slug}`)} class="flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm font-medium text-gray-700 hover:border-teal-300 hover:text-teal-600 transition dark:border-slate-700 dark:bg-slate-800/50 dark:text-gray-300">
-              <Icon name={ra.icon} class="h-4 w-4 text-teal-500 flex-shrink-0" />
-              <span class="truncate">{getAreaName(ra.slug, locale)}</span>
-            </a>
+  <!-- Concise Area FAQs + FAQPage JSON-LD -->
+  {areaFaqs.length > 0 && (
+    <section class="border-t border-[#E2E7EC] bg-white dark:border-slate-800 dark:bg-[#0E141B]">
+      <div class="mx-auto max-w-[1680px] px-4 py-10 sm:px-6 lg:px-10 2xl:px-12">
+        <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">{__('hub.faq_title')}</h2>
+        <div class="mt-2 h-[3px] w-10 bg-[#0B5FA5]"></div>
+        <div class="mt-5 grid gap-x-10 lg:grid-cols-2">
+          {areaFaqs.map((faq) => (
+            <details class="group border-b border-[#DCE2E8] dark:border-slate-700">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-semibold text-[#1B2430] hover:text-[#0B5FA5] dark:text-white dark:hover:text-[#55A9F0]">
+                <span>{faq.question}</span>
+                <Icon name="tabler:chevron-down" class="h-4 w-4 shrink-0 text-[#0B5FA5] transition-transform group-open:rotate-180" />
+              </summary>
+              <p class="pb-4 pe-8 text-sm leading-relaxed text-[#4E5D6C] dark:text-slate-300">{faq.answer}</p>
+            </details>
           ))}
         </div>
       </div>
     </section>
   )}
 
-  <!-- CTA -->
-  <section class="bg-slate-950 text-white">
-    <div class="mx-auto max-w-3xl px-6 py-12 text-center lg:py-16">
-      <h2 class="text-xl font-semibold">{__('area.cant_find')}</h2>
-      <p class="mt-3 text-sm text-gray-400 max-w-xl mx-auto">{__('area.send_measurements')}</p>
-      <div class="mt-6 flex flex-col items-center gap-2.5 sm:flex-row sm:justify-center">
-        <a href={L('/inquiry')} class="rounded-lg bg-teal-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-500">{__('cta.request_quote')}</a>
-        <a href={L('/how-to-identify-part-number')} class="rounded-lg border border-white/15 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/5">{__('area.how_to_identify')}</a>
+  <!-- Related Areas (smoothly hands off to Footer #1B2430 conversion strip) -->
+  {relatedAreas.length > 0 && (
+    <section class="border-t border-[#E2E7EC] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+      <div class="mx-auto max-w-[1680px] px-4 py-10 sm:px-6 lg:px-10 2xl:px-12">
+        <h2 class="text-lg font-bold text-[#1B2430] dark:text-white mb-4">{__('system.related_categories').replace('{name}', sysName)}</h2>
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {relatedAreas.map((ra) => (
+            <a href={L(`/${system.slug}/${ra.slug}`)} class="flex items-center justify-between gap-2 rounded-[4px] border border-[#DCE2E8] bg-white px-4 py-3.5 text-sm font-semibold text-[#1B2430] transition-colors hover:bg-[#ECEFF3] dark:border-slate-700 dark:bg-[#161E27] dark:text-slate-200 dark:hover:bg-slate-800">
+              <span class="flex items-center gap-2 min-w-0">
+                <Icon name={ra.icon} class="h-4 w-4 shrink-0 text-[#0B5FA5] dark:text-[#55A9F0]" />
+                <span class="leading-snug">{getAreaName(ra.slug, locale)}</span>
+              </span>
+              <Icon name={forwardChevron} class="h-4 w-4 shrink-0 text-[#0B5FA5]" />
+            </a>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 </Layout>

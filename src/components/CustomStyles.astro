@@ -1,110 +1,101 @@
 ---
 import '@fontsource-variable/inter';
-import '@fontsource-variable/space-grotesk';
 ---
 
 <style is:inline>
   :root {
-    /* Typography */
+    /* Typography — neutral industrial sans */
     --aw-font-sans: 'Inter Variable';
     --aw-font-serif: 'Inter Variable';
-    --aw-font-heading: 'Space Grotesk Variable';
+    --aw-font-heading: 'Inter Variable';
     --aw-font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'Roboto Mono', monospace;
 
-    /* Brand Colors — Industrial Cooling Palette */
-    --aw-color-primary: rgb(13 148 136);       /* teal-600 — cooling, water */
-    --aw-color-secondary: rgb(15 118 110);      /* teal-700 — depth */
-    --aw-color-accent: rgb(245 158 11);         /* amber-500 — industrial warning, CTA */
+    /* Brand Colors — Traditional HVAC / Cooling Industrial Blue */
+    --aw-color-primary: rgb(11 95 165);       /* #0B5FA5 — HVAC industrial blue */
+    --aw-color-secondary: rgb(8 77 133);      /* #084D85 — hover / deep steel blue */
+    --aw-color-accent: rgb(27 36 48);         /* #1B2430 — unified industrial charcoal */
 
     /* Text */
-    --aw-color-text-heading: rgb(9 14 16);
-    --aw-color-text-default: rgb(15 23 26);
-    --aw-color-text-muted: rgb(15 23 26 / 55%);
+    --aw-color-text-heading: rgb(27 36 48);
+    --aw-color-text-default: rgb(31 41 51);
+    --aw-color-text-muted: rgb(78 93 108);
 
     /* Backgrounds */
-    --aw-color-bg-page: rgb(248 250 252);
+    --aw-color-bg-page: rgb(244 246 248);
 
     /* Dark theme background */
-    --aw-color-bg-page-dark: rgb(7 12 16);
+    --aw-color-bg-page-dark: rgb(14 20 27);
 
     /* Industrial dark */
-    --aw-color-industrial: rgb(15 23 32);       /* slate-900-ish */
-    --aw-color-industrial-light: rgb(30 41 59);  /* slate-800 */
+    --aw-color-industrial: rgb(31 41 51);
+    --aw-color-industrial-light: rgb(46 58 70);
 
-    /* Selection */
     ::selection {
-      background-color: rgb(13 148 136 / 25%);
-      color: rgb(9 14 16);
+      background-color: rgb(11 95 165 / 20%);
+      color: rgb(27 36 48);
     }
   }
 
   .dark {
-    /* Typography */
     --aw-font-sans: 'Inter Variable';
     --aw-font-serif: 'Inter Variable';
-    --aw-font-heading: 'Space Grotesk Variable';
+    --aw-font-heading: 'Inter Variable';
 
-    /* Brand Colors — slightly brighter for dark mode */
-    --aw-color-primary: rgb(45 212 191);        /* teal-400 */
-    --aw-color-secondary: rgb(20 184 166);      /* teal-500 */
-    --aw-color-accent: rgb(251 191 36);         /* amber-400 */
+    --aw-color-primary: rgb(74 159 232);      /* #4A9FE8 */
+    --aw-color-secondary: rgb(43 130 209);    /* #2B82D1 */
+    --aw-color-accent: rgb(226 232 240);
 
-    /* Text */
-    --aw-color-text-heading: rgb(240 247 246);
-    --aw-color-text-default: rgb(226 232 234);
-    --aw-color-text-muted: rgb(226 232 234 / 55%);
+    --aw-color-text-heading: rgb(241 245 249);
+    --aw-color-text-default: rgb(226 232 240);
+    --aw-color-text-muted: rgb(148 163 184);
 
-    /* Background */
-    --aw-color-bg-page: rgb(7 12 16);
+    --aw-color-bg-page: rgb(14 20 27);
 
-    /* Selection */
     ::selection {
-      background-color: rgb(45 212 191 / 25%);
-      color: rgb(240 247 246);
+      background-color: rgb(74 159 232 / 25%);
+      color: rgb(241 245 249);
     }
   }
 
-  /* Smooth scrolling */
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Custom scrollbar — industrial */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: rgb(15 23 32);
+    background: rgb(241 245 249);
   }
   ::-webkit-scrollbar-thumb {
-    background: rgb(13 148 136 / 50%);
+    background: rgb(148 163 184);
     border-radius: 0;
     border: none;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgb(13 148 136 / 80%);
+    background: rgb(11 95 165);
+  }
+  .dark ::-webkit-scrollbar-track {
+    background: rgb(14 20 27);
   }
   .dark ::-webkit-scrollbar-thumb {
-    background: rgb(45 212 191 / 35%);
+    background: rgb(74 159 232 / 40%);
   }
 
-  /* Refined focus rings */
   *:focus-visible {
-    outline: 2px solid rgb(13 148 136 / 60%);
+    outline: 2px solid rgb(11 95 165);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
 
-  /* Heading font application */
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--aw-font-heading);
     letter-spacing: -0.02em;
   }
 
-  /* Mobile is a product-finding surface, not a presentation canvas. */
   @media (max-width: 639px) {
     :root,
     .dark {
@@ -138,122 +129,150 @@ import '@fontsource-variable/space-grotesk';
     font-family: Tahoma, Arial, sans-serif !important;
     letter-spacing: 0 !important;
   }
+
+  /* Persistent in-list state for industrial inquiry buttons */
+  .add-to-basket-btn[data-in-list='true'] {
+    background-color: #eaf2fa !important;
+    color: #0b5fa5 !important;
+    border: 1px solid #0b5fa5 !important;
+  }
+  .dark .add-to-basket-btn[data-in-list='true'] {
+    background-color: rgb(11 95 165 / 22%) !important;
+    color: #7cc0f5 !important;
+    border: 1px solid #4a9fe8 !important;
+  }
 </style>
 
 <script>
-  // ── Scroll Reveal: IntersectionObserver ──
-  (function() {
-    const revealEls = document.querySelectorAll('[data-reveal]');
-    if (revealEls.length === 0) return;
+  // ── Persistent, locale-aware inquiry basket delegation (igus-style calm toggle) ──
+  const STORAGE_KEY = 'coolerparts_inquiry_basket';
 
-    if (!('IntersectionObserver' in window)) {
-      revealEls.forEach(el => el.classList.add('revealed'));
-      return;
+  type BasketItem = {
+    slug: string;
+    name: string;
+    category: string;
+    typeSlug: string;
+    moq: string;
+    priceRange: string;
+    image: string;
+    addedAt?: number;
+  };
+
+  function getBasket(): BasketItem[] {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function saveBasket(items: BasketItem[]) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      window.dispatchEvent(new CustomEvent('inquiry-basket:update', { detail: items }));
+    } catch {
+      /* Storage may be disabled */
+    }
+  }
+
+  function getProductData(btn: HTMLElement): BasketItem {
+    return {
+      slug: btn.dataset.productSlug || '',
+      name: btn.dataset.productName || '',
+      category: btn.dataset.productCategory || '',
+      typeSlug: btn.dataset.productTypeSlug || '',
+      moq: btn.dataset.productMoq || '',
+      priceRange: btn.dataset.productPrice || '',
+      image: btn.dataset.productImage || '',
+    };
+  }
+
+  function setBtnIconAndLabel(btn: HTMLElement, inList: boolean) {
+    const labelAdd = btn.dataset.labelAdd || '';
+    const labelInList = btn.dataset.labelInList || '';
+    const labelSpan = btn.querySelector<HTMLElement>('[data-basket-label]');
+    const plusSvg = btn.querySelector<SVGElement>('[data-icon-plus]');
+    const checkSvg = btn.querySelector<SVGElement>('[data-icon-check]');
+
+    btn.dataset.inList = String(inList);
+    btn.setAttribute('aria-pressed', String(inList));
+
+    if (plusSvg && checkSvg) {
+      plusSvg.classList.toggle('hidden', inList);
+      checkSvg.classList.toggle('hidden', !inList);
     }
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      rootMargin: '0px 0px -8% 0px',
-      threshold: 0.08,
+    if (labelSpan) {
+      if (inList && labelInList) labelSpan.textContent = labelInList;
+      else if (!inList && labelAdd) labelSpan.textContent = labelAdd;
+    } else if (!plusSvg && !checkSvg) {
+      // Fallback for legacy pages that only have plain text
+      if (!btn.dataset.origLabel) btn.dataset.origLabel = btn.textContent?.trim() || '';
+      btn.textContent = inList ? labelInList || '✓' : labelAdd || btn.dataset.origLabel;
+    }
+  }
+
+  function syncBasketButtons() {
+    const slugSet = new Set(getBasket().map((item) => item.slug));
+    document.querySelectorAll<HTMLElement>('.add-to-basket-btn').forEach((btn) => {
+      const slug = btn.dataset.productSlug || '';
+      if (!slug) return;
+      setBtnIconAndLabel(btn, slugSet.has(slug));
     });
+  }
 
-    revealEls.forEach(el => observer.observe(el));
-  })();
+  const win = window as unknown as {
+    __basketDelegationReady?: boolean;
+    __cpAddBulkToBasket?: (items: BasketItem[]) => number;
+    __cpSyncBasketButtons?: () => void;
+  };
 
-  // Re-run on Astro page transitions
-  document.addEventListener('astro:page-load', () => {
-    const revealEls = document.querySelectorAll('[data-reveal]:not(.revealed)');
-    if (revealEls.length === 0) return;
-    if (!('IntersectionObserver' in window)) {
-      revealEls.forEach(el => el.classList.add('revealed'));
-      return;
+  win.__cpSyncBasketButtons = syncBasketButtons;
+  win.__cpAddBulkToBasket = (newItems: BasketItem[]) => {
+    const items = getBasket();
+    const existing = new Set(items.map((i) => i.slug));
+    let added = 0;
+    for (const item of newItems) {
+      if (!item.slug || existing.has(item.slug)) continue;
+      items.push({ ...item, addedAt: Date.now() });
+      existing.add(item.slug);
+      added++;
     }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('revealed');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {
-      rootMargin: '0px 0px -8% 0px',
-      threshold: 0.08,
-    });
-    revealEls.forEach(el => observer.observe(el));
-  });
+    if (added > 0) saveBasket(items);
+    return added;
+  };
 
-  // ── Add-to-basket delegation (global for ProductCard) ──
-  (function() {
-    const STORAGE_KEY = 'coolerparts_inquiry_basket';
+  if (!win.__basketDelegationReady) {
+    win.__basketDelegationReady = true;
 
-    function getBasket() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch { return []; }
-    }
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const btn = target.closest('.add-to-basket-btn') as HTMLElement | null;
+      if (!btn) return;
 
-    function saveBasket(items: any[]) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-        window.dispatchEvent(new CustomEvent('inquiry-basket:update', { detail: items }));
-      } catch { /* Storage may be disabled. */ }
-    }
+      e.preventDefault();
+      const data = getProductData(btn);
+      if (!data.slug) return;
 
-    function addToBasket(item: Record<string, string>) {
       const items = getBasket();
-      if (items.some(function(i: any) { return i.slug === item.slug; })) return false;
-      items.push(Object.assign({}, item, { addedAt: Date.now() }));
+      const idx = items.findIndex((i) => i.slug === data.slug);
+      if (idx >= 0) {
+        items.splice(idx, 1);
+      } else {
+        items.push({ ...data, addedAt: Date.now() });
+      }
       saveBasket(items);
-      return true;
-    }
+    });
 
-    function getProductData(btn: HTMLElement) {
-      return {
-        slug: btn.dataset.productSlug || '',
-        name: btn.dataset.productName || '',
-        category: btn.dataset.productCategory || '',
-        typeSlug: btn.dataset.productTypeSlug || '',
-        moq: btn.dataset.productMoq || '',
-        priceRange: btn.dataset.productPrice || '',
-        image: btn.dataset.productImage || '',
-      };
-    }
+    window.addEventListener('inquiry-basket:update', syncBasketButtons);
+    document.addEventListener('astro:page-load', syncBasketButtons);
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) syncBasketButtons();
+    });
+  }
 
-    if (!(window as any).__basketDelegationReady) {
-      (window as any).__basketDelegationReady = true;
-
-      document.addEventListener('click', function(e) {
-        const target = e.target;
-        if (!(target instanceof Element)) return;
-        const btn = target.closest('.add-to-basket-btn') as HTMLElement | null;
-        if (!btn) return;
-
-        e.preventDefault();
-        const added = addToBasket(getProductData(btn));
-        const original = btn.innerHTML;
-        const originalBg = btn.style.backgroundColor;
-
-        const checkSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
-
-        if (added) {
-          btn.innerHTML = checkSvg + ' Added';
-          btn.style.backgroundColor = 'rgb(13 148 136)';
-        } else {
-          btn.innerHTML = checkSvg + ' In list';
-        }
-
-        setTimeout(function() {
-          btn.innerHTML = original;
-          btn.style.backgroundColor = originalBg;
-        }, 1500);
-      });
-    }
-  })();
+  syncBasketButtons();
 </script>

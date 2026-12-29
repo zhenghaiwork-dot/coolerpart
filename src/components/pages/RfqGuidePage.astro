@@ -1,6 +1,7 @@
 ---
 import Layout from '~/layouts/InquiryLayout.astro';
 import { Icon } from 'astro-icon/components';
+import StructuredData from '~/components/common/StructuredData.astro';
 import { useTranslations, defaultLang, localeLink } from '~/i18n/utils';
 
 export interface Props {
@@ -13,137 +14,161 @@ const L = (path: string) => localeLink(path, locale);
 ---
 
 <Layout metadata={{ title: __('rfq_guide.title'), description: __('rfq_guide.desc'), ignoreTitleTemplate: true }} locale={locale}>
-  <section class="bg-slate-950 text-white">
-    <div class="mx-auto max-w-3xl px-6 py-14 lg:py-18 text-center">
-      <p class="text-sm font-medium text-teal-400">{__('rfq_guide.subtitle')}</p>
-      <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl" style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.03em;">
-        {__('rfq_guide.heading')}
-      </h1>
-      <p class="mt-4 text-lg text-gray-400 leading-relaxed max-w-xl mx-auto">
-        {__('rfq_guide.desc')}
-      </p>
+  <StructuredData
+    type="BreadcrumbList"
+    items={[
+      { name: __('breadcrumb.home'), url: L('/') },
+      { name: __('rfq_guide.heading'), url: L('/rfq-guide') },
+    ]}
+  />
+  <div class="border-b border-[#DCE2E8] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 py-2.5 text-xs text-[#4E5D6C] sm:px-6 lg:px-10 2xl:px-12">
+      <a href={L('/')} class="hover:text-[#0B5FA5] hover:underline">{__('breadcrumb.home')}</a>
+      <span class="mx-1.5 text-[#AEB8C2]">/</span>
+      <span class="font-medium text-[#1B2430] dark:text-slate-200">{__('rfq_guide.heading')}</span>
     </div>
-  </section>
+  </div>
 
-  <section class="bg-white dark:bg-slate-900">
-    <div class="mx-auto max-w-3xl px-6 py-12 lg:py-16">
-      <div class="mb-10">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-teal-600 text-sm font-bold text-white">1</span>
-          <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{__('rfq_guide.section1_title')}</h2>
-        </div>
-        <div class="ml-11 space-y-3 text-sm text-muted">
-          <p>{__('rfq_guide.section1_text')}</p>
-          <div class="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-slate-700 dark:bg-slate-800/50">
-            <p class="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">{__('rfq_guide.good_example')}</p>
-            <p class="text-xs text-muted italic">{__('rfq_guide.example1')}</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="mb-10">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-teal-600 text-sm font-bold text-white">2</span>
-          <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{__('rfq_guide.section2_title')}</h2>
-        </div>
-        <div class="ml-11 space-y-3 text-sm text-muted">
-          <p>{__('rfq_guide.section2_text')}</p>
-          <div class="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-slate-700 dark:bg-slate-800/50">
-            <p class="text-xs font-medium text-gray-700 dark:text-gray-300 mb-2">{__('rfq_guide.good_example')}</p>
-            <p class="text-xs text-muted italic">{__('rfq_guide.example2')}</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="mb-10">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-teal-600 text-sm font-bold text-white">3</span>
-          <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{__('rfq_guide.section3_title')}</h2>
-        </div>
-        <div class="ml-11 space-y-3 text-sm text-muted">
-          <p>{__('rfq_guide.section3_text')}</p>
-          <div class="grid gap-2 sm:grid-cols-2">
-            <div class="rounded-lg border border-gray-200 p-3 dark:border-slate-700"><span class="text-xs font-medium text-gray-700 dark:text-gray-300">{__('rfq_guide.for_pumps')}</span><p class="text-xs text-muted mt-0.5">{__('rfq_guide.for_pumps_desc')}</p></div>
-            <div class="rounded-lg border border-gray-200 p-3 dark:border-slate-700"><span class="text-xs font-medium text-gray-700 dark:text-gray-300">{__('rfq_guide.for_motors')}</span><p class="text-xs text-muted mt-0.5">{__('rfq_guide.for_motors_desc')}</p></div>
-            <div class="rounded-lg border border-gray-200 p-3 dark:border-slate-700"><span class="text-xs font-medium text-gray-700 dark:text-gray-300">{__('rfq_guide.for_pads')}</span><p class="text-xs text-muted mt-0.5">{__('rfq_guide.for_pads_desc')}</p></div>
-            <div class="rounded-lg border border-gray-200 p-3 dark:border-slate-700"><span class="text-xs font-medium text-gray-700 dark:text-gray-300">{__('rfq_guide.for_valves')}</span><p class="text-xs text-muted mt-0.5">{__('rfq_guide.for_valves_desc')}</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mb-10">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-teal-600 text-sm font-bold text-white">4</span>
-          <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{__('rfq_guide.section4_title')}</h2>
-        </div>
-        <div class="ml-11 space-y-3 text-sm text-muted">
-          <p>{__('rfq_guide.section4_text')}</p>
-          <div class="rounded-lg border border-amber-200 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-900/10">
-            <p class="text-xs text-amber-800 dark:text-amber-300"><strong>{__('rfq_guide.critical_warning')}</strong></p>
-          </div>
-          <ul class="space-y-1">
-            <li>&bull; {__('rfq_guide.voltage_freq')}</li>
-            <li>&bull; {__('rfq_guide.power')}</li>
-            <li>&bull; {__('rfq_guide.rpm')}</li>
-            <li>&bull; {__('rfq_guide.capacitor')}</li>
-            <li>&bull; {__('rfq_guide.ip_rating')}</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="mb-10">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-teal-600 text-sm font-bold text-white">5</span>
-          <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{__('rfq_guide.section5_title')}</h2>
-        </div>
-        <div class="ml-11 space-y-3 text-sm text-muted">
-          <p>{__('rfq_guide.section5_text')}</p>
-          <ul class="space-y-1">
-            <li>&bull; {__('rfq_guide.photo_front')}</li>
-            <li>&bull; {__('rfq_guide.photo_closeup')}</li>
-            <li>&bull; {__('rfq_guide.photo_labels')}</li>
-            <li>&bull; {__('rfq_guide.photo_scale')}</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="mb-10">
-        <div class="flex items-center gap-3 mb-4">
-          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-teal-600 text-sm font-bold text-white">6</span>
-          <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{__('rfq_guide.section6_title')}</h2>
-        </div>
-        <div class="ml-11 space-y-3 text-sm text-muted">
-          <p>{__('rfq_guide.section6_text')}</p>
-          <ul class="space-y-1">
-            <li>&bull; {__('rfq_guide.shipping_dest')}</li>
-            <li>&bull; {__('rfq_guide.shipping_incoterms')}</li>
-            <li>&bull; {__('rfq_guide.shipping_packaging')}</li>
-            <li>&bull; {__('rfq_guide.shipping_deadline')}</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="rounded-2xl border border-teal-200 bg-teal-50/50 p-6 dark:border-teal-800 dark:bg-teal-900/10">
-        <h3 class="text-base font-semibold text-teal-800 dark:text-teal-300 flex items-center gap-2">
-          <Icon name="tabler:clock" class="h-5 w-5"/> {__('rfq_guide.next_title')}
-        </h3>
-        <div class="mt-4 grid gap-3 sm:grid-cols-3 text-sm">
-          <div><span class="font-medium text-gray-900 dark:text-white">{__('rfq_guide.next_step1')}</span><p class="text-xs text-muted mt-1">{__('rfq_guide.next_step1_desc')}</p></div>
-          <div><span class="font-medium text-gray-900 dark:text-white">{__('rfq_guide.next_step2')}</span><p class="text-xs text-muted mt-1">{__('rfq_guide.next_step2_desc')}</p></div>
-          <div><span class="font-medium text-gray-900 dark:text-white">{__('rfq_guide.next_step3')}</span><p class="text-xs text-muted mt-1">{__('rfq_guide.next_step3_desc')}</p></div>
-        </div>
+  <section class="border-b border-[#E2E7EC] bg-white dark:border-slate-800 dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 py-10 sm:px-6 lg:px-10 2xl:px-12">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-wide text-[#0B5FA5] dark:text-[#55A9F0]">{__('rfq_guide.subtitle')}</p>
+        <h1 class="mt-1.5 text-2xl font-bold leading-[1.18] tracking-[-0.02em] text-[#1B2430] dark:text-white sm:text-[32px]">
+          {__('rfq_guide.heading')}
+        </h1>
+        <div class="mt-2.5 h-[3px] w-10 bg-[#0B5FA5]"></div>
+        <p class="mt-3 text-base text-[#4E5D6C] leading-relaxed max-w-2xl dark:text-slate-300">
+          {__('rfq_guide.desc')}
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="bg-slate-950 text-white">
-    <div class="mx-auto max-w-3xl px-6 py-14 text-center lg:py-18">
-      <h2 class="text-2xl font-semibold tracking-tight" style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.02em;">{__('rfq_guide.cta_title')}</h2>
-      <p class="mt-4 text-base text-gray-400 max-w-xl mx-auto leading-relaxed">{__('rfq_guide.cta_desc')}</p>
-      <div class="mt-8">
-        <a href={L('/inquiry')} class="inline-flex items-center gap-2 rounded-lg bg-teal-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-teal-500">
-          <Icon name="tabler:mail" class="h-4 w-4"/> {__('rfq_guide.submit_cta')}
-        </a>
+  <section class="bg-[#F5F7F9] dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 py-12 sm:px-6 lg:px-10 2xl:px-12">
+      <div class="max-w-3xl space-y-10">
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] bg-[#1B2430] text-xs font-bold text-white">1</span>
+            <h2 class="text-lg font-bold text-[#1B2430] dark:text-white">{__('rfq_guide.section1_title')}</h2>
+          </div>
+          <div class="ms-10 space-y-3 text-sm text-[#4E5D6C] dark:text-slate-300">
+            <p class="leading-relaxed">{__('rfq_guide.section1_text')}</p>
+            <div class="rounded-[8px] border border-[#DCE2E8] bg-white p-4 dark:border-slate-700 dark:bg-[#161E27]">
+              <p class="text-sm font-semibold text-[#1B2430] dark:text-slate-200 mb-1.5">{__('rfq_guide.good_example')}</p>
+              <p class="text-sm text-[#4E5D6C] dark:text-slate-300 italic">{__('rfq_guide.example1')}</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] bg-[#1B2430] text-xs font-bold text-white">2</span>
+            <h2 class="text-lg font-bold text-[#1B2430] dark:text-white">{__('rfq_guide.section2_title')}</h2>
+          </div>
+          <div class="ms-10 space-y-3 text-sm text-[#4E5D6C] dark:text-slate-300">
+            <p class="leading-relaxed">{__('rfq_guide.section2_text')}</p>
+            <div class="rounded-[8px] border border-[#DCE2E8] bg-white p-4 dark:border-slate-700 dark:bg-[#161E27]">
+              <p class="text-sm font-semibold text-[#1B2430] dark:text-slate-200 mb-1.5">{__('rfq_guide.good_example')}</p>
+              <p class="text-sm text-[#4E5D6C] dark:text-slate-300 italic">{__('rfq_guide.example2')}</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] bg-[#1B2430] text-xs font-bold text-white">3</span>
+            <h2 class="text-lg font-bold text-[#1B2430] dark:text-white">{__('rfq_guide.section3_title')}</h2>
+          </div>
+          <div class="ms-10 space-y-3 text-sm text-[#4E5D6C] dark:text-slate-300">
+            <p class="leading-relaxed">{__('rfq_guide.section3_text')}</p>
+            <div class="grid gap-3 sm:grid-cols-2">
+              <div class="rounded-[8px] border border-[#DCE2E8] bg-white p-3.5 dark:border-slate-700 dark:bg-[#161E27]"><span class="text-xs font-bold text-[#1B2430] dark:text-slate-200">{__('rfq_guide.for_pumps')}</span><p class="text-sm text-[#4E5D6C] dark:text-slate-400 mt-0.5">{__('rfq_guide.for_pumps_desc')}</p></div>
+              <div class="rounded-[8px] border border-[#DCE2E8] bg-white p-3.5 dark:border-slate-700 dark:bg-[#161E27]"><span class="text-xs font-bold text-[#1B2430] dark:text-slate-200">{__('rfq_guide.for_motors')}</span><p class="text-sm text-[#4E5D6C] dark:text-slate-400 mt-0.5">{__('rfq_guide.for_motors_desc')}</p></div>
+              <div class="rounded-[8px] border border-[#DCE2E8] bg-white p-3.5 dark:border-slate-700 dark:bg-[#161E27]"><span class="text-xs font-bold text-[#1B2430] dark:text-slate-200">{__('rfq_guide.for_pads')}</span><p class="text-sm text-[#4E5D6C] dark:text-slate-400 mt-0.5">{__('rfq_guide.for_pads_desc')}</p></div>
+              <div class="rounded-[8px] border border-[#DCE2E8] bg-white p-3.5 dark:border-slate-700 dark:bg-[#161E27]"><span class="text-xs font-bold text-[#1B2430] dark:text-slate-200">{__('rfq_guide.for_valves')}</span><p class="text-sm text-[#4E5D6C] dark:text-slate-400 mt-0.5">{__('rfq_guide.for_valves_desc')}</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] bg-[#1B2430] text-xs font-bold text-white">4</span>
+            <h2 class="text-lg font-bold text-[#1B2430] dark:text-white">{__('rfq_guide.section4_title')}</h2>
+          </div>
+          <div class="ms-10 space-y-3 text-sm text-[#4E5D6C] dark:text-slate-300">
+            <p class="leading-relaxed">{__('rfq_guide.section4_text')}</p>
+            <div class="rounded-[8px] border border-amber-200 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-900/15">
+              <p class="text-sm text-amber-900 dark:text-amber-300"><strong>{__('rfq_guide.critical_warning')}</strong></p>
+            </div>
+            <ul class="space-y-1">
+              <li>&bull; {__('rfq_guide.voltage_freq')}</li>
+              <li>&bull; {__('rfq_guide.power')}</li>
+              <li>&bull; {__('rfq_guide.rpm')}</li>
+              <li>&bull; {__('rfq_guide.capacitor')}</li>
+              <li>&bull; {__('rfq_guide.ip_rating')}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] bg-[#1B2430] text-xs font-bold text-white">5</span>
+            <h2 class="text-lg font-bold text-[#1B2430] dark:text-white">{__('rfq_guide.section5_title')}</h2>
+          </div>
+          <div class="ms-10 space-y-3 text-sm text-[#4E5D6C] dark:text-slate-300">
+            <p class="leading-relaxed">{__('rfq_guide.section5_text')}</p>
+            <ul class="space-y-1">
+              <li>&bull; {__('rfq_guide.photo_front')}</li>
+              <li>&bull; {__('rfq_guide.photo_closeup')}</li>
+              <li>&bull; {__('rfq_guide.photo_labels')}</li>
+              <li>&bull; {__('rfq_guide.photo_scale')}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] bg-[#1B2430] text-xs font-bold text-white">6</span>
+            <h2 class="text-lg font-bold text-[#1B2430] dark:text-white">{__('rfq_guide.section6_title')}</h2>
+          </div>
+          <div class="ms-10 space-y-3 text-sm text-[#4E5D6C] dark:text-slate-300">
+            <p class="leading-relaxed">{__('rfq_guide.section6_text')}</p>
+            <ul class="space-y-1">
+              <li>&bull; {__('rfq_guide.shipping_dest')}</li>
+              <li>&bull; {__('rfq_guide.shipping_incoterms')}</li>
+              <li>&bull; {__('rfq_guide.shipping_packaging')}</li>
+              <li>&bull; {__('rfq_guide.shipping_deadline')}</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="rounded-[8px] border border-[#BFD6EE] bg-[#EAF2FA]/60 p-6 dark:border-sky-800 dark:bg-sky-900/15">
+          <h3 class="text-base font-bold text-[#084D85] dark:text-[#7CC0F8] flex items-center gap-2">
+            <Icon name="tabler:clock" class="h-5 w-5"/> {__('rfq_guide.next_title')}
+          </h3>
+          <div class="mt-4 grid gap-4 sm:grid-cols-3 text-sm">
+            <div><span class="font-bold text-[#1B2430] dark:text-white">{__('rfq_guide.next_step1')}</span><p class="text-sm text-[#4E5D6C] dark:text-slate-300 mt-1">{__('rfq_guide.next_step1_desc')}</p></div>
+            <div><span class="font-bold text-[#1B2430] dark:text-white">{__('rfq_guide.next_step2')}</span><p class="text-sm text-[#4E5D6C] dark:text-slate-300 mt-1">{__('rfq_guide.next_step2_desc')}</p></div>
+            <div><span class="font-bold text-[#1B2430] dark:text-white">{__('rfq_guide.next_step3')}</span><p class="text-sm text-[#4E5D6C] dark:text-slate-300 mt-1">{__('rfq_guide.next_step3_desc')}</p></div>
+          </div>
+        </div>
+        <div class="max-w-3xl overflow-x-auto border border-[#DCE2E8] bg-white dark:border-slate-700 dark:bg-[#161E27]" tabindex="0" role="region" aria-label={__('rfq_guide.section3_title')}>
+          <table class="w-full min-w-[520px] text-sm">
+            <thead>
+              <tr class="bg-[#1B2430] text-white">
+                <th scope="col" class="px-4 py-3 text-start text-xs font-semibold uppercase tracking-wide">{__('oem.table_product_type')}</th>
+                <th scope="col" class="px-4 py-3 text-start text-xs font-semibold uppercase tracking-wide">{__('hub.col_key_specs')}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E2E7EC] dark:divide-slate-700 text-sm text-[#3F4D5A] dark:text-slate-300">
+              <tr><td class="px-4 py-3 font-semibold text-[#1B2430] dark:text-white">{__('rfq_guide.for_pumps')}</td><td class="px-4 py-3">{__('rfq_guide.for_pumps_desc')}</td></tr>
+              <tr><td class="px-4 py-3 font-semibold text-[#1B2430] dark:text-white">{__('rfq_guide.for_motors')}</td><td class="px-4 py-3">{__('rfq_guide.for_motors_desc')}</td></tr>
+              <tr><td class="px-4 py-3 font-semibold text-[#1B2430] dark:text-white">{__('rfq_guide.for_pads')}</td><td class="px-4 py-3">{__('rfq_guide.for_pads_desc')}</td></tr>
+              <tr><td class="px-4 py-3 font-semibold text-[#1B2430] dark:text-white">{__('rfq_guide.for_valves')}</td><td class="px-4 py-3">{__('rfq_guide.for_valves_desc')}</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>

@@ -1,6 +1,7 @@
 ---
 import Layout from '~/layouts/InquiryLayout.astro';
 import { Icon } from 'astro-icon/components';
+import StructuredData from '~/components/common/StructuredData.astro';
 import { useTranslations, defaultLang, localeLink } from '~/i18n/utils';
 
 export interface Props {
@@ -10,43 +11,152 @@ export interface Props {
 const { locale = defaultLang } = Astro.props;
 const __ = useTranslations(locale);
 const L = (path: string) => localeLink(path, locale);
+const forwardChevron = locale === 'ar' ? 'tabler:chevron-left' : 'tabler:chevron-right';
 ---
 
 <Layout metadata={{ title: __('shipping.title'), description: __('shipping.desc'), ignoreTitleTemplate: true }} locale={locale}>
-  <section class="overflow-hidden bg-gradient-to-br from-slate-900 via-cyan-900 to-slate-900 text-white">
-    <div class="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 sm:py-20">
-      <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">{__('shipping.heading')}</h1>
-      <p class="mt-4 text-lg text-gray-300">{__('shipping.subtitle')}</p>
+  <StructuredData
+    type="BreadcrumbList"
+    items={[
+      { name: __('breadcrumb.home'), url: L('/') },
+      { name: __('shipping.heading'), url: L('/shipping') },
+    ]}
+  />
+
+  <div class="border-b border-[#DCE2E8] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 py-2.5 text-xs text-[#4E5D6C] sm:px-6 lg:px-10 2xl:px-12">
+      <a href={L('/')} class="hover:text-[#0B5FA5] hover:underline">{__('breadcrumb.home')}</a>
+      <span class="mx-1.5 text-[#AEB8C2]">/</span>
+      <span class="font-medium text-[#1B2430] dark:text-slate-200">{__('shipping.heading')}</span>
+    </div>
+  </div>
+
+  <!-- Industrial Blue Banner + 4 Quick Tiles -->
+  <section class="bg-white dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 pt-6 pb-10 sm:px-6 lg:px-10 2xl:px-12">
+      <div class="relative overflow-hidden bg-gradient-to-r from-[#0C68B5] via-[#0B5FA5] to-[#084D85] px-6 py-7 sm:px-10 sm:py-8 lg:px-12">
+        <div class="pointer-events-none absolute -end-10 top-1/2 h-80 w-96 -translate-y-1/2 rounded-full bg-white/15 blur-2xl" aria-hidden="true"></div>
+        <div class="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div class="max-w-xl">
+            <p class="text-xs font-semibold uppercase tracking-widest text-white/80">Ningbo, Zhejiang, China</p>
+            <p class="mt-1.5 text-2xl font-bold leading-[1.15] tracking-[-0.02em] text-white sm:text-[32px]">{__('shipping.heading')}</p>
+            <p class="mt-3 text-sm font-medium text-white/90">{__('shipping.subtitle')}</p>
+          </div>
+          <div class="flex shrink-0 items-center gap-4">
+            <img src="/images/tiles/structure-mounting.webp" alt="Export hardware packaging" width="480" height="360" class="h-28 w-36 sm:h-36 sm:w-44 object-contain drop-shadow-[0_10px_18px_rgba(8,28,54,0.28)]" loading="eager" fetchpriority="high" />
+            <img src="/images/tiles/maintenance-consumables.webp" alt="Replacement seals and consumables" width="480" height="360" class="hidden sm:block h-28 w-36 sm:h-36 sm:w-44 object-contain drop-shadow-[0_10px_18px_rgba(8,28,54,0.28)]" loading="eager" fetchpriority="high" />
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 max-w-4xl">
+        <h1 class="text-2xl font-bold leading-[1.18] tracking-[-0.02em] text-[#1B2430] dark:text-white sm:text-[32px]">{__('shipping.heading')}</h1>
+        <div class="mt-2.5 h-[3px] w-10 bg-[#0B5FA5]"></div>
+        <p class="mt-3 text-base leading-relaxed text-[#4E5D6C] dark:text-slate-300">{__('shipping.subtitle')}</p>
+      </div>
+
+      <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <a href={L('/inquiry')} class="flex items-center justify-between gap-3 rounded-[4px] bg-[#F2F4F7] px-4 py-3.5 text-sm font-semibold text-[#1B2430] hover:bg-[#E7EBF0] dark:bg-[#161E27] dark:text-slate-100">
+          <span>{__('cta.request_quote')}</span>
+          <Icon name={forwardChevron} class="h-4 w-4 shrink-0 text-[#0B5FA5]" />
+        </a>
+        <a href={L('/sample-request')} class="flex items-center justify-between gap-3 rounded-[4px] bg-[#F2F4F7] px-4 py-3.5 text-sm font-semibold text-[#1B2430] hover:bg-[#E7EBF0] dark:bg-[#161E27] dark:text-slate-100">
+          <span>{__('nav.sample_request')}</span>
+          <Icon name={forwardChevron} class="h-4 w-4 shrink-0 text-[#0B5FA5]" />
+        </a>
+        <a href={L('/wholesale')} class="flex items-center justify-between gap-3 rounded-[4px] bg-[#F2F4F7] px-4 py-3.5 text-sm font-semibold text-[#1B2430] hover:bg-[#E7EBF0] dark:bg-[#161E27] dark:text-slate-100">
+          <span>{__('nav.wholesale')}</span>
+          <Icon name={forwardChevron} class="h-4 w-4 shrink-0 text-[#0B5FA5]" />
+        </a>
+        <a href={L('/contact')} class="flex items-center justify-between gap-3 rounded-[4px] bg-[#F2F4F7] px-4 py-3.5 text-sm font-semibold text-[#1B2430] hover:bg-[#E7EBF0] dark:bg-[#161E27] dark:text-slate-100">
+          <span>{__('nav.contact')}</span>
+          <Icon name={forwardChevron} class="h-4 w-4 shrink-0 text-[#0B5FA5]" />
+        </a>
+      </div>
     </div>
   </section>
-  <section class="bg-white dark:bg-slate-900">
-    <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
-      <div class="prose dark:prose-invert max-w-none space-y-6">
-        <h2>{__('shipping.methods')}</h2>
-        <div class="grid gap-4 sm:grid-cols-3 not-prose">
-          <div class="rounded-xl border p-5"><div class="text-2xl font-bold text-cyan-600 mb-2"><Icon name="tabler:ship" class="h-8 w-8"/></div><h3 class="font-semibold">{__('shipping.sea_freight')}</h3><p class="text-sm text-muted mt-1">{__('shipping.sea_freight_text')}</p></div>
-          <div class="rounded-xl border p-5"><div class="text-2xl font-bold text-cyan-600 mb-2"><Icon name="tabler:plane" class="h-8 w-8"/></div><h3 class="font-semibold">{__('shipping.air_freight')}</h3><p class="text-sm text-muted mt-1">{__('shipping.air_freight_text')}</p></div>
-          <div class="rounded-xl border p-5"><div class="text-2xl font-bold text-cyan-600 mb-2"><Icon name="tabler:truck" class="h-8 w-8"/></div><h3 class="font-semibold">{__('shipping.express_courier')}</h3><p class="text-sm text-muted mt-1">{__('shipping.express_courier_text')}</p></div>
+
+  <!-- Full-width 3-Column Freight Methods -->
+  <section class="border-t border-[#E2E7EC] bg-[#F5F7F9] dark:border-slate-800 dark:bg-[#141C25]">
+    <div class="mx-auto max-w-[1680px] px-4 py-12 sm:px-6 lg:px-10 2xl:px-12">
+      <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">{__('shipping.methods')}</h2>
+      <div class="mt-2 mb-6 h-[3px] w-10 bg-[#0B5FA5]"></div>
+      <div class="grid gap-5 md:grid-cols-3">
+        <div class="rounded-[8px] border border-[#DCE2E8] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.03)] dark:border-slate-700 dark:bg-[#161E27]">
+          <Icon name="tabler:ship" class="h-8 w-8 text-[#0B5FA5] dark:text-[#55A9F0] mb-3"/>
+          <h3 class="text-base font-bold text-[#1B2430] dark:text-white">{__('shipping.sea_freight')}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#4E5D6C] dark:text-slate-300">{__('shipping.sea_freight_text')}</p>
         </div>
-        <h2>{__('shipping.incoterms')}</h2>
-        <p>{__('shipping.incoterms_text')}</p>
-        <h2>{__('shipping.packaging')}</h2>
-        <p>{__('shipping.packaging_text')}</p>
-        <h2>{__('shipping.lead_times')}</h2>
-        <div class="not-prose space-y-3">
-          <div class="flex justify-between rounded-lg bg-gray-50 p-3 dark:bg-slate-800"><span class="font-medium">{__('shipping.sample_orders')}</span><span class="text-muted">{__('shipping.sample_orders_time')}</span></div>
-          <div class="flex justify-between rounded-lg bg-gray-50 p-3 dark:bg-slate-800"><span class="font-medium">{__('shipping.standard_orders')}</span><span class="text-muted">{__('shipping.standard_orders_time')}</span></div>
-          <div class="flex justify-between rounded-lg bg-gray-50 p-3 dark:bg-slate-800"><span class="font-medium">{__('shipping.bulk_orders')}</span><span class="text-muted">{__('shipping.bulk_orders_time')}</span></div>
+        <div class="rounded-[8px] border border-[#DCE2E8] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.03)] dark:border-slate-700 dark:bg-[#161E27]">
+          <Icon name="tabler:plane" class="h-8 w-8 text-[#0B5FA5] dark:text-[#55A9F0] mb-3"/>
+          <h3 class="text-base font-bold text-[#1B2430] dark:text-white">{__('shipping.air_freight')}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#4E5D6C] dark:text-slate-300">{__('shipping.air_freight_text')}</p>
+        </div>
+        <div class="rounded-[8px] border border-[#DCE2E8] bg-white p-6 shadow-[0_2px_10px_rgba(15,23,42,0.03)] dark:border-slate-700 dark:bg-[#161E27]">
+          <Icon name="tabler:truck" class="h-8 w-8 text-[#0B5FA5] dark:text-[#55A9F0] mb-3"/>
+          <h3 class="text-base font-bold text-[#1B2430] dark:text-white">{__('shipping.express_courier')}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#4E5D6C] dark:text-slate-300">{__('shipping.express_courier_text')}</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="bg-slate-950 text-white">
-    <div class="mx-auto max-w-3xl px-6 py-14 text-center lg:py-18">
-      <h2 class="text-2xl font-semibold" style="font-family: 'Space Grotesk Variable', sans-serif;">{__('shipping.cta_heading')}</h2>
-      <p class="mt-4 text-base text-gray-400 max-w-xl mx-auto">{__('shipping.cta_text')}</p>
-      <a href={L('/inquiry')} class="mt-6 inline-flex items-center gap-2 rounded-lg bg-teal-600 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-500"><Icon name="tabler:mail" class="h-4 w-4"/> {__('cta.request_quote')}</a>
+  <!-- Full-width #1B2430 Lead Times Table + Incoterms / Packaging 2-col -->
+  <section class="border-t border-[#E2E7EC] bg-white dark:border-slate-800 dark:bg-[#0E141B]">
+    <div class="mx-auto max-w-[1680px] px-4 py-12 sm:px-6 lg:px-10 2xl:px-12">
+      <h2 class="text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">{__('shipping.lead_times')}</h2>
+      <div class="mt-2 mb-5 h-[3px] w-10 bg-[#0B5FA5]"></div>
+      <div class="overflow-x-auto border border-[#DCE2E8] bg-white dark:border-slate-700 dark:bg-[#161E27]" tabindex="0" role="region" aria-label={__('shipping.lead_times')}>
+        <table class="w-full min-w-[540px] text-sm">
+          <thead>
+            <tr class="bg-[#1B2430] text-white">
+              <th scope="col" class="px-5 py-3 text-start text-xs font-semibold uppercase tracking-wide">{locale === 'ar' ? 'نوع الطلب' : locale === 'es' ? 'Tipo de pedido' : 'Order Type'}</th>
+              <th scope="col" class="px-5 py-3 text-start text-xs font-semibold uppercase tracking-wide">{locale === 'ar' ? 'المدة التقديرية' : locale === 'es' ? 'Tiempo estimado' : 'Estimated Lead Time'}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E2E7EC] dark:divide-slate-700">
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-[#1B2430] dark:text-white">{__('shipping.sample_orders')}</td>
+              <td class="px-5 py-3.5 text-[#3F4D5A] tabular-nums dark:text-slate-300">{__('shipping.sample_orders_time')}</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-[#1B2430] dark:text-white">{__('shipping.standard_orders')}</td>
+              <td class="px-5 py-3.5 text-[#3F4D5A] tabular-nums dark:text-slate-300">{__('shipping.standard_orders_time')}</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-semibold text-[#1B2430] dark:text-white">{__('shipping.bulk_orders')}</td>
+              <td class="px-5 py-3.5 text-[#3F4D5A] tabular-nums dark:text-slate-300">{__('shipping.bulk_orders_time')}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <div class="rounded-[8px] border border-[#DCE2E8] bg-[#F5F7F9] p-6 dark:border-slate-700 dark:bg-[#161E27]">
+          <h2 class="text-lg font-bold text-[#1B2430] dark:text-white">{__('shipping.incoterms')}</h2>
+          <div class="mt-2 mb-3 h-[3px] w-10 bg-[#0B5FA5]"></div>
+          <p class="text-sm leading-relaxed text-[#4E5D6C] dark:text-slate-300">{__('shipping.incoterms_text')}</p>
+        </div>
+        <div class="rounded-[8px] border border-[#DCE2E8] bg-[#F5F7F9] p-6 dark:border-slate-700 dark:bg-[#161E27]">
+          <h2 class="text-lg font-bold text-[#1B2430] dark:text-white">{__('shipping.packaging')}</h2>
+          <div class="mt-2 mb-3 h-[3px] w-10 bg-[#0B5FA5]"></div>
+          <p class="text-sm leading-relaxed text-[#4E5D6C] dark:text-slate-300">{__('shipping.packaging_text')}</p>
+        </div>
+      </div>
+
+      <div class="mt-6 rounded-[8px] border border-[#DCE2E8] bg-white p-5 dark:border-slate-700 dark:bg-[#161E27] sm:flex sm:items-center sm:justify-between sm:gap-4">
+        <div class="flex items-start gap-3">
+          <Icon name="tabler:map-pin" class="mt-0.5 h-5 w-5 shrink-0 text-[#0B5FA5]" />
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wide text-[#0B5FA5]">{__('contact.address_label')}</p>
+            <p class="mt-0.5 text-sm font-semibold text-[#1B2430] dark:text-white">{__('site.address_full')}</p>
+          </div>
+        </div>
+        <a href="https://wa.me/8615608680459" target="_blank" rel="noopener noreferrer" class="mt-3 sm:mt-0 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[4px] bg-[#0B5FA5] px-4 text-xs font-semibold text-white hover:bg-[#084D85]" dir="ltr">
+          <Icon name="tabler:brand-whatsapp" class="h-4 w-4" />
+          <span>+86 156 0868 0459</span>
+        </a>
+      </div>
     </div>
   </section>
 </Layout>

@@ -1,49 +1,143 @@
-# ── CoolerParts .htaccess — Apache / PHP shared hosting ──
+# ── EVAPFit .htaccess — Apache / PHP shared hosting ──
 
 # Enable rewrite engine
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # C4 fix: Force HTTPS (active — SSL must be deployed before going live)
+  # Canonical host: redirect www to apex domain (HTTP 301)
+  RewriteCond %{HTTP_HOST} ^www\.aircoolerparts\.com$ [NC]
+  RewriteRule ^ https://aircoolerparts.com%{REQUEST_URI} [L,R=301]
+
+  # Force HTTPS (SSL active)
   RewriteCond %{HTTPS} off
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-  # C1 defense: Block direct access to /data/ directory (belt-and-suspenders;
-  # data dir is also moved outside web root in submit-inquiry.php)
+  # Block direct access to /data/ directory (defense-in-depth; data dir sits outside web root)
   RewriteRule ^data/ - [F,L]
 
-  # Legacy /systems/* taxonomy redirects (true HTTP 301, replaces static meta-refresh HTML)
-  RewriteRule ^(ar/|es/)?systems/(water-system|evaporation-system|air-system|electrical-controls|structure-mounting|maintenance-consumables|compatibility)(/[a-z0-9-]+)?/?$ /$1$2$3 [R=301,L,NE]
+  # Permanent collection migration. Preserve locale and query string.
+  RewriteRule ^(ar/|es/)?all-products/?$ /$1collections [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/filtration-anti-clogging/filter-element-cartridge/?$ /$1collections/filter-element-cartridge [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/filtration-anti-clogging/?$ /$1collections/filtration-anti-clogging [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/filtration-anti-clogging/strainer-filter/?$ /$1collections/strainer-filter [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/?$ /$1collections/water-system [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/piping-connections/couplings-connectors/?$ /$1collections/couplings-connectors [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/piping-connections/elbows-tees-reducers/?$ /$1collections/elbows-tees-reducers [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/piping-connections/gaskets-sealing-rings/?$ /$1collections/gaskets-sealing-rings [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/piping-connections/hoses-pipes/?$ /$1collections/air-cooler-water-pipes [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/piping-connections/?$ /$1collections/piping-connections [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/tank-sump-drainage/drain-plug-outlet/?$ /$1collections/drain-plug-outlet [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/tank-sump-drainage/?$ /$1collections/tank-sump-drainage [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/tank-sump-drainage/splash-guard/?$ /$1collections/splash-guard [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/tank-sump-drainage/water-tank-sump/?$ /$1collections/water-tank-sump [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/valves-water-control/check-valve/?$ /$1collections/check-valve [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/valves-water-control/drain-valve/?$ /$1collections/drain-valve [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/valves-water-control/float-valve/?$ /$1collections/air-cooler-float-valves [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/valves-water-control/?$ /$1collections/valves-water-control [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/valves-water-control/solenoid-valve/?$ /$1collections/solenoid-valve [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/water-distribution-level/distribution-tube-pipe/?$ /$1collections/distribution-tube-pipe [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/water-distribution-level/?$ /$1collections/water-distribution-level [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/water-distribution-level/nozzle-spray-jet/?$ /$1collections/nozzle-spray-jet [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/water-distribution-level/overflow-protection/?$ /$1collections/overflow-protection [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/water-distribution-level/water-distribution-manifold/?$ /$1collections/water-distribution-manifold [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/water-hygiene-treatment/?$ /$1collections/water-hygiene-treatment [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/water-hygiene-treatment/uv-c-water-treatment/?$ /$1collections/uv-c-water-treatment [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/water-pump-power/?$ /$1collections/air-cooler-pumps [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/water-pump-power/pump-housing-volute/?$ /$1collections/pump-housing-volute [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/water-pump-power/pump-impeller-rotor/?$ /$1collections/pump-impeller-rotor [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/water-pump-power/pump-motor-drive/?$ /$1collections/pump-motor-drive [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/water-pump-power/pump-seal-shaft/?$ /$1collections/pump-seal-shaft [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?water-system/water-pump-power/replacement-water-pump/?$ /$1collections/replacement-water-pump [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?evaporation-system/anti-clogging-debris/anti-clogging-mesh/?$ /$1collections/anti-clogging-mesh [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?evaporation-system/anti-clogging-debris/?$ /$1collections/anti-clogging-debris [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?evaporation-system/anti-clogging-debris/water-eliminator/?$ /$1collections/water-eliminator [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?evaporation-system/cooling-media/cooling-pad/?$ /$1collections/cooling-pad [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?evaporation-system/cooling-media/cooling-pad-frame/?$ /$1collections/cooling-pad-frame [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?evaporation-system/cooling-media/?$ /$1collections/air-cooler-cooling-pads [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?evaporation-system/?$ /$1collections/evaporation-system [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?evaporation-system/overflow-splash-drain/?$ /$1collections/overflow-splash-drain [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?evaporation-system/overflow-splash-drain/overflow-baffle/?$ /$1collections/overflow-baffle [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?evaporation-system/overflow-splash-drain/splash-curtain/?$ /$1collections/splash-curtain [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?evaporation-system/water-feed-distribution/?$ /$1collections/water-feed-distribution [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?evaporation-system/water-feed-distribution/nozzle-spray-jet-evap/?$ /$1collections/nozzle-spray-jet-evap [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?evaporation-system/water-feed-distribution/pad-water-distributor/?$ /$1collections/pad-water-distributor [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?air-system/air-outlet-grilles/air-outlet-grille/?$ /$1collections/air-outlet-grille [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?air-system/air-outlet-grilles/?$ /$1collections/air-outlet-grilles [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?air-system/centrifugal-fan-system/bearing-block/?$ /$1collections/bearing-block [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?air-system/centrifugal-fan-system/centrifugal-fan-wheel/?$ /$1collections/air-cooler-blower-wheels [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?air-system/centrifugal-fan-system/centrifugal-housing/?$ /$1collections/centrifugal-housing [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?air-system/centrifugal-fan-system/?$ /$1collections/centrifugal-fan-system [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?air-system/centrifugal-fan-system/inlet-ring/?$ /$1collections/inlet-ring [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?air-system/fans-blowers/fan-blower-motor/?$ /$1collections/fan-blower-motor [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?air-system/fans-blowers/fan-guard-grille/?$ /$1collections/fan-guard-grille [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?air-system/fans-blowers/?$ /$1collections/fans-blowers [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?air-system/?$ /$1collections/air-system [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?electrical-controls/control-board-protection/contactor-relay/?$ /$1collections/contactor-relay [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?electrical-controls/control-board-protection/control-board/?$ /$1collections/air-cooler-control-boards [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?electrical-controls/control-board-protection/fuse-holder/?$ /$1collections/fuse-holder [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?electrical-controls/control-board-protection/?$ /$1collections/control-board-protection [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?electrical-controls/control-board-protection/thermal-protector/?$ /$1collections/thermal-protector [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?electrical-controls/?$ /$1collections/electrical-controls [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?electrical-controls/motors-drive/?$ /$1collections/air-cooler-motors [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?electrical-controls/motors-drive/motor-capacitor/?$ /$1collections/air-cooler-capacitors [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?electrical-controls/motors-drive/motor-speed-controller/?$ /$1collections/motor-speed-controller [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?electrical-controls/motors-drive/replacement-motor/?$ /$1collections/replacement-motor [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?electrical-controls/sensors-level-detection/?$ /$1collections/sensors-level-detection [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?electrical-controls/sensors-level-detection/temperature-sensor/?$ /$1collections/temperature-sensor [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?electrical-controls/sensors-level-detection/water-level-sensor/?$ /$1collections/water-level-sensor [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?electrical-controls/wiring-connectors/?$ /$1collections/wiring-connectors [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?electrical-controls/wiring-connectors/power-cable/?$ /$1collections/power-cable [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?electrical-controls/wiring-connectors/terminal-block/?$ /$1collections/terminal-block [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?electrical-controls/wiring-connectors/wiring-harness/?$ /$1collections/wiring-harness [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?structure-mounting/brackets-reinforcement/anti-vibration-mount/?$ /$1collections/anti-vibration-mount [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?structure-mounting/brackets-reinforcement/?$ /$1collections/brackets-reinforcement [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?structure-mounting/brackets-reinforcement/mounting-bracket/?$ /$1collections/mounting-bracket [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?structure-mounting/cabinet-housing/cabinet-panel/?$ /$1collections/cabinet-panel [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?structure-mounting/cabinet-housing/?$ /$1collections/cabinet-housing [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?structure-mounting/cabinet-housing/service-cover/?$ /$1collections/service-cover [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?structure-mounting/fasteners-installation/fasteners-screws/?$ /$1collections/fasteners-screws [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?structure-mounting/fasteners-installation/?$ /$1collections/fasteners-installation [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?structure-mounting/?$ /$1collections/structure-mounting [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?structure-mounting/mobile-hardware/caster-wheel/?$ /$1collections/air-cooler-caster-wheels [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?structure-mounting/mobile-hardware/?$ /$1collections/mobile-hardware [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?structure-mounting/mobile-hardware/leveling-foot/?$ /$1collections/leveling-foot [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?structure-mounting/seals-gaskets/gasket-sealing-strip/?$ /$1collections/gasket-sealing-strip [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?structure-mounting/seals-gaskets/?$ /$1collections/seals-gaskets [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?maintenance-consumables/cleaning-maintenance/cleaning-kit-parts/?$ /$1collections/cleaning-kit-parts [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?maintenance-consumables/cleaning-maintenance/?$ /$1collections/cleaning-maintenance [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?maintenance-consumables/filters-replacement-elements/filter-element/?$ /$1collections/filter-element [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?maintenance-consumables/filters-replacement-elements/?$ /$1collections/filters-replacement-elements [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?maintenance-consumables/?$ /$1collections/maintenance-consumables [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?maintenance-consumables/wear-parts/cooling-pad-replacement/?$ /$1collections/cooling-pad-replacement [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?maintenance-consumables/wear-parts/drain-plug-replacement/?$ /$1collections/drain-plug-replacement [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?maintenance-consumables/wear-parts/?$ /$1collections/wear-parts [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?(?:systems/)?maintenance-consumables/wear-parts/sealing-strip-replacement/?$ /$1collections/sealing-strip-replacement [R=301,L,NE]
+  RewriteRule ^(ar/|es/)?systems/compatibility(/[a-z0-9-]+)?/?$ /$1compatibility$2 [R=301,L,NE]
 
   # Legacy 4-level product URL redirects -> canonical /products/<slug> (true HTTP 301)
   RewriteRule ^(ar/|es/)?(?:water-system|evaporation-system|air-system|electrical-controls|structure-mounting|maintenance-consumables)/[a-z0-9-]+/[a-z0-9-]+/([a-z0-9-]+)/?$ /$1products/$2 [R=301,L,NE]
 
-  # Clean URLs: /water-system → /water-system/index.html
-  # If request is not a file and not a directory,
-  # try appending /index.html
+  # Clean URLs: /collections -> /collections/index.html
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME}/index.html -f
-  RewriteRule ^(.*)$ $1/index.html [L]
+  RewriteRule ^([a-z0-9-]+(?:/[a-z0-9-]+)*)$ $1/index.html [L]
 
   # Remove .html extension (clean URLs)
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^(.*)$ $1.html [L]
 
-  # Sitemap: @astrojs/sitemap generates sitemap-index.xml, not sitemap.xml.
-  # Redirect the conventional /sitemap.xml to the actual file so that
-  # Google Search Console and other tools that guess the URL find it.
+  # Redirect conventional /sitemap.xml to actual @astrojs/sitemap index
   RewriteRule ^sitemap\.xml$ /sitemap-index.xml [R=301,L]
 </IfModule>
 
 # ── Directory index ──
 DirectoryIndex index.html
 
-# C1 defense: Prevent directory listing
+# Prevent directory listing
 Options -Indexes
 
-# C1 defense: Deny access to JSON data files (defense-in-depth, with exception for JSON-LD)
+# Deny direct access to stray JSON data files by default
 <FilesMatch "\.json$">
   <IfModule mod_authz_core.c>
     Require all denied
@@ -54,7 +148,17 @@ Options -Indexes
   </IfModule>
 </FilesMatch>
 
-# Allow JSON-LD structured data files
+# Explicitly allow public AI catalog & JSON-LD structured data files
+<FilesMatch "^products\.json$">
+  <IfModule mod_authz_core.c>
+    Require all granted
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Allow from all
+  </IfModule>
+</FilesMatch>
+
 <FilesMatch "\.(jsonld)$">
   <IfModule mod_authz_core.c>
     Require all granted
@@ -76,29 +180,42 @@ Options -Indexes
 # ── Browser caching ──
 <IfModule mod_expires.c>
   ExpiresActive On
-  # Hashed assets — 1 year immutable
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
-  ExpiresByType image/webp "access plus 1 year"
-  ExpiresByType image/png "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
-  # HTML — revalidate every time
+  # Unhashed images revalidate so visual updates show up immediately
+  ExpiresByType image/webp "access plus 0 seconds"
+  ExpiresByType image/png "access plus 0 seconds"
+  ExpiresByType image/jpeg "access plus 0 seconds"
+  ExpiresByType image/svg+xml "access plus 0 seconds"
   ExpiresByType text/html "access plus 0 seconds"
 </IfModule>
 
-# ── Security headers ──
+# ── Security & caching headers (single-value rules to prevent duplicate CORS/Cache headers) ──
 <IfModule mod_headers.c>
-  Header set X-Content-Type-Options "nosniff"
-  Header set X-Frame-Options "SAMEORIGIN"
-  Header set Referrer-Policy "strict-origin-when-cross-origin"
-  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  Header set Strict-Transport-Security "max-age=31536000; includeSubDomains"
-  # Cache hashed assets aggressively
-  <FilesMatch "\.(css|js|woff2|webp|png|jpg|svg)$">
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self';"
+
+  # Hashed Astro bundles -> 1 year immutable
+  <If "%{REQUEST_URI} =~ m#^/_astro/#">
     Header set Cache-Control "public, max-age=31536000, immutable"
+  </If>
+
+  # Unhashed images & logo -> revalidate immediately during active iterations
+  <FilesMatch "\.(webp|png|jpg|jpeg|svg)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
+
+  # Public AI catalog & llms.txt -> single-value CORS + 1 hour cache
+  <FilesMatch "^(products\.json|llms\.txt)$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+
   # HTML should always revalidate
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache, must-revalidate"

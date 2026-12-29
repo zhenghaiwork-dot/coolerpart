@@ -1,0 +1,34 @@
+---
+import { Icon } from 'astro-icon/components';
+import { COOLING_PAD_TOOL_PATH, PAD_TOOL_COPY } from '~/data/cooling-pad-tool';
+import { localeLink, type Locale } from '~/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = PAD_TOOL_COPY[locale];
+const L = (path: string) => localeLink(path, locale);
+const forwardArrow = locale === 'ar' ? 'tabler:arrow-left' : 'tabler:arrow-right';
+---
+
+<aside class="rounded-[8px] border border-[#0B5FA5]/30 border-s-4 border-s-[#0B5FA5] bg-[#F2F7FC] p-4 sm:p-5 dark:border-sky-800 dark:bg-sky-950/30">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div class="min-w-0">
+      <p class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#0B5FA5] dark:text-[#7CC0F5]">
+        <Icon name="tabler:ruler-measure" class="h-4 w-4 shrink-0" />
+        <span>{c.bannerBadge}</span>
+      </p>
+      <h2 class="mt-1 text-base font-bold text-[#1B2430] dark:text-white">{c.bannerTitle}</h2>
+      <p class="mt-1 text-xs leading-relaxed text-[#4E5D6C] sm:text-sm dark:text-slate-300">{c.bannerDesc}</p>
+    </div>
+    <a
+      href={L(COOLING_PAD_TOOL_PATH)}
+      class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-[4px] bg-[#0B5FA5] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#084D85] whitespace-nowrap"
+    >
+      <span>{c.bannerCta}</span>
+      <Icon name={forwardArrow} class="h-3.5 w-3.5" />
+    </a>
+  </div>
+</aside>

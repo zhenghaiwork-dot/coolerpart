@@ -4,7 +4,7 @@ import Header from '~/components/widgets/Header.astro';
 import Footer from '~/components/widgets/Footer.astro';
 import LanguageSwitcher from '~/components/common/LanguageSwitcher.astro';
 import { systemsData } from '~/data/systems';
-import { useTranslations, defaultLang, type Locale, localeLink, getSystemName, getAreaName } from '~/i18n/utils';
+import { useTranslations, defaultLang, type Locale, localeLink, getSystemName } from '~/i18n/utils';
 import type { MetaData } from '~/types';
 
 export interface Props {
@@ -17,33 +17,39 @@ const { metadata, locale = defaultLang } = Astro.props;
 const __ = useTranslations(locale);
 const L = (path: string) => localeLink(path, locale);
 
-// Navigation links for the inquiry station
+// Navigation links for the industrial catalog
 const headerLinks = [
+  { text: __('nav.products'), href: L('/collections') },
   {
-    text: __('nav.products'),
-    links: [
-      { text: __('nav.all_products'), href: L('/all-products') },
-      ...systemsData.map((sys) => ({
+    text: __('nav.systems'),
+    links: systemsData
+      .filter((sys) => sys.slug !== 'compatibility')
+      .map((sys) => ({
         text: getSystemName(sys.slug, locale),
         href: L(`/${sys.slug}`),
-        links: sys.areas.map((area) => ({
-          text: getAreaName(area.slug, locale),
-          href: L(`/${sys.slug}/${area.slug}`),
-        })),
       })),
+  },
+  { text: __('nav.applications'), href: L('/applications') },
+  { text: __('nav.wholesale'), href: L('/wholesale') },
+  {
+    text: __('nav.find'),
+    links: [
+      { text: __('source.title'), href: L('/find-a-part') },
+      { text: __('nav.compatibility'), href: L('/compatibility') },
+      { text: __('nav.how_to_identify'), href: L('/how-to-identify-part-number') },
+      { text: __('nav.compat_interface'), href: L('/compatibility/interface') },
+      { text: __('nav.compat_dimensions'), href: L('/compatibility/dimensions') },
+      { text: __('nav.compat_electrical'), href: L('/compatibility/electrical') },
     ],
   },
-  { text: __('nav.compatibility'), href: L('/compatibility') },
   {
     text: __('nav.support'),
     links: [
-      { text: __('nav.inquiry'), href: L('/inquiry') },
-      { text: __('nav.how_to_identify'), href: L('/how-to-identify-part-number') },
+      { text: __('nav.guides'), href: L('/guides') },
+      { text: __('nav.blog'), href: L('/blog') },
       { text: __('nav.rfq_guide'), href: L('/what-to-include-in-rfq') },
       { text: __('nav.sample_request'), href: L('/sample-request') },
-      { text: __('nav.all_products'), href: L('/all-products') },
       { text: __('nav.faq'), href: L('/faq') },
-      { text: __('nav.guides'), href: L('/guides') },
     ],
   },
   {
@@ -70,6 +76,7 @@ const footerLinks = [
       { text: __('nav.electrical_controls'), href: L('/electrical-controls') },
       { text: __('nav.structure_mounting'), href: L('/structure-mounting') },
       { text: __('nav.maintenance_consumables'), href: L('/maintenance-consumables') },
+      { text: __('nav.drive_transmission'), href: L('/drive-transmission') },
     ],
   },
   {
@@ -87,6 +94,7 @@ const footerLinks = [
     title: __('footer.company'),
     links: [
       { text: __('nav.about'), href: L('/about') },
+      { text: __('nav.wholesale'), href: L('/wholesale') },
       { text: __('nav.oem'), href: L('/oem') },
       { text: __('nav.quality'), href: L('/quality') },
       { text: __('nav.shipping'), href: L('/shipping') },

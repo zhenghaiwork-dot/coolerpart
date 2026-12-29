@@ -12,8 +12,8 @@ tags: ["motor", "fan", "replacement", "repair"]
 
 import { localeLink } from '~/i18n/utils';
 
-<div class="rounded-xl border border-teal-200 bg-teal-50 p-6 dark:border-teal-800 dark:bg-teal-900/10">
-<p class="text-sm text-teal-800 dark:text-teal-300"><strong>Before you start:</strong> Disconnect power completely. Verify the replacement motor matches your existing unit's voltage, power, RPM, and mounting type (B3/B5/B14). Have the capacitor value ready if applicable.</p>
+<div class="rounded-[8px] border border-[#BFD6EE] bg-[#EAF2FA]/70 p-5 dark:border-sky-800 dark:bg-sky-900/15">
+<p class="m-0 text-sm text-[#084D85] dark:text-[#7CC0F8]"><strong>Before you start:</strong> Disconnect power completely. Verify the replacement motor matches your existing unit's voltage, power, RPM, and mounting type (B3/B5/B14). Have the capacitor value ready if applicable.</p>
 </div>
 
 ## Symptoms of a Failing Motor
@@ -46,10 +46,15 @@ Mount the new motor using the same bolt pattern. Slide the fan blade onto the sh
 
 Restore power and test at all speed settings. Listen for unusual noise. Check that the fan rotates freely without rubbing. Verify proper airflow direction.
 
-<div class="mt-10 rounded-xl bg-teal-50 p-6 text-center dark:bg-teal-900/20">
-<h3 class="text-lg font-semibold text-teal-800 dark:text-teal-200">Need a replacement motor?</h3>
-<p class="mt-2 text-sm text-teal-700 dark:text-teal-400">Find your motor by voltage, power, RPM, and mounting type.</p>
-<a href={localeLink('/electrical-controls/motors-drive', props.locale)} class="mt-4 inline-flex items-center gap-2 rounded-xl bg-teal-600 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-700">
+<div class="mt-10 rounded-[8px] border border-[#DCE2E8] bg-[#F5F7F9] p-6 text-center dark:border-slate-700 dark:bg-[#161E27]">
+<h3 class="mt-0 text-lg font-bold text-[#1B2430] dark:text-white">Need a replacement motor or capacitor?</h3>
+<p class="mt-2 text-sm text-[#4E5D6C] dark:text-slate-300">Verify run capacitor labels separately before ordering, or browse motors by voltage, power, RPM and mounting type.</p>
+<div class="mt-4 flex flex-wrap justify-center gap-3">
+<a href={localeLink('/tools/motor-capacitor-check', props.locale)} class="inline-flex h-10 items-center gap-2 rounded-[4px] bg-[#0B5FA5] px-6 text-sm font-semibold !text-white !no-underline transition-colors hover:bg-[#084D85]">
+Check Capacitor Label →
+</a>
+<a href={localeLink('/electrical-controls/motors-drive', props.locale)} class="inline-flex h-10 items-center gap-2 rounded-[4px] bg-[#1B2430] px-6 text-sm font-semibold !text-white !no-underline transition-colors hover:bg-[#121820]">
 Browse Motors →
 </a>
+</div>
 </div>

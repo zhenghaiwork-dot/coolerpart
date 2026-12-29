@@ -24,91 +24,231 @@ export interface Props {
   locale?: string;
 }
 
-const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme = 'light', locale = defaultLang } = Astro.props;
+const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', locale = defaultLang } = Astro.props;
 const __ = useTranslations(locale);
 const L = (path: string) => localeLink(path, locale);
 ---
 
-<footer class:list={[{ dark: theme === 'dark' }, 'relative border-t border-slate-800 not-prose bg-slate-950 text-slate-300']}>
-  <div class="relative max-w-7xl mx-auto px-4 sm:px-6">
-    <div class="grid grid-cols-12 gap-4 gap-y-8 sm:gap-8 py-10 md:py-14">
-      <div class="col-span-12 lg:col-span-4">
-        <div class="mb-3">
-          <a class="inline-flex items-center gap-2.5 font-bold text-lg" href={L('/')} style="font-family: 'Space Grotesk Variable', sans-serif; letter-spacing: -0.02em;">
-            <span class="flex h-8 w-8 items-center justify-center rounded-md bg-slate-900 text-teal-400 ring-1 ring-teal-500/30">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                <path d="M12 3l4 5h-3v5h-2v-5h-3l4 -5z" />
-                <path d="M6 13c-1.5 1.5 -2 3 -2 5a8 8 0 0 0 16 0c0 -2 -.5 -3.5 -2 -5" />
-              </svg>
-            </span>
-            <span class="text-white">{SITE?.name}</span>
+<!-- Full-bleed dark charcoal conversion strip -->
+<section class="w-full bg-[#1B2430] text-white">
+  <div class="mx-auto max-w-[1680px] px-4 py-5 sm:px-6 lg:px-10 2xl:px-12 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-base font-semibold leading-snug text-slate-100">
+      {__('footer.strip_text')}
+    </p>
+    <a
+      href={L('/find-a-part')}
+      class="inline-flex shrink-0 items-center justify-center gap-2 self-start sm:self-auto rounded-[4px] bg-white px-5 py-2.5 text-sm font-bold text-[#1B2430] transition-colors hover:bg-[#EEF1F4]"
+    >
+      <span>{__('footer.strip_cta')}</span>
+      <Icon name="tabler:message-circle" class="h-4.5 w-4.5 text-[#0B5FA5]" />
+    </a>
+  </div>
+</section>
+
+<!-- Airy light-gray industrial footer with authoritative compliance & engineering text block -->
+<footer class="relative not-prose border-t border-[#DCE2E8] bg-[#F5F7F9] text-[#3B4754] dark:border-slate-800 dark:bg-[#111820] dark:text-slate-300">
+  <div class="mx-auto max-w-[1680px] px-4 sm:px-6 lg:px-10 2xl:px-12">
+    <div class="grid grid-cols-12 gap-6 gap-y-8 py-12 md:py-14">
+      <!-- Brand summary -->
+      <div class="col-span-12 lg:col-span-3">
+        <a class="inline-flex items-center gap-2 font-bold text-lg" href={L('/')}>
+          <span class="flex h-8 w-8 items-center justify-center rounded-[4px] bg-[#0B5FA5] text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+              <path d="M12 3l4 5h-3v5h-2v-5h-3l4 -5z" />
+              <path d="M6 13c-1.5 1.5 -2 3 -2 5a8 8 0 0 0 16 0c0 -2 -.5 -3.5 -2 -5" />
+            </svg>
+          </span>
+          <span class="text-[#1B2430] tracking-tight dark:text-white">{SITE?.name}</span>
+        </a>
+        <p class="mt-3 text-sm leading-relaxed text-[#4E5D6C] max-w-xs dark:text-slate-400">
+          {__('footer.tagline')}
+        </p>
+      </div>
+
+      <!-- Navigation columns -->
+      {links.map(({ title, links: sectionLinks }) => (
+        <div class="col-span-6 sm:col-span-4 lg:col-span-2">
+          <div class="mb-3 text-sm font-bold text-[#1B2430] dark:text-white">{title}</div>
+          {sectionLinks && sectionLinks.length > 0 && (
+            <ul class="space-y-2 text-sm">
+              {sectionLinks.map(({ text, href, ariaLabel }) => (
+                <li>
+                  <a
+                    class="text-[#4E5D6C] transition-colors hover:text-[#1B2430] hover:underline dark:text-slate-300 dark:hover:text-white"
+                    href={href}
+                    aria-label={ariaLabel}
+                  >
+                    <Fragment set:html={text} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+
+      <!-- Direct Contact column -->
+      <div class="col-span-12 sm:col-span-12 lg:col-span-3">
+        <div class="mb-3 text-sm font-bold text-[#1B2430] dark:text-white">{__('footer.contact_title')}</div>
+        <address class="not-italic space-y-2.5 text-sm">
+          <a href="https://wa.me/8615608680459" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 font-semibold text-[#1B2430] hover:underline dark:text-slate-100" dir="ltr">
+            <Icon name="tabler:brand-whatsapp" class="h-4.5 w-4.5 shrink-0 text-[#0B5FA5] dark:text-[#4A9FE8]" />
+            <span class="tabular-nums">+86 156 0868 0459</span>
+          </a>
+          <a href="mailto:rfq@aircoolerparts.com" class="flex items-center gap-2 text-[#4E5D6C] hover:text-[#1B2430] hover:underline dark:text-slate-300 dark:hover:text-white">
+            <Icon name="tabler:mail" class="h-4.5 w-4.5 shrink-0 text-[#0B5FA5] dark:text-[#4A9FE8]" />
+            <span>rfq@aircoolerparts.com</span>
+          </a>
+          <div class="flex items-start gap-2 text-[#4E5D6C] dark:text-slate-300">
+            <Icon name="tabler:map-pin" class="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#0B5FA5] dark:text-[#4A9FE8]" />
+            <span>{__('site.address_full')}</span>
+          </div>
+        </address>
+        <div class="mt-4">
+          <a
+            href={L('/inquiry')}
+            class="inline-flex items-center gap-2 rounded-[4px] bg-[#1B2430] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#121820] dark:bg-[#0B5FA5] dark:hover:bg-[#084D85]"
+          >
+            <Icon name="tabler:mail" class="h-3.5 w-3.5 text-[#7CC0F5]" />
+            <span>{__('cta.request_quote')}</span>
           </a>
         </div>
-        <p class="text-sm text-slate-300 mb-4 max-w-xs leading-relaxed">{__('footer.tagline')}</p>
-        <div class="text-sm text-slate-400 flex gap-1 flex-wrap">
-          {
-            secondaryLinks.map(({ text, href }, index) => (
-              <>
-                {index !== 0 ? <span class="text-slate-700">·</span> : ''}
-                <a
-                  class="text-slate-400 hover:text-teal-300 transition duration-150 ease-in-out"
-                  href={href}
-                  set:html={text}
-                />
-              </>
-            ))
-          }
-        </div>
       </div>
-      {
-        links.map(({ title, links }) => (
-          <div class="col-span-6 md:col-span-3 lg:col-span-2">
-            <div class="text-slate-100 font-semibold mb-3 text-sm tech-label" style="font-family: var(--aw-font-mono);">{title}</div>
-            {links && Array.isArray(links) && links.length > 0 && (
-              <ul class="text-sm space-y-2">
-                {links.map(({ text, href, ariaLabel }) => (
-                  <li>
-                    <a
-                      class="text-slate-300 hover:text-teal-300 transition duration-150 ease-in-out"
-                      href={href}
-                      aria-label={ariaLabel}
-                    >
-                      <Fragment set:html={text} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        ))
-      }
     </div>
-    <div class="border-t border-slate-800/50 md:flex md:items-center md:justify-between py-6 md:py-8">
-      {
-        socialLinks?.length ? (
-          <ul class="flex mb-4 md:order-1 -ml-2 md:ml-4 md:mb-0 rtl:ml-0 rtl:-mr-2 rtl:md:ml-0 rtl:md:mr-4">
+
+    <!-- Authoritative legal, compatibility, engineering safety & export terms band -->
+    <div class="border-t border-[#DCE2E8] pt-7 pb-32 md:pb-20 dark:border-slate-800">
+      <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-[#4E5D6C] dark:text-slate-400">
+        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+          <span class="font-semibold text-[#1B2430] dark:text-slate-200">
+            <Fragment set:html={footNote} />
+          </span>
+          <span class="text-[#C2CCD6] dark:text-slate-700">|</span>
+          <a class="hover:text-[#1B2430] hover:underline dark:hover:text-white" href={L('/collections')}>{__('nav.all_products')}</a>
+          <span class="text-[#C2CCD6] dark:text-slate-700">|</span>
+          <a class="hover:text-[#1B2430] hover:underline dark:hover:text-white" href={L('/compatibility')}>{__('nav.compatibility')}</a>
+          <span class="text-[#C2CCD6] dark:text-slate-700">|</span>
+          <a class="hover:text-[#1B2430] hover:underline dark:hover:text-white" href={L('/wholesale')}>{__('nav.wholesale')}</a>
+          <span class="text-[#C2CCD6] dark:text-slate-700">|</span>
+          <a class="hover:text-[#1B2430] hover:underline dark:hover:text-white" href={L('/quality')}>{__('nav.quality')}</a>
+          <span class="text-[#C2CCD6] dark:text-slate-700">|</span>
+          <a class="hover:text-[#1B2430] hover:underline dark:hover:text-white" href={L('/shipping')}>{__('nav.shipping')}</a>
+          {secondaryLinks.map(({ text, href }) => (
+            <>
+              <span class="text-[#C2CCD6] dark:text-slate-700">|</span>
+              <a class="hover:text-[#1B2430] hover:underline dark:hover:text-white" href={href} set:html={text} />
+            </>
+          ))}
+        </div>
+
+        {socialLinks?.length ? (
+          <ul class="flex items-center gap-2">
             {socialLinks.map(({ ariaLabel, href, text, icon }) => (
               <li>
-                <a
-                  class="text-slate-400 hover:text-teal-300 focus:outline-none focus:ring-4 focus:ring-teal-900/30 rounded-lg text-sm p-2.5 inline-flex items-center transition-colors"
-                  aria-label={ariaLabel}
-                  href={href}
-                >
-                  {icon && <Icon name={icon} class="w-5 h-5" />}
+                <a class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#1B2430] text-white transition-colors hover:bg-[#121820]" aria-label={ariaLabel} href={href}>
+                  {icon && <Icon name={icon} class="w-4 h-4" />}
                   <Fragment set:html={text} />
                 </a>
               </li>
             ))}
           </ul>
-        ) : (
-          ''
-        )
-      }
+        ) : null}
+      </div>
 
-      <div class="text-sm text-slate-400 tech-label">
-        <Fragment set:html={footNote} />
+      <div class="mt-4 space-y-2.5 text-xs leading-[1.65] text-[#5E6C7A] dark:text-slate-400">
+        <p>{__('footer.disclaimer')}</p>
+        <p>{__('footer.disclaimer_safety')}</p>
+        <p>{__('footer.disclaimer_commercial')}</p>
       </div>
     </div>
   </div>
 </footer>
+
+<!-- Sticky right/end edge Back-to-Top tab (desktop only to keep mobile cards unobstructed) -->
+<button
+  id="back-to-top-btn"
+  type="button"
+  aria-label={__('floating.back_to_top')}
+  title={__('floating.back_to_top')}
+  class="fixed bottom-20 end-0 z-30 hidden md:flex h-10 w-10 items-center justify-center bg-[#0B5FA5] text-white opacity-0 pointer-events-none transition-opacity duration-200 hover:bg-[#084D85]"
+>
+  <Icon name="tabler:chevron-up" class="h-5 w-5" />
+</button>
+
+<!-- Keep catalog row actions unobstructed. -->
+{Astro.url.pathname.replace(/\/$/, '') !== L('/collections') && (
+<a
+  href="https://wa.me/8615608680459"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={__('floating.whatsapp')}
+  class="fixed bottom-5 end-5 z-30 hidden md:inline-flex items-center gap-2 rounded-full bg-[#0B5FA5] px-5 py-2.5 text-sm font-bold text-white shadow-[0_4px_16px_rgba(11,95,165,0.3)] transition-colors hover:bg-[#084D85]"
+>
+  <Icon name="tabler:brand-whatsapp" class="h-5 w-5 shrink-0" />
+  <span class="whitespace-nowrap">{__('floating.whatsapp')}</span>
+</a>
+)}
+
+<!-- Mobile-only fixed 5-slot white bottom navigation bar -->
+<nav
+  aria-label={locale === 'ar' ? 'التنقل السريع' : locale === 'es' ? 'Navegación rápida' : 'Quick navigation'}
+  class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-[#DCE2E8] bg-white/95 backdrop-blur-sm shadow-[0_-4px_16px_rgba(15,23,42,0.08)] md:hidden safe-bottom dark:border-slate-700 dark:bg-[#111820]/95"
+>
+  <a href={L('/')} class="flex flex-col items-center justify-center gap-0.5 py-2 text-xs font-medium text-[#4E5D6C] hover:text-[#0B5FA5] dark:text-slate-300">
+    <Icon name="tabler:home" class="h-5 w-5" />
+    <span class="truncate max-w-full px-1">{__('breadcrumb.home')}</span>
+  </a>
+  <a href={L('/collections')} class="flex flex-col items-center justify-center gap-0.5 py-2 text-xs font-medium text-[#4E5D6C] hover:text-[#0B5FA5] dark:text-slate-300">
+    <Icon name="tabler:category" class="h-5 w-5" />
+    <span class="truncate max-w-full px-1">{__('footer.products')}</span>
+  </a>
+  <a href="https://wa.me/8615608680459" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-0.5 py-2 text-xs font-semibold text-[#0B5FA5] dark:text-[#55A9F0]">
+    <Icon name="tabler:brand-whatsapp" class="h-5 w-5" />
+    <span class="truncate max-w-full px-1">WhatsApp</span>
+  </a>
+  <a href={L('/about')} class="flex flex-col items-center justify-center gap-0.5 py-2 text-xs font-medium text-[#4E5D6C] hover:text-[#0B5FA5] dark:text-slate-300">
+    <Icon name="tabler:info-circle" class="h-5 w-5" />
+    <span class="whitespace-nowrap px-1">{locale === 'ar' ? 'عنّا' : locale === 'es' ? 'Nosotros' : 'About'}</span>
+  </a>
+  <a href={L('/inquiry')} class="relative flex flex-col items-center justify-center gap-0.5 py-2 text-xs font-semibold text-[#1B2430] hover:text-[#0B5FA5] dark:text-white">
+    <Icon name="tabler:clipboard-list" class="h-5 w-5 text-[#0B5FA5] dark:text-[#55A9F0]" />
+    <span class="whitespace-nowrap px-1">{locale === 'ar' ? 'استفسار' : locale === 'es' ? 'Cotizar' : 'Inquiry'}</span>
+    <span id="mobile-bar-basket-count" class="hidden absolute top-1 end-2 min-w-[18px] min-h-[18px] items-center justify-center rounded-full bg-[#0B5FA5] px-1 text-xs font-bold text-white tabular-nums">0</span>
+  </a>
+</nav>
+
+<script>
+  const btn = document.getElementById('back-to-top-btn');
+  if (btn) {
+    const syncVisibility = () => {
+      const show = window.scrollY > 360;
+      btn.classList.toggle('opacity-0', !show);
+      btn.classList.toggle('pointer-events-none', !show);
+      btn.classList.toggle('opacity-100', show);
+    };
+    window.addEventListener('scroll', syncVisibility, { passive: true });
+    btn.addEventListener('click', () => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+    syncVisibility();
+  }
+
+  function syncMobileBarCount() {
+    const badge = document.getElementById('mobile-bar-basket-count');
+    if (!badge) return;
+    try {
+      const raw = localStorage.getItem('coolerparts_inquiry_basket');
+      const count = raw ? JSON.parse(raw).length : 0;
+      badge.textContent = String(count);
+      badge.classList.toggle('hidden', count <= 0);
+      badge.classList.toggle('inline-flex', count > 0);
+    } catch {
+      badge.classList.add('hidden');
+    }
+  }
+  window.addEventListener('inquiry-basket:update', syncMobileBarCount);
+  document.addEventListener('astro:page-load', syncMobileBarCount);
+  syncMobileBarCount();
+</script>

@@ -139,7 +139,7 @@ export const footerData = {
         { text: 'Partners', href: '#' },
         { text: 'Atom', href: '#' },
         { text: 'Electron', href: '#' },
-        { text: 'Products', href: '/all-products' },
+        { text: 'Products', href: '/collections' },
       ],
     },
     {

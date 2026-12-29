@@ -1,0 +1,512 @@
+---
+import { Icon } from 'astro-icon/components';
+import {
+  CAPACITOR_CATALOG_RECORDS,
+  CAP_TOOL_COPY,
+  MOTOR_CAPACITOR_MAP,
+  MOTOR_CAPACITOR_TOOL_PATH,
+} from '~/data/motor-capacitor-tool';
+import { localeLink, type Locale } from '~/i18n/utils';
+
+interface Props {
+  locale: Locale;
+  compact?: boolean;
+  presetMotorSlug?: string;
+}
+
+const { locale, compact = false, presetMotorSlug = '' } = Astro.props;
+const c = CAP_TOOL_COPY[locale];
+const L = (path: string) => localeLink(path, locale);
+const forwardArrow = locale === 'ar' ? 'tabler:arrow-left' : 'tabler:arrow-right';
+const pfx = compact ? 'mc-e' : 'mc-p';
+
+const clientPayload = {
+  locale,
+  inquiryUrl: L('/inquiry'),
+  findPartUrl: L('/find-a-part'),
+  presetMotorSlug,
+  capacitors: CAPACITOR_CATALOG_RECORDS.map((r) => ({
+    slug: r.slug,
+    href: L(r.href),
+    name: r.name[locale],
+    uf: r.uf,
+    voltageVac: r.voltageVac,
+    series: r.series,
+    seriesDisplay: r.seriesDisplay[locale],
+    tolerance: r.tolerance,
+    toleranceDisplay: r.toleranceDisplay[locale],
+    terminal: r.terminal,
+    terminalDisplay: r.terminalDisplay[locale],
+    extraDisplay: r.extraDisplay[locale],
+    caseNote: r.caseNote[locale],
+  })),
+  motors: MOTOR_CAPACITOR_MAP.map((m) => ({
+    motorSlug: m.motorSlug,
+    label: m.label[locale],
+    requiredUf: m.requiredUf,
+    basis: m.basis[locale],
+  })),
+  copy: {
+    blockedStart: c.blockedStart,
+    blockedMulti: c.blockedMulti,
+    blocked3Phase: c.blocked3Phase,
+    blockedNone: c.blockedNone,
+    badgeMatch: c.badgeMatch,
+    badgeConfirm: c.badgeConfirm,
+    statusMatch: c.statusMatch,
+    statusConfirm: c.statusConfirm,
+    statusConflict: c.statusConflict,
+    colSeries: c.colSeries,
+    colVoltage: c.colVoltage,
+    colTolerance: c.colTolerance,
+    colTerminal: c.colTerminal,
+    noUfYet: c.noUfYet,
+    noExactMatch: c.noExactMatch,
+    voltageCoverNote: c.voltageCoverNote,
+    viewProduct: c.viewProduct,
+    quoteThisSku: c.quoteThisSku,
+    copyCta: c.copyCta,
+    copiedCta: c.copiedCta,
+    findPartCta: c.findPartCta,
+    specHeader: c.specHeader,
+    specType: c.specType,
+    specUf: c.specUf,
+    specVoltage: c.specVoltage,
+    specTolerance: c.specTolerance,
+    specSeries: c.specSeries,
+    specTerminal: c.specTerminal,
+    specWattage: c.specWattage,
+    specQty: c.specQty,
+    specCandidate: c.specCandidate,
+    specNotes: c.specNotes,
+    specDisclaimer: c.specDisclaimer,
+    typeLabels: {
+      run: c.typeRun,
+      start: c.typeStart,
+      multi: c.typeMulti,
+      three_phase: c.type3Phase,
+      none: c.typeNone,
+    },
+    terminalLabels: {
+      '': c.terminalAny,
+      leads: c.terminalLeads,
+      spade: c.terminalSpade,
+    },
+  },
+};
+---
+
+<div
+  class={`cap-check-tool rounded-[8px] border border-[#DCE2E8] bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] dark:border-slate-700 dark:bg-[#161E27] ${compact ? 'p-5 sm:p-6' : 'p-5 sm:p-8'}`}
+  data-cap-tool
+>
+  <script is:inline type="application/json" data-cap-tool-config set:html={JSON.stringify(clientPayload)} />
+
+  {compact && (
+    <div class="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-[#E2E7EC] pb-4 dark:border-slate-700">
+      <div class="max-w-2xl">
+        <p class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#0B5FA5] dark:text-[#55A9F0]">
+          <Icon name="tabler:bolt" class="h-4 w-4" />
+          <span>{c.kicker}</span>
+        </p>
+        <h2 class="mt-1 text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white">{c.title}</h2>
+      </div>
+      <a
+        href={L(MOTOR_CAPACITOR_TOOL_PATH)}
+        class="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-[#BCC5CF] bg-white px-3.5 text-xs font-semibold text-[#1B2430] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+      >
+        <span>{c.openFullTool}</span>
+        <Icon name={forwardArrow} class="h-3.5 w-3.5" />
+      </a>
+    </div>
+  )}
+
+  <!-- Persistent electrical safety banner -->
+  <div class="mb-6 rounded-[4px] border-s-4 border-[#B91C1C] bg-[#FEF2F2] p-3.5 text-xs leading-relaxed text-[#7F1D1D] dark:bg-red-950/35 dark:text-red-200" role="note">
+    <strong class="block">{c.safetyTitle}</strong>
+    <span class="mt-0.5 block">{c.safetyBody}</span>
+  </div>
+
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+    <div class="min-w-0 space-y-6">
+      <!-- Step 1 -->
+      <fieldset class="space-y-3">
+        <legend class="text-sm font-bold text-[#1B2430] dark:text-white">{c.step1Title}</legend>
+        <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { value: 'run', title: c.typeRun, desc: c.typeRunDesc },
+            { value: 'start', title: c.typeStart, desc: c.typeStartDesc },
+            { value: 'multi', title: c.typeMulti, desc: c.typeMultiDesc },
+            { value: 'three_phase', title: c.type3Phase, desc: c.type3PhaseDesc },
+            { value: 'none', title: c.typeNone, desc: c.typeNoneDesc },
+          ].map((opt, i) => (
+            <label class="flex cursor-pointer items-start gap-2 rounded-[4px] border border-[#DCE2E8] bg-[#F8FAFC] p-3 text-xs transition-colors hover:border-[#0B5FA5] has-[:checked]:border-[#0B5FA5] has-[:checked]:bg-[#EAF2FA] dark:border-slate-700 dark:bg-slate-800/70 dark:has-[:checked]:border-[#55A9F0] dark:has-[:checked]:bg-sky-950/40">
+              <input type="radio" name={`cap-type-${pfx}`} value={opt.value} checked={i === 0} class="mt-0.5 h-4 w-4 shrink-0 accent-[#0B5FA5]" data-cap-type />
+              <span>
+                <span class="block font-semibold text-[#1B2430] dark:text-white">{opt.title}</span>
+                <span class="mt-0.5 block text-[11px] text-[#4E5D6C] dark:text-slate-400">{opt.desc}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+
+        <div class="hidden rounded-[4px] border-s-4 border-[#B45309] bg-[#FFFBEB] p-3.5 text-xs leading-relaxed text-[#78350F] dark:bg-amber-950/40 dark:text-amber-200" data-cap-blocked role="status">
+          <p data-cap-blocked-text></p>
+          <a href={L('/find-a-part')} class="mt-2 inline-flex font-bold text-[#0B5FA5] underline dark:text-[#7CC0F5]">{c.findPartCta}</a>
+        </div>
+      </fieldset>
+
+      <!-- Step 2 -->
+      <div class="space-y-4 border-t border-[#E2E7EC] pt-5 dark:border-slate-700" data-cap-step2>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-[#1B2430] dark:text-white">{c.step2Title}</h3>
+          <button type="button" data-cap-reset class="text-xs font-semibold text-[#0B5FA5] hover:underline dark:text-[#55A9F0]">{c.resetBtn}</button>
+        </div>
+
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-motor`}>{c.motorPresetLabel}</label>
+          <select id={`${pfx}-motor`} data-cf="motorPreset" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white">
+            <option value="">{c.motorPresetNone}</option>
+            {MOTOR_CAPACITOR_MAP.map((m) => (
+              <option value={m.motorSlug} selected={m.motorSlug === presetMotorSlug}>{m.label[locale]}</option>
+            ))}
+          </select>
+          <p class="mt-1 hidden text-[11px] text-[#0B5FA5] dark:text-[#7CC0F5]" data-motor-basis></p>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-olduf`}>{c.oldUfLabel}</label>
+            <input id={`${pfx}-olduf`} type="number" min="0" step="0.1" dir="ltr" data-cf="oldUf" placeholder={c.oldUfPlaceholder} class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm tabular-nums text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-motuf`}>{c.motorUfLabel}</label>
+            <input id={`${pfx}-motuf`} type="number" min="0" step="0.1" dir="ltr" data-cf="motorUf" placeholder={c.motorUfPlaceholder} class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm tabular-nums text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-volt`}>{c.voltageLabel}</label>
+            <select id={`${pfx}-volt`} data-cf="voltage" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white">
+              <option value="">{c.voltageAny}</option>
+              <option value="250">250 VAC</option>
+              <option value="370">370 VAC</option>
+              <option value="400">400 VAC</option>
+              <option value="450">450 VAC</option>
+              <option value="over">{c.voltageOver}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="hidden rounded-[4px] border-s-4 border-[#B91C1C] bg-[#FEF2F2] p-3 text-xs font-semibold text-[#991B1B] dark:bg-red-950/40 dark:text-red-200" data-uf-conflict role="alert">
+          {c.ufConflict}
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-tol`}>{c.tolLabel}</label>
+            <select id={`${pfx}-tol`} data-cf="tolerance" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white">
+              <option value="">{c.tolAny}</option>
+              <option value="±5%">±5%</option>
+              <option value="±10%">±10%</option>
+              <option value="±20%">±20%</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-ser`}>{c.seriesLabel}</label>
+            <select id={`${pfx}-ser`} data-cf="series" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white">
+              <option value="">{c.seriesAny}</option>
+              <option value="CBB61">CBB61</option>
+              <option value="CBB60">CBB60</option>
+              <option value="CBB65">CBB65</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-term`}>{c.terminalLabel}</label>
+            <select id={`${pfx}-term`} data-cf="terminal" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white">
+              <option value="">{c.terminalAny}</option>
+              <option value="leads">{c.terminalLeads}</option>
+              <option value="spade">{c.terminalSpade}</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-qty`}>{c.qtyLabel}</label>
+            <input id={`${pfx}-qty`} type="number" min="1" step="1" value="1" dir="ltr" data-cf="qty" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm tabular-nums text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+          </div>
+        </div>
+
+        <p class="text-[11px] text-[#6B7785] dark:text-slate-400">{c.voltageNote}</p>
+
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-w`}>{c.wattageLabel}</label>
+            <input id={`${pfx}-w`} type="text" data-cf="wattage" placeholder={c.wattagePlaceholder} class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+            <p class="mt-1 text-[11px] text-[#6B7785] dark:text-slate-400">{c.wattageHint}</p>
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-notes`}>{c.sizeNotesLabel}</label>
+            <input id={`${pfx}-notes`} type="text" data-cf="notes" placeholder={c.sizeNotesPlaceholder} class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="space-y-3 border-t border-[#E2E7EC] pt-5 dark:border-slate-700" data-cap-step3>
+        <div>
+          <h3 class="text-sm font-bold text-[#1B2430] dark:text-white">{c.step3Title}</h3>
+          <p class="mt-0.5 text-xs text-[#4E5D6C] dark:text-slate-400">{c.step3Subtitle}</p>
+        </div>
+        <div class="space-y-3" data-cap-results aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="lg:sticky lg:top-20 space-y-4">
+      <div class="rounded-[8px] border border-[#1B2430] bg-[#1B2430] p-5 text-white dark:border-slate-600 dark:bg-[#0E141B]">
+        <h3 class="text-sm font-bold uppercase tracking-wide text-[#7CC0F5]">{c.summaryTitle}</h3>
+        <div class="mt-3 space-y-2 text-xs text-slate-200" data-cap-summary aria-live="polite"></div>
+        <div class="mt-4 space-y-2.5">
+          <button type="button" data-cap-submit class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-[#0B5FA5] px-4 text-sm font-semibold text-white hover:bg-[#084D85]">
+            <Icon name="tabler:send" class="h-4 w-4 shrink-0" />
+            <span>{c.primaryCta}</span>
+          </button>
+          <button type="button" data-cap-copy class="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-[4px] border border-white/25 bg-white/5 px-4 text-xs font-semibold text-white hover:bg-white/15">
+            <Icon name="tabler:copy" class="h-3.5 w-3.5 shrink-0" />
+            <span data-cap-copy-label>{c.copyCta}</span>
+          </button>
+        </div>
+        <p class="mt-3 text-[11px] leading-relaxed text-slate-400">{c.summaryNote}</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+  interface CapRec {
+    slug: string; href: string; name: string; uf: number; voltageVac: number;
+    series: string | null; seriesDisplay: string; tolerance: string | null; toleranceDisplay: string;
+    terminal: 'leads' | 'spade' | null; terminalDisplay: string; extraDisplay: string; caseNote: string;
+  }
+  interface MotorRec { motorSlug: string; label: string; requiredUf: number | null; basis: string; }
+  interface Cfg { locale: string; inquiryUrl: string; findPartUrl: string; presetMotorSlug: string; capacitors: CapRec[]; motors: MotorRec[]; copy: Record<string, any>; }
+  type State = 'match' | 'confirm' | 'conflict' | 'neutral';
+
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const pill = (st: State, t: Record<string, any>) => {
+    if (st === 'match') return `<span class="rounded-[3px] bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">${esc(t.statusMatch)}</span>`;
+    if (st === 'confirm') return `<span class="rounded-[3px] bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">${esc(t.statusConfirm)}</span>`;
+    if (st === 'conflict') return `<span class="rounded-[3px] bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-800 dark:bg-red-900/40 dark:text-red-300">${esc(t.statusConflict)}</span>`;
+    return '';
+  };
+
+  function initCapTool(root: HTMLElement) {
+    if (root.dataset.initialized === 'true') return;
+    root.dataset.initialized = 'true';
+    const cfg = JSON.parse(root.querySelector<HTMLScriptElement>('[data-cap-tool-config]')?.textContent || '{}') as Cfg;
+    const t = cfg.copy;
+
+    const typeRadios = root.querySelectorAll<HTMLInputElement>('[data-cap-type]');
+    const blockedBox = root.querySelector<HTMLElement>('[data-cap-blocked]')!;
+    const blockedText = root.querySelector<HTMLElement>('[data-cap-blocked-text]')!;
+    const step2 = root.querySelector<HTMLElement>('[data-cap-step2]')!;
+    const step3 = root.querySelector<HTMLElement>('[data-cap-step3]')!;
+    const ufConflictEl = root.querySelector<HTMLElement>('[data-uf-conflict]')!;
+    const motorBasisEl = root.querySelector<HTMLElement>('[data-motor-basis]')!;
+    const resultsHost = root.querySelector<HTMLElement>('[data-cap-results]')!;
+    const summaryHost = root.querySelector<HTMLElement>('[data-cap-summary]')!;
+    const submitBtn = root.querySelector<HTMLButtonElement>('[data-cap-submit]')!;
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-cap-copy]')!;
+    const copyLabel = root.querySelector<HTMLElement>('[data-cap-copy-label]')!;
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-cap-reset]')!;
+
+    const fMotor = root.querySelector<HTMLSelectElement>('[data-cf="motorPreset"]')!;
+    const fOldUf = root.querySelector<HTMLInputElement>('[data-cf="oldUf"]')!;
+    const fMotUf = root.querySelector<HTMLInputElement>('[data-cf="motorUf"]')!;
+    const fVolt = root.querySelector<HTMLSelectElement>('[data-cf="voltage"]')!;
+    const fTol = root.querySelector<HTMLSelectElement>('[data-cf="tolerance"]')!;
+    const fSer = root.querySelector<HTMLSelectElement>('[data-cf="series"]')!;
+    const fTerm = root.querySelector<HTMLSelectElement>('[data-cf="terminal"]')!;
+    const fQty = root.querySelector<HTMLInputElement>('[data-cf="qty"]')!;
+    const fWatt = root.querySelector<HTMLInputElement>('[data-cf="wattage"]')!;
+    const fNotes = root.querySelector<HTMLInputElement>('[data-cf="notes"]')!;
+
+    const getType = () => {
+      for (const r of typeRadios) if (r.checked) return r.value;
+      return 'run';
+    };
+
+    function applyMotorPreset() {
+      const m = cfg.motors.find((x) => x.motorSlug === fMotor.value);
+      if (m) {
+        motorBasisEl.textContent = m.basis;
+        motorBasisEl.classList.remove('hidden');
+        fMotUf.value = m.requiredUf !== null ? String(m.requiredUf) : '';
+      } else {
+        motorBasisEl.classList.add('hidden');
+      }
+      update();
+    }
+
+    function getTargetUf(): { uf: number | null; conflict: boolean } {
+      const a = parseFloat(fOldUf.value);
+      const b = parseFloat(fMotUf.value);
+      const hasA = Number.isFinite(a) && a > 0;
+      const hasB = Number.isFinite(b) && b > 0;
+      if (hasA && hasB && Math.abs(a - b) > 0.001) return { uf: null, conflict: true };
+      if (hasA) return { uf: a, conflict: false };
+      if (hasB) return { uf: b, conflict: false };
+      return { uf: null, conflict: false };
+    }
+
+    function buildSpec(selectedSlug?: string): string {
+      const type = getType();
+      const { uf, conflict } = getTargetUf();
+      const qty = Math.max(1, parseInt(fQty.value || '1', 10) || 1);
+      const lines = [t.specHeader, `${t.specType}: ${t.typeLabels[type] || type}`];
+      if (selectedSlug) lines.push(`${t.specCandidate}: ${selectedSlug}`);
+      lines.push(`${t.specQty}: ${qty} pcs`);
+      if (conflict) lines.push(`CONFLICT: old cap=${fOldUf.value} µF vs motor plate=${fMotUf.value} µF`);
+      else if (uf !== null) lines.push(`${t.specUf}: ${uf} µF`);
+      if (fVolt.value) lines.push(`${t.specVoltage}: ${fVolt.value === 'over' ? '>450 VAC' : fVolt.value + ' VAC'}`);
+      if (fTol.value) lines.push(`${t.specTolerance}: ${fTol.value}`);
+      if (fSer.value) lines.push(`${t.specSeries}: ${fSer.value}`);
+      if (fTerm.value) lines.push(`${t.specTerminal}: ${t.terminalLabels[fTerm.value] || fTerm.value}`);
+      if (fWatt.value.trim()) lines.push(`${t.specWattage}: ${fWatt.value.trim()}`);
+      if (fNotes.value.trim()) lines.push(`${t.specNotes}: ${fNotes.value.trim()}`);
+      lines.push(t.specDisclaimer);
+      return lines.join('\n');
+    }
+
+    function goInquiry(selectedSlug?: string) {
+      const spec = buildSpec(selectedSlug);
+      const model = selectedSlug || 'Motor run capacitor';
+      try {
+        sessionStorage.setItem('evapfit-tool-rfq', JSON.stringify({ model, spec, source: 'tool-motor-capacitor-check', cta: 'capacitor-check-quote' }));
+      } catch {}
+      const qs = new URLSearchParams({ source: 'tool-motor-capacitor-check', cta: 'capacitor-check-quote', model });
+      if (spec.length < 900) qs.set('spec', spec);
+      window.location.href = `${cfg.inquiryUrl}?${qs.toString()}`;
+    }
+
+    function update() {
+      const type = getType();
+      const blocked = type !== 'run';
+      blockedBox.classList.toggle('hidden', !blocked);
+      step2.classList.toggle('hidden', blocked);
+      step3.classList.toggle('hidden', blocked);
+
+      if (blocked) {
+        blockedText.textContent = type === 'start' ? t.blockedStart : type === 'multi' ? t.blockedMulti : type === 'three_phase' ? t.blocked3Phase : t.blockedNone;
+      }
+
+      const { uf, conflict } = getTargetUf();
+      ufConflictEl.classList.toggle('hidden', !conflict);
+
+      // Summary sidebar
+      const sLines: string[] = [`<div><span class="text-slate-400">${esc(t.specType)}:</span> <strong>${esc(t.typeLabels[type])}</strong></div>`];
+      if (conflict) sLines.push(`<div class="text-red-300 font-bold">µF conflict (${esc(fOldUf.value)} vs ${esc(fMotUf.value)})</div>`);
+      else if (uf !== null) sLines.push(`<div><span class="text-slate-400">${esc(t.specUf)}:</span> <strong dir="ltr">${uf} µF</strong></div>`);
+      if (fVolt.value) sLines.push(`<div><span class="text-slate-400">${esc(t.specVoltage)}:</span> <strong dir="ltr">${fVolt.value === 'over' ? '>450 VAC' : fVolt.value + ' VAC'}</strong></div>`);
+      if (fTerm.value) sLines.push(`<div><span class="text-slate-400">${esc(t.specTerminal)}:</span> <strong>${esc(t.terminalLabels[fTerm.value])}</strong></div>`);
+      sLines.push(`<div><span class="text-slate-400">${esc(t.specQty)}:</span> <strong dir="ltr">${Math.max(1, parseInt(fQty.value || '1', 10) || 1)} pcs</strong></div>`);
+      summaryHost.innerHTML = sLines.join('');
+
+      if (blocked) return;
+
+      if (conflict) {
+        resultsHost.innerHTML = '';
+        return;
+      }
+      if (uf === null) {
+        resultsHost.innerHTML = `<div class="rounded-[4px] border border-[#DCE2E8] bg-[#F8FAFC] p-4 text-xs text-[#4E5D6C] dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300">${esc(t.noUfYet)}</div>`;
+        return;
+      }
+
+      const exactCaps = cfg.capacitors.filter((c) => Math.abs(c.uf - uf) < 0.001);
+      if (exactCaps.length === 0 || fVolt.value === 'over') {
+        resultsHost.innerHTML = `<div class="rounded-[4px] border border-[#DCE2E8] bg-[#F8FAFC] p-4 text-xs text-[#4E5D6C] dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300">${esc(t.noExactMatch)} <a href="${esc(cfg.findPartUrl)}" class="font-bold text-[#0B5FA5] underline dark:text-[#7CC0F5]">${esc(t.findPartCta)}</a></div>`;
+        return;
+      }
+
+      const evaluated = exactCaps.map((cap) => {
+        const vState: State = !fVolt.value ? 'neutral' : cap.voltageVac >= Number(fVolt.value) ? 'match' : 'conflict';
+        const tolState: State = !fTol.value ? 'neutral' : cap.tolerance === null ? 'confirm' : cap.tolerance === fTol.value ? 'match' : 'conflict';
+        const serState: State = !fSer.value ? 'neutral' : cap.series === null ? 'confirm' : cap.series === fSer.value ? 'match' : 'conflict';
+        const termState: State = !fTerm.value ? 'neutral' : cap.terminal === null ? 'confirm' : cap.terminal === fTerm.value ? 'match' : 'conflict';
+        const states = [vState, tolState, serState, termState];
+        const conflicts = states.filter((s) => s === 'conflict').length;
+        const confirms = states.filter((s) => s === 'confirm').length;
+        const matches = states.filter((s) => s === 'match').length;
+        return { cap, vState, tolState, serState, termState, conflicts, confirms, matches };
+      });
+
+      const candidates = evaluated.filter((e) => e.conflicts === 0).sort((a, b) => (b.matches - a.matches) || (a.confirms - b.confirms));
+      if (candidates.length === 0) {
+        resultsHost.innerHTML = `<div class="rounded-[4px] border border-[#DCE2E8] bg-[#F8FAFC] p-4 text-xs text-[#4E5D6C] dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300">${esc(t.noExactMatch)}</div>`;
+        return;
+      }
+
+      resultsHost.innerHTML = candidates.map((e) => {
+        const cap = e.cap;
+        const badge = e.confirms > 0
+          ? `<span class="rounded-[3px] bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">${esc(t.badgeConfirm)}</span>`
+          : `<span class="rounded-[3px] bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">${esc(t.badgeMatch)}</span>`;
+        const showLowerVoltNote = fVolt.value && Number(fVolt.value) < 450;
+        return `
+          <article class="rounded-[4px] border border-[#DCE2E8] bg-white p-4 dark:border-slate-700 dark:bg-slate-800/50">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <a href="${esc(cap.href)}" class="text-sm font-bold text-[#1B2430] hover:text-[#0B5FA5] dark:text-white dark:hover:text-[#55A9F0]">${esc(cap.name)}</a>
+                <div class="mt-0.5 text-[11px] text-[#6B7785] tabular-nums" dir="ltr">${esc(cap.slug)}</div>
+              </div>
+              ${badge}
+            </div>
+            <dl class="mt-3 grid gap-2 text-xs sm:grid-cols-2">
+              <div class="flex items-center justify-between rounded-[3px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60"><dt class="text-[#6B7785]">${esc(t.colSeries)}</dt><dd class="flex items-center gap-1 font-semibold text-[#1B2430] dark:text-slate-100">${esc(cap.seriesDisplay)} ${pill(e.serState, t)}</dd></div>
+              <div class="flex items-center justify-between rounded-[3px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60"><dt class="text-[#6B7785]">${esc(t.colVoltage)}</dt><dd class="flex items-center gap-1 font-semibold text-[#1B2430] dark:text-slate-100" dir="ltr">${cap.voltageVac} VAC ${pill(e.vState, t)}</dd></div>
+              <div class="flex items-center justify-between rounded-[3px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60"><dt class="text-[#6B7785]">${esc(t.colTolerance)}</dt><dd class="flex items-center gap-1 font-semibold text-[#1B2430] dark:text-slate-100">${esc(cap.toleranceDisplay)} ${pill(e.tolState, t)}</dd></div>
+              <div class="flex items-center justify-between rounded-[3px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60"><dt class="text-[#6B7785]">${esc(t.colTerminal)}</dt><dd class="flex items-center gap-1 font-semibold text-[#1B2430] dark:text-slate-100">${esc(cap.terminalDisplay)} ${pill(e.termState, t)}</dd></div>
+            </dl>
+            ${showLowerVoltNote ? `<p class="mt-2 text-[11px] text-[#0B5FA5] dark:text-[#7CC0F5]">${esc(t.voltageCoverNote)}</p>` : ''}
+            <p class="mt-2 text-[11px] text-[#4E5D6C] dark:text-slate-400">${esc(cap.extraDisplay)} · ${esc(cap.caseNote)}</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button type="button" data-quote-cap="${esc(cap.slug)}" class="inline-flex h-8 items-center rounded-[4px] bg-[#1B2430] px-3 text-xs font-semibold text-white hover:bg-[#121820] dark:bg-[#0B5FA5]">${esc(t.quoteThisSku)}</button>
+              <a href="${esc(cap.href)}" class="inline-flex h-8 items-center rounded-[4px] border border-[#BCC5CF] bg-white px-3 text-xs font-semibold text-[#1B2430] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100">${esc(t.viewProduct)}</a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      resultsHost.querySelectorAll<HTMLButtonElement>('[data-quote-cap]').forEach((b) => {
+        b.addEventListener('click', () => goInquiry(b.dataset.quoteCap));
+      });
+    }
+
+    typeRadios.forEach((r) => r.addEventListener('change', update));
+    fMotor.addEventListener('change', applyMotorPreset);
+    [fOldUf, fMotUf, fVolt, fTol, fSer, fTerm, fQty, fWatt, fNotes].forEach((el) => {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+    resetBtn.addEventListener('click', () => {
+      fMotor.value = ''; fOldUf.value = ''; fMotUf.value = ''; fVolt.value = '';
+      fTol.value = ''; fSer.value = ''; fTerm.value = ''; fQty.value = '1'; fWatt.value = ''; fNotes.value = '';
+      motorBasisEl.classList.add('hidden');
+      update();
+    });
+    submitBtn.addEventListener('click', () => goInquiry());
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard?.writeText(buildSpec()).then(() => {
+        copyLabel.textContent = t.copiedCta;
+        setTimeout(() => { copyLabel.textContent = t.copyCta; }, 1600);
+      }).catch(() => {});
+    });
+
+    if (cfg.presetMotorSlug) applyMotorPreset();
+    else update();
+  }
+
+  function boot() {
+    document.querySelectorAll<HTMLElement>('[data-cap-tool]').forEach(initCapTool);
+  }
+  document.addEventListener('astro:page-load', boot);
+  boot();
+</script>

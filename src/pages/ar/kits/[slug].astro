@@ -1,0 +1,11 @@
+---
+import Page from '~/components/pages/KitDetailPage.astro';
+import { KITS } from '~/data/kits';
+
+export function getStaticPaths() {
+  return KITS.map((kit) => ({ params: { slug: kit.slug }, props: { kit } }));
+}
+
+const { kit } = Astro.props;
+---
+<Page kit={kit} locale="ar" />

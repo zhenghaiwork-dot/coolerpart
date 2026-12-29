@@ -7,7 +7,7 @@ export const systemsData: System[] = [
     heroImage: 'https://cdn.aircoolerparts.com/gallery/cooler%20water%20system%20banner.webp',
     shortDesc: 'Pumps, Valves, Filtration & Distribution',
     description:
-      'Complete water system components including pumps, motors, filtration, valves, distribution manifolds, and piping connections. Core products for water circulation and management in evaporative cooling units.',
+      'Complete water system components including pumps, valves, filtration, UV-C hygiene modules, distribution manifolds, piping connections, and sump drainage parts for evaporative cooling units.',
     icon: 'tabler:droplet',
     color: 'blue',
     priority: 1,
@@ -153,7 +153,7 @@ export const systemsData: System[] = [
         slug: 'motors-drive',
         name: 'Motors & Drive',
         shortDesc: 'Replacement motors, capacitors & speed controllers',
-        description: 'Core motor components including replacement motors, starting capacitors, and speed controllers for evaporative cooler drive systems.',
+        description: 'Core motor components including replacement motors, motor run capacitors, and speed controllers for evaporative cooler drive systems.',
         icon: 'tabler:rotate',
       },
       {
@@ -262,6 +262,39 @@ export const systemsData: System[] = [
     ],
   },
   {
+    slug: 'drive-transmission',
+    name: 'Drive & Transmission',
+    shortDesc: 'V-Belts, Pulleys, Bearings & Shafts',
+    description:
+      'Belt-drive transmission components for evaporative air coolers including classic V-belts, double-groove (2A) pulleys, pillow block bearings, and shaft hardware.',
+    icon: 'tabler:settings',
+    color: 'indigo',
+    priority: 7,
+    areas: [
+      {
+        slug: 'v-belts',
+        name: 'V-Belts',
+        shortDesc: 'Classic wrapped A-type belts for cooler drives',
+        description: 'Wrapped rubber V-belts matched by section profile and inside, datum or effective length for belt-driven evaporative coolers.',
+        icon: 'tabler:refresh',
+      },
+      {
+        slug: 'pulleys',
+        name: 'Pulleys',
+        shortDesc: 'Motor & blower pulleys by bore, OD & groove',
+        description: 'Cast-iron double-groove (2A) pulleys selected by outer diameter, bore size, belt section, and keyway. Confirm pitch diameter and set-screw details before ordering.',
+        icon: 'tabler:rotate-clockwise',
+      },
+      {
+        slug: 'bearings-shafts',
+        name: 'Bearings & Shafts',
+        shortDesc: 'Pillow block bearings & blower shaft supports',
+        description: 'Mounted pillow block bearing units and shaft support hardware. Verify metric vs. inch bore diameter and bolt-hole spacing before ordering.',
+        icon: 'tabler:tool',
+      },
+    ],
+  },
+  {
     slug: 'compatibility',
     name: 'Compatibility & Cross-reference',
     shortDesc: 'Interface, Dimension & Electrical Matching',
@@ -269,7 +302,7 @@ export const systemsData: System[] = [
       'Compatibility and cross-reference resources to help identify the correct replacement parts by interface type, dimensions, electrical parameters, or part number cross-reference.',
     icon: 'tabler:arrows-exchange',
     color: 'violet',
-    priority: 7,
+    priority: 8,
     areas: [
       {
         slug: 'by-interface',
