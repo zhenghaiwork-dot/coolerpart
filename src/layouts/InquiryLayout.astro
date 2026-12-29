@@ -16,6 +16,15 @@ export interface Props {
 const { metadata, locale = defaultLang } = Astro.props;
 const __ = useTranslations(locale);
 const L = (path: string) => localeLink(path, locale);
+const tr = (en: string, es: string, ar: string) => ({ en, es, ar })[locale];
+
+const toolLinks = [
+  { text: tr('Cooling Pad Size & Quote', 'Medidas de paneles', 'مقاسات وسادات التبريد'), href: L('/tools/cooling-pad-size-quote') },
+  { text: tr('Water Pump Match', 'Comparador de bombas', 'مطابقة مضخة المياه'), href: L('/tools/water-pump-match') },
+  { text: tr('Motor Capacitor Check', 'Verificador de capacitor', 'فحص مكثف المحرك'), href: L('/tools/motor-capacitor-check') },
+  { text: tr('V-Belt Length Check', 'Longitud de correa', 'طول سير المبرد'), href: L('/tools/v-belt-length-check') },
+  { text: tr('Repair & Quote Sets', 'Juegos de cotización', 'مجموعات الصيانة'), href: L('/kits') },
+];
 
 // Navigation links for the industrial catalog
 const headerLinks = [
@@ -28,6 +37,10 @@ const headerLinks = [
         text: getSystemName(sys.slug, locale),
         href: L(`/${sys.slug}`),
       })),
+  },
+  {
+    text: tr('Tools', 'Herramientas', 'الأدوات'),
+    links: toolLinks,
   },
   { text: __('nav.applications'), href: L('/applications') },
   { text: __('nav.wholesale'), href: L('/wholesale') },
@@ -77,15 +90,15 @@ const footerLinks = [
       { text: __('nav.structure_mounting'), href: L('/structure-mounting') },
       { text: __('nav.maintenance_consumables'), href: L('/maintenance-consumables') },
       { text: __('nav.drive_transmission'), href: L('/drive-transmission') },
+      { text: tr('Repair & Quote Sets', 'Juegos de cotización', 'مجموعات الصيانة'), href: L('/kits') },
     ],
   },
   {
     title: __('footer.support'),
     links: [
+      ...toolLinks.slice(0, 4),
       { text: __('nav.compatibility'), href: L('/compatibility') },
       { text: __('nav.how_to_identify'), href: L('/how-to-identify-part-number') },
-      { text: __('nav.rfq_guide'), href: L('/what-to-include-in-rfq') },
-      { text: __('nav.faq'), href: L('/faq') },
       { text: __('nav.guides'), href: L('/guides') },
       { text: __('nav.blog'), href: L('/blog') },
     ],
