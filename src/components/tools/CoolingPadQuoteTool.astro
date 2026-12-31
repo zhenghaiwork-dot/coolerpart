@@ -145,7 +145,7 @@ const clientPayload = {
           ))}
         </div>
         <div
-          class="hidden rounded-[4px] border-s-4 border-[#B45309] bg-[#FFFBEB] p-3 text-xs leading-relaxed text-[#78350F] dark:bg-amber-950/40 dark:text-amber-200"
+          class="hidden rounded-[4px] border border-[#E5C98E] bg-[#FFFBEB] dark:border-amber-800 p-3 text-xs leading-relaxed text-[#78350F] dark:bg-amber-950/40 dark:text-amber-200"
           data-opening-alert
           role="status"
         >
@@ -163,7 +163,7 @@ const clientPayload = {
             <h3 class="text-sm font-bold text-[#1B2430] dark:text-white">{c.rowsTitle}</h3>
             <p class="mt-1 text-xs text-[#4E5D6C] dark:text-slate-400">{c.rowsHint}</p>
           </div>
-          <span class="text-[11px] font-medium text-[#6B7785] tabular-nums dark:text-slate-400">{c.unitHint}</span>
+          <span class="text-xs font-medium text-[#6B7785] tabular-nums dark:text-slate-400">{c.unitHint}</span>
         </div>
 
         <div class="space-y-3" data-pad-rows></div>
@@ -296,7 +296,7 @@ const clientPayload = {
             <output class="text-lg font-bold tabular-nums" data-total-vol>—</output>
           </div>
         </div>
-        <p class="mt-3 text-[11px] leading-relaxed text-slate-300" data-summary-status>{c.summaryEmpty}</p>
+        <p class="mt-3 text-xs leading-relaxed text-slate-300" data-summary-status>{c.summaryEmpty}</p>
 
         <div class="mt-5 space-y-2.5">
           <button
@@ -317,13 +317,13 @@ const clientPayload = {
           </button>
         </div>
 
-        <p class="mt-4 text-[11px] leading-relaxed text-slate-400">{c.summaryNote}</p>
+        <p class="mt-4 text-xs leading-relaxed text-slate-400">{c.summaryNote}</p>
       </div>
 
       <!-- Secondary block: Reference styles (NOT "recommended purchase") -->
       <div class="rounded-[8px] border border-[#DCE2E8] bg-[#F8FAFC] p-4 dark:border-slate-700 dark:bg-[#141C25]">
         <h3 class="text-xs font-bold uppercase tracking-wide text-[#1B2430] dark:text-slate-200">{c.refsTitle}</h3>
-        <p class="mt-1 text-[11px] leading-relaxed text-[#6B7785] dark:text-slate-400">{c.refsDisclaimer}</p>
+        <p class="mt-1 text-xs leading-relaxed text-[#6B7785] dark:text-slate-400">{c.refsDisclaimer}</p>
         <div class="mt-3 space-y-2" data-pad-refs></div>
         <div class="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 border-t border-[#E2E7EC] pt-3 text-xs font-semibold text-[#0B5FA5] dark:border-slate-700 dark:text-[#55A9F0]">
           <a href={L('/collections/cooling-pad-frame')} class="hover:underline">{c.frameCollectionLink}</a>
@@ -475,26 +475,26 @@ const clientPayload = {
       row.innerHTML = `
         <div class="grid gap-2.5 sm:grid-cols-12 items-end">
           <div class="sm:col-span-3">
-            <label class="mb-1 block text-[11px] font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-pos-${idx}">${esc(t.colPosition)}</label>
+            <label class="mb-1 block text-xs font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-pos-${idx}">${esc(t.colPosition)}</label>
             <input id="pad-pos-${idx}" type="text" data-f="position" placeholder="${esc(t.positionPlaceholder)}" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-white" />
           </div>
           <div class="grid grid-cols-3 gap-2 sm:col-span-5">
             <div>
-              <label class="mb-1 block text-[11px] font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-h-${idx}">${esc(t.colHeight)}</label>
+              <label class="mb-1 block text-xs font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-h-${idx}">${esc(t.colHeight)}</label>
               <input id="pad-h-${idx}" type="text" inputmode="decimal" dir="ltr" data-f="h" placeholder="670" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2 text-sm tabular-nums text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-white" />
             </div>
             <div>
-              <label class="mb-1 block text-[11px] font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-w-${idx}">${esc(t.colWidth)}</label>
+              <label class="mb-1 block text-xs font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-w-${idx}">${esc(t.colWidth)}</label>
               <input id="pad-w-${idx}" type="text" inputmode="decimal" dir="ltr" data-f="w" placeholder="770" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2 text-sm tabular-nums text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-white" />
             </div>
             <div>
-              <label class="mb-1 block text-[11px] font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-d-${idx}">${esc(t.colDepth)}</label>
+              <label class="mb-1 block text-xs font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-d-${idx}">${esc(t.colDepth)}</label>
               <input id="pad-d-${idx}" type="text" inputmode="decimal" dir="ltr" data-f="d" placeholder="100" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2 text-sm tabular-nums text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-white" />
             </div>
           </div>
           <div class="grid grid-cols-[1fr_72px_36px] gap-2 sm:col-span-4">
             <div>
-              <label class="mb-1 block text-[11px] font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-u-${idx}">${esc(t.colUnit)}</label>
+              <label class="mb-1 block text-xs font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-u-${idx}">${esc(t.colUnit)}</label>
               <select id="pad-u-${idx}" data-f="unit" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-1.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-white">
                 <option value="mm"${unitVal === 'mm' ? ' selected' : ''}>mm</option>
                 <option value="cm"${unitVal === 'cm' ? ' selected' : ''}>cm</option>
@@ -502,7 +502,7 @@ const clientPayload = {
               </select>
             </div>
             <div>
-              <label class="mb-1 block text-[11px] font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-q-${idx}">${esc(t.colQty)}</label>
+              <label class="mb-1 block text-xs font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-q-${idx}">${esc(t.colQty)}</label>
               <input id="pad-q-${idx}" type="number" min="1" step="1" dir="ltr" data-f="qty" value="${esc(qtyVal)}" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2 text-sm tabular-nums text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-white" />
             </div>
             <button type="button" data-f="remove" aria-label="${esc(t.removeRow)}" title="${esc(t.removeRow)}" class="mt-[19px] inline-flex h-9 w-9 items-center justify-center rounded-[4px] border border-[#DCE2E8] bg-white text-[#6B7785] transition-colors hover:border-[#B91C1C] hover:text-[#B91C1C] disabled:opacity-35 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-400">×</button>
@@ -510,15 +510,15 @@ const clientPayload = {
         </div>
         <div class="mt-2.5 grid gap-2 sm:grid-cols-2 ${isFramed() ? '' : 'hidden'}" data-frame-fields>
           <div>
-            <label class="mb-1 block text-[11px] font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-fo-${idx}">${esc(t.colFrameOuter)}</label>
+            <label class="mb-1 block text-xs font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-fo-${idx}">${esc(t.colFrameOuter)}</label>
             <input id="pad-fo-${idx}" type="text" dir="ltr" data-f="frameOuter" placeholder="${esc(t.frameOuterPlaceholder)}" class="h-8 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-xs text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-white" />
           </div>
           <div>
-            <label class="mb-1 block text-[11px] font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-fi-${idx}">${esc(t.colFrameOpening)}</label>
+            <label class="mb-1 block text-xs font-semibold text-[#4E5D6C] dark:text-slate-300" for="pad-fi-${idx}">${esc(t.colFrameOpening)}</label>
             <input id="pad-fi-${idx}" type="text" dir="ltr" data-f="frameOpening" placeholder="${esc(t.frameOpeningPlaceholder)}" class="h-8 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-xs text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-white" />
           </div>
         </div>
-        <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#4E5D6C] tabular-nums dark:text-slate-300" data-row-metrics></div>
+        <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#4E5D6C] tabular-nums dark:text-slate-300" data-row-metrics></div>
       `;
 
       row.querySelectorAll('input, select').forEach((el) => {
@@ -623,9 +623,9 @@ const clientPayload = {
           <a href="${esc(r.href)}" class="block rounded-[4px] border border-[#DCE2E8] bg-white p-2.5 transition-colors hover:border-[#0B5FA5] dark:border-slate-700 dark:bg-slate-800 dark:hover:border-[#55A9F0]">
             <div class="flex items-start justify-between gap-2">
               <span class="text-xs font-bold leading-snug text-[#1B2430] dark:text-white">${esc(r.label)}</span>
-              <span class="shrink-0 rounded-[3px] bg-[#EAF2FA] px-1.5 py-0.5 text-[10px] font-semibold text-[#0B5FA5] dark:bg-sky-900/40 dark:text-[#7CC0F5]">${esc(r.badge)}</span>
+              <span class="shrink-0 rounded-[4px] bg-[#EAF2FA] px-1.5 py-0.5 text-xs font-semibold text-[#0B5FA5] dark:bg-sky-900/40 dark:text-[#7CC0F5]">${esc(r.badge)}</span>
             </div>
-            <p class="mt-1 text-[11px] leading-snug text-[#4E5D6C] dark:text-slate-400">${esc(r.note)}</p>
+            <p class="mt-1 text-xs leading-snug text-[#4E5D6C] dark:text-slate-400">${esc(r.note)}</p>
           </a>
         `);
       }
@@ -773,6 +773,5 @@ const clientPayload = {
     document.querySelectorAll<HTMLElement>('[data-pad-tool]').forEach(initPadTool);
   }
 
-  document.addEventListener('astro:page-load', bootAll);
   bootAll();
 </script>

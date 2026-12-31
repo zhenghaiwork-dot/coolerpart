@@ -1,0 +1,195 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { PartReferenceSheet, DimConfidence } from '~/data/part-reference-sheets';
+import { defaultLang, type Locale } from '~/i18n/utils';
+
+interface Props {
+  sheet: PartReferenceSheet;
+  locale?: Locale;
+}
+
+const { sheet, locale = defaultLang } = Astro.props;
+const tr = (en: string, es: string, ar: string) => ({ en, es, ar })[locale];
+
+const heading = tr(
+  'Reference Drawings & Replacement Matrix',
+  'Planos de referencia y tabla de reemplazo',
+  'الرسومات المرجعية وجدول البدائل'
+);
+const subLead = tr(
+  'Compiled from supplier datasheets, manufacturer catalogues and standard bearing / belt / key tables — not a measured drawing. Verify items marked VERIFY on the sample before ordering or machining.',
+  'Datos compilados de fichas de proveedor, catálogos y tablas estándar — no es un plano medido. Verifica los puntos marcados VERIFY en la muestra antes de pedir o mecanizar.',
+  'بيانات مرجعية مجمّعة من نشرات الموردين والكتالوجات والجداول القياسية وليست رسمًا مقاسًا فعليًا. تحقّق من البنود الموسومة VERIFY على العيّنة قبل الطلب.'
+);
+
+const confLabel = (c: DimConfidence) =>
+  c === 'confirmed'
+    ? tr('Confirmed', 'Confirmado', 'مؤكد')
+    : c === 'reference'
+      ? tr('Reference', 'Referencia', 'مرجعي')
+      : tr('Verify', 'Verificar', 'تحقّق');
+
+const confClass = (c: DimConfidence) =>
+  c === 'confirmed'
+    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'
+    : c === 'reference'
+      ? 'bg-[#EAF2FA] text-[#0B5FA5] dark:bg-sky-900/40 dark:text-[#7CC0F5]'
+      : 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300';
+
+const relationClass = (rel: string) => {
+  const r = rel.toLowerCase();
+  if (r.includes('not interchangeable')) {
+    return 'bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300';
+  }
+  if (r.includes('not like-for-like') || r.includes('component')) {
+    return 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300';
+  }
+  if (r.includes('same model') || r.includes('drop-in')) {
+    return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300';
+  }
+  return 'bg-[#EAF2FA] text-[#0B5FA5] dark:bg-sky-900/40 dark:text-[#7CC0F5]';
+};
+---
+
+<section class="border-t border-[#E2E7EC] bg-white dark:border-slate-800 dark:bg-[#0E141B]" id="reference-drawings">
+  <div class="mx-auto max-w-[1680px] px-4 py-10 sm:px-6 lg:px-10 2xl:px-12">
+    <div class="max-w-4xl">
+      <p class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#0B5FA5] dark:text-[#55A9F0]">
+        <Icon name="tabler:ruler-measure" class="h-4 w-4" />
+        <span>{tr('Engineering Reference Data', 'Referencia técnica', 'بيانات هندسية مرجعية')}</span>
+      </p>
+      <h2 class="mt-1.5 text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white sm:text-2xl">{heading}</h2>
+      <div class="mt-2 h-[3px] w-10 bg-[#0B5FA5]"></div>
+      <p class="mt-3 text-sm leading-relaxed text-[#4E5D6C] dark:text-slate-300">{subLead}</p>
+    </div>
+
+    {sheet.verifyOnSample && (
+      <div class="mt-5 rounded-[4px] border border-[#E5C98E] bg-[#FFFBEB] px-4 py-3 text-xs leading-relaxed text-[#78350F] sm:text-sm dark:border-amber-800 dark:bg-amber-950/35 dark:text-amber-200">
+        <strong>{tr('Verify on sample:', 'Verificar en muestra:', 'تحقّق على العيّنة:')}</strong>{' '}
+        <span dir="ltr">{sheet.verifyOnSample}</span>
+        {sheet.note && <span class="block mt-1 opacity-90">{sheet.note}</span>}
+      </div>
+    )}
+
+    <!-- Dual Reference Drawings (Sheet A + Sheet B) -->
+    <div class="mt-6 grid gap-6 md:grid-cols-2">
+      <figure class="overflow-hidden rounded-[8px] border border-[#DCE2E8] bg-white dark:border-slate-700 dark:bg-[#161E27]">
+        <a href={sheet.dimensionDrawing} target="_blank" rel="noopener" class="block bg-white">
+          <img
+            src={sheet.dimensionDrawing}
+            alt={`${sheet.model} — ${tr('Reference dimension drawing (Sheet A)', 'Plano de dimensiones (Hoja A)', 'رسم الأبعاد المرجعي (الورقة A)')}`}
+            width="1500"
+            height="1500"
+            class="aspect-square w-full h-auto object-contain"
+            loading="lazy"
+          />
+        </a>
+        <figcaption class="flex items-center justify-between gap-2 border-t border-[#E2E7EC] bg-[#F8FAFC] px-4 py-2.5 text-xs dark:border-slate-700 dark:bg-slate-800/60">
+          <span class="font-semibold text-[#1B2430] dark:text-white">
+            {tr('Sheet A · Dimension Drawing', 'Hoja A · Dimensiones', 'الورقة A · الأبعاد')}
+          </span>
+          <a href={sheet.dimensionDrawing} target="_blank" rel="noopener" class="font-semibold text-[#0B5FA5] hover:underline dark:text-[#7CC0F5]">
+            {tr('Open full size ↗', 'Ver tamaño real ↗', 'فتح بالحجم الكامل ↗')}
+          </a>
+        </figcaption>
+      </figure>
+
+      <figure class="overflow-hidden rounded-[8px] border border-[#DCE2E8] bg-white dark:border-slate-700 dark:bg-[#161E27]">
+        <a href={sheet.terminalReference} target="_blank" rel="noopener" class="block bg-white">
+          <img
+            src={sheet.terminalReference}
+            alt={`${sheet.model} — ${tr('Terminal, port & hole pattern reference (Sheet B)', 'Referencia de terminales / orificios (Hoja B)', 'مرجع التوصيلات والفتحات (الورقة B)')}`}
+            width="1500"
+            height="1500"
+            class="aspect-square w-full h-auto object-contain"
+            loading="lazy"
+          />
+        </a>
+        <figcaption class="flex items-center justify-between gap-2 border-t border-[#E2E7EC] bg-[#F8FAFC] px-4 py-2.5 text-xs dark:border-slate-700 dark:bg-slate-800/60">
+          <span class="font-semibold text-[#1B2430] dark:text-white">
+            {tr('Sheet B · Terminals / Holes / Seal', 'Hoja B · Terminales / Barrenos', 'الورقة B · التوصيلات والفتحات')}
+          </span>
+          <a href={sheet.terminalReference} target="_blank" rel="noopener" class="font-semibold text-[#0B5FA5] hover:underline dark:text-[#7CC0F5]">
+            {tr('Open full size ↗', 'Ver tamaño real ↗', 'فتح بالحجم الكامل ↗')}
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Dimension Reference Table -->
+    {sheet.dimensions.length > 0 && (
+      <div class="mt-8">
+        <h3 class="text-base font-bold text-[#1B2430] dark:text-white sm:text-lg">
+          {tr('Dimension & Spec Reference Table', 'Tabla de dimensiones y referencia', 'جدول الأبعاد المرجعية')}
+        </h3>
+        <div class="mt-3 overflow-x-auto rounded-[8px] border border-[#DCE2E8] bg-white dark:border-slate-700 dark:bg-[#161E27]">
+          <table class="w-full min-w-[620px] text-xs sm:text-sm">
+            <thead class="bg-[#1B2430] text-white">
+              <tr>
+                <th scope="col" class="px-4 py-2.5 text-start font-semibold">{tr('Parameter', 'Parámetro', 'المعامل')}</th>
+                <th scope="col" class="px-4 py-2.5 text-start font-semibold">{tr('Symbol', 'Símbolo', 'الرمز')}</th>
+                <th scope="col" class="px-4 py-2.5 text-start font-semibold">{tr('Value', 'Valor', 'القيمة')}</th>
+                <th scope="col" class="px-4 py-2.5 text-start font-semibold">{tr('Basis', 'Base', 'المصدر')}</th>
+                <th scope="col" class="px-4 py-2.5 text-start font-semibold">{tr('Confidence', 'Confianza', 'مستوى الثقة')}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E2E7EC] dark:divide-slate-700">
+              {sheet.dimensions.map((d) => (
+                <tr class="hover:bg-[#F8FAFC] dark:hover:bg-slate-800/40">
+                  <th scope="row" class="px-4 py-2.5 text-start font-semibold text-[#1B2430] dark:text-slate-100">{d.parameter}</th>
+                  <td class="whitespace-nowrap px-4 py-2.5 font-mono text-xs text-[#4E5D6C] dark:text-slate-300" dir="ltr">{d.symbol || '—'}</td>
+                  <td class="px-4 py-2.5 font-semibold text-[#1B2430] tabular-nums dark:text-white" dir="ltr">
+                    {d.value}{d.unit ? ` ${d.unit}` : ''}
+                  </td>
+                  <td class="px-4 py-2.5 text-xs text-[#4E5D6C] dark:text-slate-300">{d.sourceLabel}</td>
+                  <td class="whitespace-nowrap px-4 py-2.5">
+                    <span class={`rounded-[4px] px-2 py-0.5 text-xs font-bold ${confClass(d.confidence)}`}>
+                      {confLabel(d.confidence)}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    )}
+
+    <!-- Replacement Cross-Reference Matrix -->
+    {sheet.replacements.length > 0 && (
+      <div class="mt-8">
+        <h3 class="text-base font-bold text-[#1B2430] dark:text-white sm:text-lg">
+          {tr('Replacement & Compatibility Matrix', 'Matriz de reemplazo y compatibilidad', 'مصفوفة الاستبدال والتوافق')}
+        </h3>
+        <div class="mt-3 overflow-x-auto rounded-[8px] border border-[#DCE2E8] bg-white dark:border-slate-700 dark:bg-[#161E27]">
+          <table class="w-full min-w-[780px] text-xs sm:text-sm">
+            <thead class="bg-[#1B2430] text-white">
+              <tr>
+                <th scope="col" class="px-4 py-2.5 text-start font-semibold">{tr('Candidate', 'Candidato', 'البديل')}</th>
+                <th scope="col" class="px-4 py-2.5 text-start font-semibold">{tr('Relation', 'Relación', 'العلاقة')}</th>
+                <th scope="col" class="px-4 py-2.5 text-start font-semibold">{tr('Can swap when', 'Aplica cuando', 'يصلح عند')}</th>
+                <th scope="col" class="px-4 py-2.5 text-start font-semibold">{tr('Cannot swap when', 'No aplica cuando', 'لا يصلح عند')}</th>
+                <th scope="col" class="px-4 py-2.5 text-start font-semibold">{tr('Verify before ordering', 'Verificar antes', 'تحقّق قبل الطلب')}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E2E7EC] dark:divide-slate-700">
+              {sheet.replacements.map((r) => (
+                <tr class="align-top hover:bg-[#F8FAFC] dark:hover:bg-slate-800/40">
+                  <th scope="row" class="px-4 py-3 text-start text-xs font-bold text-[#1B2430] dark:text-white" dir="ltr">{r.candidate}</th>
+                  <td class="whitespace-nowrap px-4 py-3">
+                    <span class={`inline-block rounded-[4px] px-2 py-0.5 text-xs font-bold ${relationClass(r.relation)}`}>
+                      {r.relation}
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 text-xs leading-relaxed text-[#4E5D6C] dark:text-slate-300">{r.canSwapWhen || '—'}</td>
+                  <td class="px-4 py-3 text-xs leading-relaxed text-[#4E5D6C] dark:text-slate-300">{r.cannotSwapWhen || '—'}</td>
+                  <td class="px-4 py-3 text-xs leading-relaxed text-[#4E5D6C] dark:text-slate-300">{r.verifyBeforeOrdering || '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    )}
+  </div>
+</section>

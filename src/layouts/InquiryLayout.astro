@@ -19,10 +19,12 @@ const L = (path: string) => localeLink(path, locale);
 const tr = (en: string, es: string, ar: string) => ({ en, es, ar })[locale];
 
 const toolLinks = [
+  { text: tr('All Sizing Tools', 'Todas las herramientas', 'جميع الأدوات'), href: L('/tools') },
   { text: tr('Cooling Pad Size & Quote', 'Medidas de paneles', 'مقاسات وسادات التبريد'), href: L('/tools/cooling-pad-size-quote') },
   { text: tr('Water Pump Match', 'Comparador de bombas', 'مطابقة مضخة المياه'), href: L('/tools/water-pump-match') },
   { text: tr('Motor Capacitor Check', 'Verificador de capacitor', 'فحص مكثف المحرك'), href: L('/tools/motor-capacitor-check') },
   { text: tr('V-Belt Length Check', 'Longitud de correa', 'طول سير المبرد'), href: L('/tools/v-belt-length-check') },
+  { text: tr('Bearing & Shaft Lookup', 'Buscador de rodamientos', 'مطابقة المحامل والأعمدة'), href: L('/tools/bearing-shaft-lookup') },
   { text: tr('Repair & Quote Sets', 'Juegos de cotización', 'مجموعات الصيانة'), href: L('/kits') },
 ];
 

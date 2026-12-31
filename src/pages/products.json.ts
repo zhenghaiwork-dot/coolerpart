@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getAllProducts } from '~/data/product-helpers';
 import { getCompanionSlugs } from '~/data/companions';
+import { getPartReferenceSheet } from '~/data/part-reference-sheets';
 import { getProductTypeName, getSystemName, getAreaName } from '~/i18n/utils';
 
 const BASE_URL = 'https://aircoolerparts.com';
@@ -25,6 +26,7 @@ export const GET: APIRoute = async () => {
       if (s.label && s.value) specsObject[s.label] = s.value;
     }
 
+    const refSheet = getPartReferenceSheet(p.slug);
     // Strict B2B public data contract: omit unverified prices, certifications,
     // procurement costs, or internal supplier details.
     return {
@@ -40,6 +42,15 @@ export const GET: APIRoute = async () => {
       oem_odm: null,
       url: productUrl,
       image: imageUrl,
+      ...(refSheet
+        ? {
+            reference_drawings: {
+              dimension_drawing: `${BASE_URL}${refSheet.dimensionDrawing}`,
+              terminal_reference: `${BASE_URL}${refSheet.terminalReference}`,
+              basis: 'Reference only (supplier datasheets and standard tables — verify on sample).',
+            },
+          }
+        : {}),
       rfq_url: rfqUrl,
       specs: specsObject,
       compatibility: p.compatibility || [],

@@ -1,0 +1,949 @@
+{
+  "id": "12310347-1734-0139-0000-a3293188626c",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "items": [
+    {
+      "type": "organic",
+      "rank_group": 1,
+      "rank_absolute": 1,
+      "page": 1,
+      "domain": "www.amazon.com",
+      "title": "MasterCool 3-Piece Replacement Rigid Media Set ...",
+      "url": "https://www.amazon.com/MasterCool-3-Piece-Replacement-Rigid-MCP44-PAD/dp/B00IFVYQLU",
+      "breadcrumb": "https://www.amazon.com › MasterCool-3-Piece-Replace...",
+      "website_name": "Amazon.com",
+      "is_image": true,
+      "checks": [
+        "is_image"
+      ],
+      "description": "36.25\"W x. MCP44-PAD Universal Rigid Media Set keeps your evaporative cooler operating at optimal levels. It is made with premium high efficiency",
+      "images": [
+        {
+          "type": "images_element",
+          "alt": "mastercool replacement pads from www.amazon.com",
+          "url": "https://www.amazon.com/MasterCool-3-Piece-Replacement-Rigid-MCP44-PAD/dp/B00IFVYQLU",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310347-1734-0139-0000-a3293188626c:0"
+        }
+      ],
+      "highlighted": [
+        "MCP44-PAD Universal Rigid Media Set"
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 2,
+      "rank_absolute": 2,
+      "page": 1,
+      "domain": "mastercoolproducts.com",
+      "title": "Parts & Accessories",
+      "url": "https://mastercoolproducts.com/shop/parts-accessories/",
+      "breadcrumb": "https://mastercoolproducts.com › shop › parts-accessories",
+      "website_name": "MasterCoolUSA",
+      "description": "8-INCH Universal Rigid Media Pads Set - Single Inlet Evaporative Coolers. Rigid Media Replacement MCP12-PAD $89.99 Exterior Cover for MCP44 & MCP59 series.  ...",
+      "highlighted": [
+        "Rigid Media Replacement MCP12-PAD"
+      ]
+    },
+    {
+      "type": "popular_products",
+      "rank_group": 1,
+      "rank_absolute": 3,
+      "page": 1,
+      "title": "Popular products",
+      "items": [
+        {
+          "type": "popular_products_element",
+          "title": "Staycool Cooling Media for Adobe Mastercool/PMI Aerocool Evaporative Cooler scp",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=gpcid:13842613002823539265,rds:PC_13842613002823539265%7CPROD_PC_13842613002823539265,headlineOfferDocid:9388325879050665268,catalogid:7024601869533139633,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Tractor Supply Company & more",
+          "more_sellers": true,
+          "seller": "Tractor Supply Company",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310347-1734-0139-0000-a3293188626c:1",
+          "price": {
+            "current": 102.99,
+            "currency": "USD",
+            "displayed_price": "$102.99"
+          },
+          "product_identifiers": {
+            "product_id": "7024601869533139633",
+            "data_docid": "13368780116399818170",
+            "gid": "13842613002823539265"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Polyester Pad Set For MasterCool Mmbt12",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=gpcid:7204438562959924388,rds:PC_7204438562959924388%7CPROD_PC_7204438562959924388,headlineOfferDocid:5527065043064189268,catalogid:11033255855457036620,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Home Depot\nFree delivery",
+          "seller": "Home Depot",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310347-1734-0139-0000-a3293188626c:2",
+          "price": {
+            "current": 22.17,
+            "currency": "USD",
+            "displayed_price": "$22.17"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.5,
+            "votes_count": 10,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "product_id": "11033255855457036620",
+            "data_docid": "12465637050104245944",
+            "gid": "7204438562959924388"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Staycool Cooling Media for Adobe Mastercool 6500 CFM Evaporative Cooler scp",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=gpcid:15068510780067881242,rds:PC_15068510780067881242%7CPROD_PC_15068510780067881242,headlineOfferDocid:11027047108073118855,catalogid:1905595213372319459,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Tractor Supply Company & more",
+          "more_sellers": true,
+          "seller": "Tractor Supply Company",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310347-1734-0139-0000-a3293188626c:3",
+          "price": {
+            "current": 83.99,
+            "currency": "USD",
+            "displayed_price": "$83.99"
+          },
+          "product_identifiers": {
+            "product_id": "1905595213372319459",
+            "data_docid": "9115373956931872405",
+            "gid": "15068510780067881242"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "MasterCool 4800 CFM 8 in. Universal Rigid Media for Evaporative Cooler",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=gpcid:5818597692978138624,rds:PC_5818597692978138624%7CPROD_PC_5818597692978138624,headlineOfferDocid:4305944182523047593,catalogid:600074900717436163,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Lowe's & more\nFree delivery",
+          "more_sellers": true,
+          "seller": "Lowe's",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310347-1734-0139-0000-a3293188626c:4",
+          "price": {
+            "current": 94.98,
+            "currency": "USD",
+            "displayed_price": "$94.98"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.4,
+            "votes_count": 150,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "product_id": "600074900717436163",
+            "data_docid": "7660341449698249425",
+            "gid": "5818597692978138624"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Staycool Cooling Media for Champion Ultracool/Mastercool Evap Cooler scp",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=gpcid:3498234113463817281,rds:PC_3498234113463817281%7CPROD_PC_3498234113463817281,headlineOfferDocid:5898065906853150313,catalogid:6681256079059352062,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Tractor Supply Company & more",
+          "more_sellers": true,
+          "seller": "Tractor Supply Company",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310347-1734-0139-0000-a3293188626c:5",
+          "price": {
+            "current": 88.99,
+            "currency": "USD",
+            "displayed_price": "$88.99"
+          },
+          "product_identifiers": {
+            "product_id": "6681256079059352062",
+            "data_docid": "4377801743199385939",
+            "gid": "3498234113463817281"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Polyester Pad Set for MasterCool Mmbt14",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=gpcid:14141241820424690272,rds:PC_14141241820424690272%7CPROD_PC_14141241820424690272,headlineOfferDocid:2997745702475871057,catalogid:2651353168098938520,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Home Depot & more\nFree delivery",
+          "more_sellers": true,
+          "seller": "Home Depot",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310347-1734-0139-0000-a3293188626c:6",
+          "price": {
+            "current": 28.16,
+            "currency": "USD",
+            "displayed_price": "$28.16"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.2,
+            "votes_count": 8,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "product_id": "2651353168098938520",
+            "data_docid": "1877190841675547072",
+            "gid": "14141241820424690272"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "MasterCool Pads FREE SHIPPING! PM500A - 48\" x 44-1/2\" x 12\" Deep",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=headlineOfferDocid:629747105997022409,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Metal Form Mfg.\nFree delivery",
+          "seller": "Metal Form Mfg.",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310347-1734-0139-0000-a3293188626c:7",
+          "price": {
+            "current": 387.2,
+            "currency": "USD",
+            "displayed_price": "$387.20"
+          },
+          "product_identifiers": {
+            "data_docid": "629747105997022409"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "MasterCool 12 in. Universal Rigid Media Set",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=gpcid:8353443395613700180,rds:PC_8353443395613700180%7CPROD_PC_8353443395613700180,headlineOfferDocid:2426711629057583370,catalogid:5435736005937362151,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Home Depot & more\nFree delivery by Sat",
+          "more_sellers": true,
+          "seller": "Home Depot",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310347-1734-0139-0000-a3293188626c:8",
+          "price": {
+            "current": 184.06,
+            "max_value": 191,
+            "currency": "USD",
+            "is_price_range": true,
+            "displayed_price": "$184.06 Usually $191"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.4,
+            "votes_count": 362,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "product_id": "5435736005937362151",
+            "data_docid": "7499616271143574090",
+            "gid": "8353443395613700180"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Staycool Cooling Media for Champion Ultracool/Mastercool ADA50/51 Evap Cooler scp140",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=gpcid:16994769797068832046,rds:PC_16994769797068832046%7CPROD_PC_16994769797068832046,headlineOfferDocid:6776027502002825932,catalogid:9001014945742039849,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Tractor Supply Company & more",
+          "more_sellers": true,
+          "seller": "Tractor Supply Company",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310347-1734-0139-0000-a3293188626c:9",
+          "price": {
+            "current": 69.99,
+            "currency": "USD",
+            "displayed_price": "$69.99"
+          },
+          "product_identifiers": {
+            "product_id": "9001014945742039849",
+            "data_docid": "4759531319480751311",
+            "gid": "16994769797068832046"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "MasterCool MCP12 Replacement Media/pad Set MCP12-pad",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=gpcid:18042180510957575107,rds:PC_18042180510957575107%7CPROD_PC_18042180510957575107,headlineOfferDocid:10332788281805806480,catalogid:14226319613360237861,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Lowe's\nFree delivery",
+          "seller": "Lowe's",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310347-1734-0139-0000-a3293188626c:10",
+          "price": {
+            "current": 89.98,
+            "regular": 30,
+            "currency": "USD",
+            "displayed_price": "$89.98 $30/ct"
+          },
+          "product_identifiers": {
+            "product_id": "14226319613360237861",
+            "data_docid": "15369153515552955929",
+            "gid": "18042180510957575107"
+          }
+        }
+      ]
+    },
+    {
+      "type": "ai_overview",
+      "rank_group": 1,
+      "rank_absolute": 4,
+      "page": 1,
+      "asynchronous_ai_overview": true
+    },
+    {
+      "type": "people_also_ask",
+      "rank_group": 1,
+      "rank_absolute": 5,
+      "page": 1,
+      "items": [
+        {
+          "type": "people_also_ask_element",
+          "title": "How often should you replace Mastercool pads?",
+          "expanded_element": [
+            {
+              "type": "people_also_ask_ai_overview_expanded_element",
+              "asynchronous_ai_overview": true
+            }
+          ]
+        },
+        {
+          "type": "people_also_ask_element",
+          "title": "Where can I buy Mastercool parts?",
+          "expanded_element": [
+            {
+              "type": "people_also_ask_ai_overview_expanded_element",
+              "asynchronous_ai_overview": true
+            }
+          ]
+        },
+        {
+          "type": "people_also_ask_element",
+          "title": "Is Mastercool still in business?",
+          "expanded_element": [
+            {
+              "type": "people_also_ask_ai_overview_expanded_element",
+              "asynchronous_ai_overview": true
+            }
+          ]
+        },
+        {
+          "type": "people_also_ask_element",
+          "title": "How often should evaporative cooler pads be replaced?",
+          "expanded_element": [
+            {
+              "type": "people_also_ask_ai_overview_expanded_element",
+              "asynchronous_ai_overview": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "popular_products",
+      "rank_group": 2,
+      "rank_absolute": 6,
+      "page": 1,
+      "title": "More products",
+      "items": [
+        {
+          "type": "popular_products_element",
+          "title": "Staycool Cooling Media for Champion Ultracool/Mastercool ADA50-12 Evap Cooler scp145",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=gpcid:4453093810298209383,rds:PC_4453093810298209383%7CPROD_PC_4453093810298209383,headlineOfferDocid:8968122667693801369,catalogid:6363679705299813577,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Tractor Supply Company & more",
+          "more_sellers": true,
+          "seller": "Tractor Supply Company",
+          "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTdfLvmxS4KBcMRCa9mQNFWEArKAimrWJdKF4WBtWuIJa1wqSfBIm226oetS47IT-Z_ji0DtUSTRWiqXpHLz6zDOEBond1dI2gauL1Uy1SsVSV63PpILX8F",
+          "price": {
+            "current": 103.99,
+            "currency": "USD",
+            "displayed_price": "$103.99"
+          },
+          "product_identifiers": {
+            "product_id": "6363679705299813577",
+            "data_docid": "6176200488949253917",
+            "gid": "4453093810298209383"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "22-1/2 x 41-1/4 x 12-Inch Replacement Rigid Media for Champion MasterCool",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=headlineOfferDocid:10347166552054844633,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Indoor Comfort Supply\nFree delivery",
+          "seller": "Indoor Comfort Supply",
+          "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQcF-xiiHCvMdS2yfIiMRljHBVjZCk1b2DgR4Va0zUZrq29hrk8We60U3r73AFcDYTV87bLDddXiKIIbgc7yT7KEyAWF3cKNCdCxkasAQ9v3DtmeLR2Orxe",
+          "price": {
+            "current": 179.99,
+            "currency": "USD",
+            "displayed_price": "$179.99"
+          },
+          "product_identifiers": {
+            "data_docid": "10347166552054844633"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Staycool Cooling Media for Mastercool MCP44/44a/59 Window Evaporative Cooler scpmc44",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=gpcid:2591577769681179792,rds:PC_2591577769681179792%7CPROD_PC_2591577769681179792,headlineOfferDocid:10370087183870117356,catalogid:13534428500708380216,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Tractor Supply Company & more",
+          "more_sellers": true,
+          "seller": "Tractor Supply Company",
+          "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSxKjy0uSBygiD__AJ8-DXee1K0U8jNq9Tcl0B3BKVXjAA2vi0zsJF5TABv0Q8-Jegd_j6GqBIbpQq7RPGc4jVuYKDh98gfRkEOnrMLcWaZ4gA9ZRGkobqF",
+          "price": {
+            "current": 38.99,
+            "currency": "USD",
+            "displayed_price": "$38.99"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 2.2,
+            "votes_count": 6,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "product_id": "13534428500708380216",
+            "data_docid": "9791074059377912645",
+            "gid": "2591577769681179792"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Hessaire Replacement Rigid Media for Evaporative Coolers Mastercool MCP44/MCP59",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=gpcid:4882468982390792484,rds:PC_4882468982390792484%7CPROD_PC_4882468982390792484,headlineOfferDocid:3503940190739709822,catalogid:14816753328313639350,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Home Depot & more\nFree delivery",
+          "more_sellers": true,
+          "seller": "Home Depot",
+          "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRBfxRNLHSXlPN2SCpJ9KxAjf3zp5gEebJslLDDMW-16zOTDmVSra6ZWV9rXkDynMScZ8d18KKo7dRQ58Rc4kYpwWEqRAMm1-oy-BoqfqqpIfao_FqNb8PY",
+          "price": {
+            "current": 53.69,
+            "regular": 13,
+            "currency": "USD",
+            "displayed_price": "$53.69 $13/ct"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.1,
+            "votes_count": 112,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "product_id": "14816753328313639350",
+            "data_docid": "13631568911634592977",
+            "gid": "4882468982390792484"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "3438 Dial 8 in. Grooved Rigid Media",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=gpcid:12989058644531225719,rds:PC_12989058644531225719%7CPROD_PC_12989058644531225719,headlineOfferDocid:15426143694105879897,catalogid:6670474994639198805,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Ace Hardware & more",
+          "more_sellers": true,
+          "seller": "Ace Hardware",
+          "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcR2soA2nPhhqtE8gh5vkKuC84hZcIlukDFLiAgdvBi0j298-jsBDPO3bEz2dAL0bwTekEBrxazT_7IzxiEzfxY3A2q8KxRVKMmoF2skmHZztX9pXPIa4zeC",
+          "price": {
+            "current": 119.99,
+            "currency": "USD",
+            "displayed_price": "$119.99"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 3.9,
+            "votes_count": 103,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "product_id": "6670474994639198805",
+            "data_docid": "17653994845448282219",
+            "gid": "12989058644531225719"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Staycool Cooling Media for Champion Ultracool/Mastercool ADA200-12 Evap Cooler scp600",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=gpcid:14002586140806890381,rds:PC_14002586140806890381%7CPROD_PC_14002586140806890381,headlineOfferDocid:1078985167310126282,catalogid:3003972701652058819,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Tractor Supply Company & more",
+          "more_sellers": true,
+          "seller": "Tractor Supply Company",
+          "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQBI5qAGuq4mSKCdsEmGCXPyNoQdMB_IZxDU-7f6aIY8F65MgzXkaZukdfjDvBOII3D3tJ1trfuJho1_0TW3NpOtsYTl3qhURke-ljTkw6lcBIo-CmXwZctSg",
+          "price": {
+            "current": 344.99,
+            "max_value": 486,
+            "currency": "USD",
+            "is_price_range": true,
+            "displayed_price": "$344.99 Usually $486"
+          },
+          "product_identifiers": {
+            "product_id": "3003972701652058819",
+            "data_docid": "10688212024217254278",
+            "gid": "14002586140806890381"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "MRCOOL 18\" x 38\" x 3\" CoolGuard Equipment Pad ep04",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=gpcid:3959291276433858377,rds:PC_3959291276433858377%7CPROD_PC_3959291276433858377,headlineOfferDocid:10696472955710480418,catalogid:12022632676468415533,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Buy Comfort Direct & more\nFree delivery",
+          "more_sellers": true,
+          "seller": "Buy Comfort Direct",
+          "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcS1JnrpG4-VArHi9d1KzV27Iq8KMU4Q5pXgFjXcAD5-fwLZzi7SeyMfac-YqY8XXkawOhD89NVfJ_aMn7UBlLhJOUZOLXBgedWR_FLWvrHlDEhSqkTC-7yWWA",
+          "price": {
+            "current": 51.73,
+            "max_value": 57,
+            "currency": "USD",
+            "is_price_range": true,
+            "displayed_price": "$51.73 Usually $57"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.8,
+            "votes_count": 41,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "product_id": "12022632676468415533",
+            "data_docid": "11055504193391719837",
+            "gid": "3959291276433858377"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "MASTERCOOL CHM110124-5 - Other Parts - Evaporative Cooler Parts",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=headlineOfferDocid:9583689521878580766,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Appliance Factory Parts",
+          "seller": "Appliance Factory Parts",
+          "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcS2xmA6QuGhs6tQkj04v6Fis9lYd-szEDs3bp0NG_gvShZQRN41cqBNO9UWY8I9PyAKFoQjaMwbM6ph3Bx5mKUeuVlPYKVuo14kMTLjjflyFr2lGMpQgz6Xdw",
+          "price": {
+            "current": 17.4,
+            "currency": "USD",
+            "displayed_price": "$17.40"
+          },
+          "product_identifiers": {
+            "data_docid": "9583689521878580766"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "MasterCool 41.25-Inches x 8-Inches x 28.88-Inches Cellulose Evaporative Cooler Replacement pad",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=headlineOfferDocid:17161953480818563917,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Saber Sales",
+          "seller": "Saber Sales",
+          "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQObiKDOk6uPt5kNr1iTJPUztyHngNXpMSAwKyrJN02mBcx57_CfruVF4cw2QeI4ZQrK9_c8W-O_1K97uJASAFeyISG78iwAbgACmjdyeqh5_iC0muR4lqbJQ",
+          "price": {
+            "current": 98.99,
+            "currency": "USD",
+            "displayed_price": "$98.99"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.4,
+            "votes_count": 362,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "data_docid": "17161953480818563917"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Dial Replacement Cooling Pad Set for Mobile MasterCool MMB10",
+          "url": "https://www.google.com/search?ibp=oshop&q=mastercool+replacement+pads&prds=headlineOfferDocid:6044036455979242695,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Indoor Comfort Supply",
+          "seller": "Indoor Comfort Supply",
+          "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRM8RAituq67s1EwOB8TEwcLWlyZmDScJxMrhq68cv2949KbNU7fOOTku-N7qDoKFA6LfLfr41NqwrayfdcvCwECXc3DHvf0N6QDgQmYzoAjxB_UfD89Mw8",
+          "price": {
+            "current": 42.41,
+            "regular": 21,
+            "currency": "USD",
+            "displayed_price": "$42.41 $21/ct"
+          },
+          "product_identifiers": {
+            "data_docid": "6044036455979242695"
+          }
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 3,
+      "rank_absolute": 7,
+      "page": 1,
+      "domain": "www.lowes.com",
+      "title": "MasterCool Replacement Pads for Evaporative Coolers",
+      "url": "https://www.lowes.com/pl/air-conditioners-fans/evaporative-cooler-accessories/mastercool/replacement-pad/4294859077-4294850983-4294400944",
+      "breadcrumb": "https://www.lowes.com › mastercool › replacement-pad",
+      "website_name": "Lowe's",
+      "is_image": true,
+      "checks": [
+        "is_image"
+      ],
+      "description": "Maintain peak efficiency with MasterCool replacement pads for evaporative coolers. MasterCool 24-in x 2-in x 35.5-in Cellulose 41.25-in x 8-in x 22.25-in",
+      "images": [
+        {
+          "type": "images_element",
+          "alt": "mastercool replacement pads from www.lowes.com",
+          "url": "https://www.lowes.com/pl/air-conditioners-fans/evaporative-cooler-accessories/mastercool/replacement-pad/4294859077-4294850983-4294400944",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSef1kT9hYfV-Kbvz4JvEm8Qh8mkIRW30S-QdvSZrdXtn5Y0PDEPCU1&usqp=CAE&s=10"
+        }
+      ],
+      "price": {
+        "current": 14,
+        "max_value": 198,
+        "currency": "USD",
+        "is_price_range": true,
+        "displayed_price": "$14 to $198"
+      },
+      "highlighted": [
+        "MasterCool 24-in x 2-in x 35.5-in"
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 4,
+      "rank_absolute": 8,
+      "page": 1,
+      "domain": "www.homedepot.com",
+      "title": "MasterCool - Evaporative Cooler Pads",
+      "url": "https://www.homedepot.com/b/Heating-Venting-Cooling-Evaporative-Coolers-Evaporative-Cooler-Parts-Accessories-Evaporative-Cooler-Pads/MasterCool/N-5yc1vZc6geZ3xk",
+      "breadcrumb": "https://www.homedepot.com › MasterCool",
+      "website_name": "The Home Depot",
+      "is_image": true,
+      "checks": [
+        "is_image"
+      ],
+      "description": "MasterCool Evaporative Cooler Pads products. MasterCoolMedia/​Pad Set Model# MCP44-PAD $124.86 6400 CFM 8 in.",
+      "images": [
+        {
+          "type": "images_element",
+          "alt": "mastercool replacement pads from www.homedepot.com",
+          "url": "https://www.homedepot.com/b/Heating-Venting-Cooling-Evaporative-Coolers-Evaporative-Cooler-Parts-Accessories-Evaporative-Cooler-Pads/MasterCool/N-5yc1vZc6geZ3xk",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQu0VVG9kCfxFBgCiPQ7OuLVdbp485fUf8XQ8dDrz7-qJASkggG5cqB&usqp=CAE&s=10"
+        }
+      ],
+      "price": {
+        "current": 95,
+        "max_value": 184,
+        "currency": "USD",
+        "is_price_range": true,
+        "displayed_price": "$95 to $184"
+      },
+      "highlighted": [
+        "MasterCool Evaporative Cooler Pads products"
+      ]
+    },
+    {
+      "type": "images",
+      "rank_group": 1,
+      "rank_absolute": 9,
+      "page": 1,
+      "title": "Images",
+      "items": [
+        {
+          "type": "images_element",
+          "alt": "MasterCool 3-Piece Replacement Rigid Media Set, MCP44-PAD",
+          "url": "https://www.amazon.com/MasterCool-3-Piece-Replacement-Rigid-MCP44-PAD/dp/B00IFVYQLU",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ23DPiHLY6X2d-KCdeSOGWf0StaVeO6JIuxki5DP66aSzWQ14AnLbUKRw&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "MasterCool MCP44 Replacement Pad Set (MCP44-PAD)",
+          "url": "https://www.sylvane.com/products/mastercool-mcp44-pad-set?srsltid=AY6E961Bd0RSQRvbLd9rGo6mfl1_QiDlxPx5_wdQ6vrGjAmeuafWVTzV",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNEMvJ4GzXMTkCgPFq20aHMkDGXviLKZc5l3f-ihh66AFBv7D79kQMWJk&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "Dial Replacement Cooling Pad Set for Mobile MasterCool MMB10",
+          "url": "https://indoorcomfortsupply.com/replacement-pad-mmb10-mobile-mastercool-3426/?srsltid=AY6E963NJiGZLcRdJTiJPWN8HQvoaMt58jmkDzEcC_42STNnFTBHjTIX",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJnaEg-yL-bQp85Fgd8ZMptE-ZpNAoWnWjLdKc9BIBhgGvPT6dQO_knBw&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "MasterCool Cellulose Evaporative Cooler Replacement Pad ...",
+          "url": "https://www.lowes.com/pd/MasterCool-Cellulose-Evaporative-Cooler-Replacement-Pad/1000152271",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxkYYkoYhXSmviKDj_Ng2i7GWx_CUynExUU0fASWVrtRkin-sCLNNkdos&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "Hessaire Replacement Rigid Media for Mastercool MCP44/MCP59 ...",
+          "url": "https://www.homedepot.com/p/Hessaire-Replacement-Rigid-Media-for-Mastercool-MCP44-MCP59-Evaporative-Coolers-CW1/305514980",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0rvmz4quozjZork_yQcGv2b3dgKOMvSK7RE_4DSmdkQvGNzCbooRGUQo&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "MasterCool Media/Pad Set MCP44-PAD - The Home Depot",
+          "url": "https://www.homedepot.com/p/MasterCool-Media-Pad-Set-MCP44-PAD/204959228",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQt4NhLtibiD0lEsHruXxg3XcHxxu9eFdhWigshUehUGA2FXo7rpReB5O8&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "29 x 41-1/4 x 12-Inch Replacement Rigid Media for Champion MasterCool",
+          "url": "https://indoorcomfortsupply.com/replacement-pad-29-x-41-1-4-x-12-ultracool-and-champion-mastercool-gpad122/?srsltid=AY6E962RZA7Jd8kjFYoWMty2z9MlmKTqX16jEV24efomM3Gt9NemDzrP",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSf9ZxtOQk4Z1CkqHjCdfFUMqmBDr6kav_wcbuwY1a0XM0Ka9yQ6jtl-Ao&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "MasterCool 41.25-in x 8-in x 22.25-in Cellulose Evaporative Cooler  Replacement pad",
+          "url": "https://www.lowes.com/pd/MasterCool-Cellulose-Evaporative-Cooler-Replacement-Pad/3956155",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStXpNzLRPT7aIAXmmJCoqGUFbUP1V94rEPwi1zfhkb2vhzVCAjZ-8WX1Y&s"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "rank_group": 1,
+      "rank_absolute": 10,
+      "page": 1,
+      "items": [
+        {
+          "type": "video_element",
+          "source": "YouTube · Forging Freedom TV",
+          "title": "Cheap Mastercool Evaporative Cooler Pad Replacement Hack",
+          "timestamp": "2022-06-15 00:00:00 +00:00",
+          "url": "https://www.youtube.com/watch?v=Z43O83hnZFQ"
+        },
+        {
+          "type": "video_element",
+          "source": "YouTube · Tinker Master",
+          "title": "Mastercool MCP59 Slim Swamp Cooler Pad Media Upgrade",
+          "timestamp": "2025-04-01 00:00:00 +00:00",
+          "url": "https://www.youtube.com/watch?v=acBWEQL52fI"
+        },
+        {
+          "type": "video_element",
+          "source": "YouTube · MasterCool",
+          "title": "MASTERCOOL - How To Change Pads in Your Cooler",
+          "timestamp": "2019-05-14 00:00:00 +00:00",
+          "url": "https://www.youtube.com/watch?v=1kpF2nAN6hc"
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 5,
+      "rank_absolute": 11,
+      "page": 1,
+      "domain": "indoorcomfortsupply.com",
+      "title": "36.6 x 44.75 x 12-in. Rigid Media for MasterCool 100 Series",
+      "url": "https://indoorcomfortsupply.com/36-6-tall-x-44-75-wide-x-12-deep-pads-for-mastercool-as-ad100-sas-sad100/?srsltid=AY6E962NC_XDFrL68InqNRIMeaEwasme_O8RqHNCD-KBj9uY_z22sHMh",
+      "breadcrumb": "https://indoorcomfortsupply.com › 36-6-tall-x-44-75-wi...",
+      "website_name": "Indoor Comfort Supply",
+      "is_image": true,
+      "checks": [
+        "is_image"
+      ],
+      "description": "36.6\" x 44.75\" x 12\" evaporative cooler pads for Mastercool AS/AD100. MSRP: Now: $199.00. Read more",
+      "images": [
+        {
+          "type": "images_element",
+          "alt": "mastercool replacement pads from indoorcomfortsupply.com",
+          "url": "https://indoorcomfortsupply.com/36-6-tall-x-44-75-wide-x-12-deep-pads-for-mastercool-as-ad100-sas-sad100/?srsltid=AY6E962NC_XDFrL68InqNRIMeaEwasme_O8RqHNCD-KBj9uY_z22sHMh",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlV60-lS0weHQGGm_zTmEVVMinJ4WEmfeXzdHPJWjYrfFfg7aYgUym&usqp=CAE&s=10"
+        }
+      ],
+      "price": {
+        "current": 199,
+        "currency": "USD",
+        "displayed_price": "$199.00"
+      },
+      "highlighted": [
+        "36.6\" x 44.75\" x 12\" evaporative cooler pads"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://indoorcomfortsupply.com/36-6-tall-x-44-75-wide-x-12-deep-pads-for-mastercool-as-ad100-sas-sad100/?srsltid=AY6E962NC_XDFrL68InqNRIMeaEwasme_O8RqHNCD-KBj9uY_z22sHMh#:~:text=%24199.00",
+          "domain": "indoorcomfortsupply.com"
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 6,
+      "rank_absolute": 12,
+      "page": 1,
+      "domain": "www.mfmcastore.com",
+      "title": "MasterCool Pads FREE SHIPPING!",
+      "url": "https://www.mfmcastore.com/p-43-mastercool-pads-free-shipping.aspx",
+      "breadcrumb": "https://www.mfmcastore.com › p-43-mastercool-pads-fr...",
+      "website_name": "mfmcastore.com",
+      "is_image": true,
+      "checks": [
+        "is_image"
+      ],
+      "description": "MasterCool evaporative media pads. Price: $171.50 Everyday. Replacement media pads for 4500 CFM Models with 8\" deep media, Regular Price: $239.00 Everyday Low ...",
+      "images": [
+        {
+          "type": "images_element",
+          "alt": "mastercool replacement pads from www.mfmcastore.com",
+          "url": "https://www.mfmcastore.com/p-43-mastercool-pads-free-shipping.aspx",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbSm7XJ-LdtsQvXpsZgPuR7br7ROmC993ASFPUNbSDZMcX_r1ANNrm&usqp=CAE&s=10"
+        }
+      ],
+      "price": {
+        "current": 135,
+        "max_value": 490,
+        "currency": "USD",
+        "is_price_range": true,
+        "displayed_price": "$135 to $490"
+      },
+      "highlighted": [
+        "MasterCool evaporative media pads"
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 7,
+      "rank_absolute": 13,
+      "page": 1,
+      "domain": "www.homedepot.com",
+      "title": "6400 CFM 8 in. Universal Rigid Media for Evaporative Cooler",
+      "url": "https://www.homedepot.com/p/MasterCool-6400-CFM-8-in-Universal-Rigid-Media-for-Evaporative-Cooler-110133-2/202645543",
+      "breadcrumb": "https://www.homedepot.com › MasterCool-6400-CFM-8...",
+      "website_name": "The Home Depot",
+      "is_image": true,
+      "checks": [
+        "is_image"
+      ],
+      "description": "Set consists of 1 back pad, two side pads and replacement pegs for quick, easy installation. View Product ...",
+      "images": [
+        {
+          "type": "images_element",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLUbEnqqJmcqL2ydRIvD4LnsSXwC2B9Fj6bclnu92Ku25bpoLM-4NFYE8&s"
+        },
+        {
+          "type": "images_element",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiiNBwoj-rJkSec8pYuVIwbPV-FgKE6yw8PRi7klpcd-4bAYxXlTu6KaY&s"
+        },
+        {
+          "type": "images_element",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsPbUZa_ZWfkQcrfT4GMXf5lwNGP6wuSTxoGWzT5gTqiEbO_wDhD1_1HFqbApxXgZjLhZC&s"
+        }
+      ],
+      "rating": {
+        "rating_type": "Max5",
+        "value": 4.5,
+        "votes_count": 160,
+        "rating_max": 5
+      },
+      "price": {
+        "current": 139,
+        "currency": "USD",
+        "displayed_price": "$139.00"
+      },
+      "highlighted": [
+        "1 back pad, two side pads and replacement pegs"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://www.homedepot.com/p/MasterCool-6400-CFM-8-in-Universal-Rigid-Media-for-Evaporative-Cooler-110133-2/202645543#:~:text=Set%20consists%20of%201%20back,View%20Product",
+          "domain": "www.homedepot.com"
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 8,
+      "rank_absolute": 14,
+      "page": 1,
+      "domain": "www.youtube.com",
+      "title": "Cheap Mastercool Evaporative Cooler Pad Replacement ...",
+      "url": "https://www.youtube.com/watch?v=Z43O83hnZFQ",
+      "breadcrumb": "20.5K+ views  ·  4 years ago",
+      "website_name": "YouTube · Forging Freedom TV",
+      "checks": [
+        "from_web"
+      ],
+      "description": "The Mastercool replacement cooling pads from Mastercool are over $100 dollars to replace. Watch how I solve the problem cheaply for less ...",
+      "highlighted": [
+        "Mastercool replacement",
+        "pads",
+        "Mastercool"
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 9,
+      "rank_absolute": 15,
+      "page": 1,
+      "domain": "www.youtube.com",
+      "title": "MASTERCOOL - How To Change Pads in Your Cooler",
+      "url": "https://www.youtube.com/watch?v=1kpF2nAN6hc",
+      "breadcrumb": "22.4K+ views  ·  7 years ago",
+      "website_name": "YouTube · MasterCool",
+      "checks": [
+        "from_web"
+      ],
+      "description": "MASTERCOOL - How To Change Pads in Your Cooler … 15-min Evaporative Swamp Cooler. Cheap Mastercool Evaporative cooler pads.",
+      "highlighted": [
+        "MASTERCOOL - How To Change Pads in Your Cooler"
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 10,
+      "rank_absolute": 16,
+      "page": 1,
+      "domain": "www.tractorsupply.com",
+      "title": "MasterCool Universal Rigid Media Pad for Select ...",
+      "url": "https://www.tractorsupply.com/tsc/product/mastercool-8-in-universal-rigid-media-for-4800-cfm-evaporative-coolers",
+      "breadcrumb": "https://www.tractorsupply.com › tsc › product › masterc...",
+      "website_name": "Tractor Supply",
+      "is_image": true,
+      "checks": [
+        "is_image",
+        "from_web"
+      ],
+      "description": "Keep your evaporative cooler operating at optimal levels with our MasterCool Universal Rigid Media Set. It is made with premium Munter's CELdek Media Pad. Read more",
+      "images": [
+        {
+          "type": "images_element",
+          "alt": "mastercool replacement pads from www.tractorsupply.com",
+          "url": "https://www.tractorsupply.com/tsc/product/mastercool-8-in-universal-rigid-media-for-4800-cfm-evaporative-coolers",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310347-1734-0139-0000-a3293188626c:11"
+        }
+      ],
+      "rating": {
+        "rating_type": "Max5",
+        "value": 4.5,
+        "votes_count": 19,
+        "rating_max": 5
+      },
+      "price": {
+        "current": 99.99,
+        "currency": "USD",
+        "displayed_price": "$99.99"
+      },
+      "highlighted": [
+        "MasterCool Universal Rigid Media Set"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://www.tractorsupply.com/tsc/product/mastercool-8-in-universal-rigid-media-for-4800-cfm-evaporative-coolers#:~:text=Keep%20your%20evaporative%20cooler%20operating,premium%20Munter's%20CELdek%20Media%20Pad.",
+          "domain": "www.tractorsupply.com"
+        }
+      ]
+    },
+    {
+      "type": "related_searches",
+      "rank_group": 1,
+      "rank_absolute": 17,
+      "page": 1,
+      "items": [
+        "Mastercool replacement pads home depot",
+        "Mastercool mcp44 pads",
+        "Mastercool replacement pads evaporative cooler",
+        "Mastercool replacement pads amazon",
+        "MasterCool Pads 12-inch",
+        "Mastercool pads 40x28x12",
+        "MasterCool Pads 40x28x8",
+        "Mastercool pads sizes"
+      ]
+    }
+  ]
+}

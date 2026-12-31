@@ -5,9 +5,15 @@
 import { defaultLang, siteUrl } from '~/i18n/utils';
 
 export interface Props {
-  type: 'Organization' | 'WebSite' | 'BreadcrumbList' | 'Product' | 'CollectionPage' | 'ContactPage' | 'Article' | 'FAQPage';
+  type: 'Organization' | 'WebSite' | 'BreadcrumbList' | 'Product' | 'CollectionPage' | 'ContactPage' | 'Article' | 'FAQPage' | 'WebApplication';
   items?: { name: string; url: string }[];
   faqs?: { question: string; answer: string }[];
+  webApp?: {
+    name: string;
+    description: string;
+    url: string;
+    applicationCategory?: string;
+  };
   collection?: {
     name: string;
     description: string;
@@ -34,7 +40,7 @@ export interface Props {
   };
 }
 
-const { type, items, faqs, collection, product, article } = Astro.props;
+const { type, items, faqs, webApp, collection, product, article } = Astro.props;
 const locale = (Astro.currentLocale as string) || defaultLang;
 const baseUrl = siteUrl(Astro.site);
 const inLanguage = locale === 'en' ? 'en-US' : locale === 'ar' ? 'ar-SA' : 'es-MX';
@@ -231,6 +237,31 @@ if (type === 'FAQPage' && faqs?.length) {
         text: faq.answer,
       },
     })),
+    inLanguage,
+  });
+}
+
+if (type === 'WebApplication' && webApp) {
+  jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: webApp.name,
+    description: webApp.description,
+    url: `${baseUrl}${webApp.url}`,
+    applicationCategory: webApp.applicationCategory || 'UtilitiesApplication',
+    operatingSystem: 'All',
+    browserRequirements: 'Requires JavaScript',
+    isAccessibleForFree: true,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'EVAPFit',
+      url: baseUrl,
+    },
     inLanguage,
   });
 }

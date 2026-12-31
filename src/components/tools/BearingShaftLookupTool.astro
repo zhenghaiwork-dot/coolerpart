@@ -1,0 +1,568 @@
+---
+import { Icon } from 'astro-icon/components';
+import {
+  BEARING_CATALOG_RECORDS,
+  BEARING_LOOKUP_TOOL_PATH,
+  BEARING_TOOL_COPY,
+} from '~/data/bearing-lookup-tool';
+import { V_BELT_TOOL_PATH } from '~/data/v-belt-tool';
+import { localeLink, type Locale } from '~/i18n/utils';
+
+interface Props {
+  locale: Locale;
+  compact?: boolean;
+}
+
+const { locale, compact = false } = Astro.props;
+const c = BEARING_TOOL_COPY[locale];
+const L = (path: string) => localeLink(path, locale);
+const forwardArrow = locale === 'ar' ? 'tabler:arrow-left' : 'tabler:arrow-right';
+const pfx = compact ? 'bl-e' : 'bl-p';
+
+const exampleCodes = [
+  'UCP204-12',
+  'UCP204',
+  'UCFL204-12',
+  'SA204-12',
+  'KP002',
+  'SKP002',
+  '6204RS',
+  '6204-2RZ',
+  '6200-2RS',
+  'UC201',
+];
+
+const clientPayload = {
+  locale,
+  inquiryUrl: L('/inquiry'),
+  findPartUrl: L('/find-a-part'),
+  bearings: BEARING_CATALOG_RECORDS.map((b) => ({
+    slug: b.slug,
+    href: L(b.href),
+    code: b.code,
+    aliases: b.aliases,
+    kind: b.kind,
+    name: b.name[locale],
+    boreMm: b.boreMm,
+    boreDisplay: b.boreDisplay[locale],
+    odMm: b.odMm,
+    widthMm: b.widthMm,
+    dimsVerifiedInCatalog: b.dimsVerifiedInCatalog,
+    housingOrSeal: b.housingOrSeal[locale],
+    lockStyle: b.lockStyle[locale],
+    weightDisplay: b.weightDisplay,
+    note: b.note[locale],
+  })),
+  copy: {
+    alertMetricUcp204Title: c.alertMetricUcp204Title,
+    alertMetricUcp204Body: c.alertMetricUcp204Body,
+    alertNonStockTitle: c.alertNonStockTitle,
+    alertNonStockUcfl: c.alertNonStockUcfl,
+    alertNonStockSa: c.alertNonStockSa,
+    alertNonStockUcp214: c.alertNonStockUcp214,
+    alert6204NoSuffix: c.alert6204NoSuffix,
+    alertNoMatch: c.alertNoMatch,
+    badgeCatalog: c.badgeCatalog,
+    badgeConfirmIso: c.badgeConfirmIso,
+    colCode: c.colCode,
+    colBore: c.colBore,
+    colOdWidth: c.colOdWidth,
+    colHousing: c.colHousing,
+    colLock: c.colLock,
+    viewProduct: c.viewProduct,
+    quoteThisSku: c.quoteThisSku,
+    findPartCta: c.missingCta,
+    copyCta: c.copyCta,
+    copiedCta: c.copiedCta,
+    specHeader: c.specHeader,
+    specCode: c.specCode,
+    specKind: c.specKind,
+    specBore: c.specBore,
+    specQty: c.specQty,
+    specCandidate: c.specCandidate,
+    specNotes: c.specNotes,
+    specDisclaimer: c.specDisclaimer,
+    kindAny: c.kindAny,
+    kindPillow: c.kindPillow,
+    kindBall: c.kindBall,
+    boreAny: c.boreAny,
+  },
+};
+---
+
+<div
+  class={`bearing-lookup-tool rounded-[8px] border border-[#DCE2E8] bg-white shadow-[0_2px_10px_rgba(15,23,42,0.03)] dark:border-slate-700 dark:bg-[#161E27] ${compact ? 'p-5 sm:p-6' : 'p-5 sm:p-8'}`}
+  data-bearing-tool
+>
+  <script is:inline type="application/json" data-bearing-tool-config set:html={JSON.stringify(clientPayload)} />
+
+  {compact && (
+    <div class="mb-5 flex flex-wrap items-start justify-between gap-3 border-b border-[#E2E7EC] pb-4 dark:border-slate-700">
+      <div class="max-w-2xl">
+        <p class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#0B5FA5] dark:text-[#55A9F0]">
+          <Icon name="tabler:settings" class="h-4 w-4" />
+          <span>{c.kicker}</span>
+        </p>
+        <h2 class="mt-1 text-xl font-bold tracking-[-0.015em] text-[#1B2430] dark:text-white">{c.title}</h2>
+      </div>
+      <a
+        href={L(BEARING_LOOKUP_TOOL_PATH)}
+        class="inline-flex h-9 items-center gap-1.5 rounded-[4px] border border-[#BCC5CF] bg-white px-3.5 text-xs font-semibold text-[#1B2430] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"
+      >
+        <span>{c.openFullTool}</span>
+        <Icon name={forwardArrow} class="h-3.5 w-3.5" />
+      </a>
+    </div>
+  )}
+
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+    <div class="min-w-0 space-y-6">
+      <!-- Mode tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-2" role="tablist">
+          {[
+            { value: 'code', label: c.modeCode },
+            { value: 'bore', label: c.modeBore },
+            { value: 'missing', label: c.modeMissing },
+          ].map((m, i) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={i === 0 ? 'true' : 'false'}
+              data-bl-mode={m.value}
+              class={`h-9 rounded-[4px] border px-3.5 text-xs font-semibold transition-colors ${i === 0 ? 'border-[#0B5FA5] bg-[#0B5FA5] text-white' : 'border-[#BCC5CF] bg-white text-[#1B2430] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100'}`}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+        <button type="button" data-bl-reset class="text-xs font-semibold text-[#0B5FA5] hover:underline dark:text-[#55A9F0]">{c.resetBtn}</button>
+      </div>
+
+      <!-- Mode A: Code search -->
+      <div class="space-y-4" data-bl-panel="code">
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-code`}>{c.codeLabel}</label>
+          <input
+            id={`${pfx}-code`}
+            type="text"
+            dir="ltr"
+            data-bf="code"
+            placeholder={c.codePlaceholder}
+            class="h-11 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-3 text-base font-semibold tracking-wide text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white"
+          />
+          <div class="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-[#6B7785] dark:text-slate-400">
+            <span>{c.codeExamples}</span>
+            {exampleCodes.map((ex) => (
+              <button
+                type="button"
+                data-bl-example={ex}
+                class="rounded-[4px] border border-[#DCE2E8] bg-[#F5F7F9] px-2 py-0.5 font-mono text-xs text-[#1B2430] hover:border-[#0B5FA5] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200"
+              >
+                {ex}
+              </button>
+            ))}
+          </div>
+          <p class="mt-1.5 text-xs text-[#6B7785] dark:text-slate-400">{c.parseHint}</p>
+        </div>
+      </div>
+
+      <!-- Mode B: Bore & housing filter -->
+      <div class="hidden space-y-4" data-bl-panel="bore">
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-kind`}>{c.kindLabel}</label>
+            <select id={`${pfx}-kind`} data-bf="kind" class="h-10 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-3 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white">
+              <option value="">{c.kindAny}</option>
+              <option value="pillow_block">{c.kindPillow}</option>
+              <option value="ball_bearing">{c.kindBall}</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-bore`}>{c.boreLabel}</label>
+            <select id={`${pfx}-bore`} data-bf="bore" class="h-10 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-3 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white">
+              <option value="">{c.boreAny}</option>
+              <option value="10" dir="ltr">10 mm (6200-2RS ISO ref)</option>
+              <option value="12" dir="ltr">12 mm (UC201 block)</option>
+              <option value="15" dir="ltr">15 mm (KP002 / SKP002)</option>
+              <option value="19.05" dir="ltr">3/4″ / 19.05 mm (UCP204-12)</option>
+              <option value="20" dir="ltr">20 mm (6204RS / 6204-2RZ)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode C: Unreadable / rusted -->
+      <div class="hidden rounded-[4px] border border-[#DCE2E8] bg-[#F8FAFC] p-4 dark:border-slate-700 dark:bg-slate-800/50" data-bl-panel="missing">
+        <h3 class="text-sm font-bold text-[#1B2430] dark:text-white">{c.missingTitle}</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-[#4E5D6C] dark:text-slate-300">{c.missingBody}</p>
+        <a
+          href={L('/find-a-part')}
+          class="mt-3 inline-flex h-9 items-center gap-1.5 rounded-[4px] bg-[#1B2430] px-4 text-xs font-semibold text-white hover:bg-[#121820] dark:bg-[#0B5FA5]"
+        >
+          <Icon name="tabler:search" class="h-3.5 w-3.5" />
+          <span>{c.missingCta}</span>
+        </a>
+      </div>
+
+      <!-- Shared qty + notes -->
+      <div class="grid gap-3 border-t border-[#E2E7EC] pt-5 sm:grid-cols-[120px_1fr] dark:border-slate-700" data-bl-shared>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-qty`}>{c.qtyLabel}</label>
+          <input id={`${pfx}-qty`} type="number" min="1" step="1" value="1" dir="ltr" data-bf="qty" class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm tabular-nums text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-notes`}>{c.notesLabel}</label>
+          <input id={`${pfx}-notes`} type="text" data-bf="notes" placeholder={c.notesPlaceholder} class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
+        </div>
+      </div>
+
+      <!-- Alerts + matched catalog results -->
+      <div class="space-y-3 border-t border-[#E2E7EC] pt-5 dark:border-slate-700" data-bl-results-wrap>
+        <div>
+          <h3 class="text-sm font-bold text-[#1B2430] dark:text-white">{c.resultsTitle}</h3>
+          <p class="mt-0.5 text-xs text-[#4E5D6C] dark:text-slate-400">{c.resultsSubtitle}</p>
+        </div>
+        <div class="space-y-3" data-bl-alerts aria-live="polite"></div>
+        <div class="space-y-3" data-bl-results aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- Sticky summary sidebar -->
+    <aside class="space-y-4 lg:sticky lg:top-20">
+      <div class="rounded-[8px] border border-[#1B2430] bg-[#1B2430] p-5 text-white dark:border-slate-600 dark:bg-[#0E141B]">
+        <h3 class="text-sm font-bold uppercase tracking-wide text-[#7CC0F5]">{c.summaryTitle}</h3>
+        <div class="mt-3 space-y-2 text-xs text-slate-200" data-bl-summary aria-live="polite"></div>
+        <div class="mt-4 space-y-2.5">
+          <button
+            type="button"
+            data-bl-submit
+            class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-[4px] bg-[#0B5FA5] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#084D85]"
+          >
+            <Icon name="tabler:send" class="h-4 w-4 shrink-0" />
+            <span>{c.primaryCta}</span>
+          </button>
+          <button
+            type="button"
+            data-bl-copy
+            class="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-[4px] border border-white/25 bg-white/5 px-4 text-xs font-semibold text-white transition-colors hover:bg-white/15"
+          >
+            <Icon name="tabler:copy" class="h-3.5 w-3.5 shrink-0" />
+            <span data-bl-copy-label>{c.copyCta}</span>
+          </button>
+        </div>
+        <p class="mt-3 text-xs leading-relaxed text-slate-400">{c.summaryNote}</p>
+      </div>
+
+      <div class="rounded-[8px] border border-[#DCE2E8] bg-[#F8FAFC] p-4 dark:border-slate-700 dark:bg-[#141C25]">
+        <h3 class="text-xs font-bold uppercase tracking-wide text-[#1B2430] dark:text-slate-200">{c.beltCrossTitle}</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-[#4E5D6C] dark:text-slate-300">{c.beltCrossBody}</p>
+        <a
+          href={L(V_BELT_TOOL_PATH)}
+          class="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#0B5FA5] hover:underline dark:text-[#7CC0F5]"
+        >
+          <span>{c.beltCrossCta}</span>
+          <Icon name={forwardArrow} class="h-3.5 w-3.5" />
+        </a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+  interface BearingRec {
+    slug: string;
+    href: string;
+    code: string;
+    aliases: string[];
+    kind: 'pillow_block' | 'ball_bearing';
+    name: string;
+    boreMm: number;
+    boreDisplay: string;
+    odMm: number | null;
+    widthMm: number | null;
+    dimsVerifiedInCatalog: boolean;
+    housingOrSeal: string;
+    lockStyle: string;
+    weightDisplay: string | null;
+    note: string;
+  }
+  interface Cfg {
+    locale: string;
+    inquiryUrl: string;
+    findPartUrl: string;
+    bearings: BearingRec[];
+    copy: Record<string, string>;
+  }
+
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const norm = (s: string) => s.toUpperCase().replace(/[\s\-_″"']+/g, '');
+
+  function initBearingTool(root: HTMLElement) {
+    if (root.dataset.initialized === 'true') return;
+    root.dataset.initialized = 'true';
+    const cfg = JSON.parse(root.querySelector<HTMLScriptElement>('[data-bearing-tool-config]')?.textContent || '{}') as Cfg;
+    const t = cfg.copy;
+
+    const modeBtns = root.querySelectorAll<HTMLButtonElement>('[data-bl-mode]');
+    const panels = root.querySelectorAll<HTMLElement>('[data-bl-panel]');
+    const sharedBox = root.querySelector<HTMLElement>('[data-bl-shared]')!;
+    const resultsWrap = root.querySelector<HTMLElement>('[data-bl-results-wrap]')!;
+    const alertsHost = root.querySelector<HTMLElement>('[data-bl-alerts]')!;
+    const resultsHost = root.querySelector<HTMLElement>('[data-bl-results]')!;
+    const summaryHost = root.querySelector<HTMLElement>('[data-bl-summary]')!;
+    const submitBtn = root.querySelector<HTMLButtonElement>('[data-bl-submit]')!;
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-bl-copy]')!;
+    const copyLabel = root.querySelector<HTMLElement>('[data-bl-copy-label]')!;
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-bl-reset]')!;
+
+    const fCode = root.querySelector<HTMLInputElement>('[data-bf="code"]')!;
+    const fKind = root.querySelector<HTMLSelectElement>('[data-bf="kind"]')!;
+    const fBore = root.querySelector<HTMLSelectElement>('[data-bf="bore"]')!;
+    const fQty = root.querySelector<HTMLInputElement>('[data-bf="qty"]')!;
+    const fNotes = root.querySelector<HTMLInputElement>('[data-bf="notes"]')!;
+
+    let mode: 'code' | 'bore' | 'missing' = 'code';
+
+    function setMode(next: 'code' | 'bore' | 'missing') {
+      mode = next;
+      modeBtns.forEach((b) => {
+        const active = b.dataset.blMode === next;
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+        b.className = active
+          ? 'h-9 rounded-[4px] border border-[#0B5FA5] bg-[#0B5FA5] px-3.5 text-xs font-semibold text-white'
+          : 'h-9 rounded-[4px] border border-[#BCC5CF] bg-white px-3.5 text-xs font-semibold text-[#1B2430] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100';
+      });
+      panels.forEach((p) => p.classList.toggle('hidden', p.dataset.blPanel !== next));
+      sharedBox.classList.toggle('hidden', next === 'missing');
+      resultsWrap.classList.toggle('hidden', next === 'missing');
+      update();
+    }
+
+    function computeMatches(): { matched: BearingRec[]; alerts: string[] } {
+      const alerts: string[] = [];
+      if (mode === 'bore') {
+        const kind = fKind.value;
+        const bore = fBore.value ? Number(fBore.value) : 0;
+        const matched = cfg.bearings.filter((b) => {
+          if (kind && b.kind !== kind) return false;
+          if (bore && Math.abs(b.boreMm - bore) > 0.01) return false;
+          return true;
+        });
+        return { matched, alerts };
+      }
+
+      const raw = fCode.value.trim();
+      if (!raw) return { matched: cfg.bearings, alerts };
+
+      const q = norm(raw);
+      // Trap 1: Metric UCP204 / UC204 (20 mm) vs UCP204-12 (19.05 mm)
+      if ((q === 'UCP204' || q === 'UC204' || q === 'UCP20420') && !q.includes('12')) {
+        alerts.push(`
+          <div class="rounded-[4px] border border-[#F0B4B4] bg-[#FEF2F2] p-3.5 text-xs leading-relaxed text-[#7F1D1D] dark:border-red-800 dark:bg-red-950/35 dark:text-red-200" role="alert">
+            <strong class="block">${esc(t.alertMetricUcp204Title)}</strong>
+            <span class="mt-1 block">${esc(t.alertMetricUcp204Body)}</span>
+            <a href="${esc(cfg.findPartUrl)}" class="mt-2 inline-flex font-bold text-[#0B5FA5] underline dark:text-[#7CC0F5]">${esc(t.findPartCta)}</a>
+          </div>
+        `);
+        return { matched: [], alerts };
+      }
+
+      // Trap 2: UCFL204-12 (2-bolt oval flange)
+      if (q.startsWith('UCFL204')) {
+        alerts.push(`
+          <div class="rounded-[4px] border border-[#E5C98E] bg-[#FFFBEB] p-3.5 text-xs leading-relaxed text-[#78350F] dark:border-amber-800 dark:bg-amber-950/35 dark:text-amber-200" role="status">
+            <strong class="block">${esc(t.alertNonStockTitle)}</strong>
+            <span class="mt-1 block">${esc(t.alertNonStockUcfl)}</span>
+            <a href="${esc(cfg.findPartUrl)}" class="mt-2 inline-flex font-bold text-[#0B5FA5] underline dark:text-[#7CC0F5]">${esc(t.findPartCta)}</a>
+          </div>
+        `);
+        return { matched: [], alerts };
+      }
+
+      // Trap 3: SA204-12 (eccentric collar insert)
+      if (q.startsWith('SA204')) {
+        alerts.push(`
+          <div class="rounded-[4px] border border-[#E5C98E] bg-[#FFFBEB] p-3.5 text-xs leading-relaxed text-[#78350F] dark:border-amber-800 dark:bg-amber-950/35 dark:text-amber-200" role="status">
+            <strong class="block">${esc(t.alertNonStockTitle)}</strong>
+            <span class="mt-1 block">${esc(t.alertNonStockSa)}</span>
+            <a href="${esc(cfg.findPartUrl)}" class="mt-2 inline-flex font-bold text-[#0B5FA5] underline dark:text-[#7CC0F5]">${esc(t.findPartCta)}</a>
+          </div>
+        `);
+        return { matched: [], alerts };
+      }
+
+      // Trap 4: UCP214 (heavy industrial ~70 mm)
+      if (q.startsWith('UCP214') || q.startsWith('UC214')) {
+        alerts.push(`
+          <div class="rounded-[4px] border border-[#E5C98E] bg-[#FFFBEB] p-3.5 text-xs leading-relaxed text-[#78350F] dark:border-amber-800 dark:bg-amber-950/35 dark:text-amber-200" role="status">
+            <strong class="block">${esc(t.alertNonStockTitle)}</strong>
+            <span class="mt-1 block">${esc(t.alertNonStockUcp214)}</span>
+          </div>
+        `);
+        return { matched: [], alerts };
+      }
+
+      // Generic 6204 without suffix -> show both 6204RS & 6204-2RZ + reminder
+      if (q === '6204') {
+        alerts.push(`
+          <div class="rounded-[4px] border border-[#B6D4EC] bg-[#F2F7FC] p-3 text-xs text-[#3F4D5A] dark:border-sky-800 dark:bg-sky-950/30 dark:text-slate-300">
+            ${esc(t.alert6204NoSuffix)}
+          </div>
+        `);
+        return {
+          matched: cfg.bearings.filter((b) => b.code.startsWith('6204')),
+          alerts,
+        };
+      }
+
+      const matched = cfg.bearings.filter((b) => {
+        if (norm(b.code) === q || norm(b.code).includes(q) || q.includes(norm(b.code))) return true;
+        return b.aliases.some((a) => {
+          const na = norm(a);
+          return na === q || (q.length >= 4 && (na.includes(q) || q.includes(na)));
+        });
+      });
+
+      if (matched.length === 0) {
+        alerts.push(`
+          <div class="rounded-[4px] border border-[#DCE2E8] bg-[#F8FAFC] p-4 text-xs text-[#4E5D6C] dark:border-slate-700 dark:bg-slate-800/50 dark:text-slate-300">
+            ${esc(t.alertNoMatch)} <a href="${esc(cfg.findPartUrl)}" class="font-bold text-[#0B5FA5] underline dark:text-[#7CC0F5]">${esc(t.findPartCta)}</a>
+          </div>
+        `);
+      }
+
+      return { matched, alerts };
+    }
+
+    function buildSpec(selectedSlug?: string): string {
+      const qty = Math.max(1, parseInt(fQty.value || '1', 10) || 1);
+      const lines = [t.specHeader];
+      if (mode === 'code' && fCode.value.trim()) lines.push(`${t.specCode}: ${fCode.value.trim()}`);
+      if (mode === 'bore') {
+        if (fKind.value) lines.push(`${t.specKind}: ${fKind.value === 'pillow_block' ? t.kindPillow : t.kindBall}`);
+        if (fBore.value) lines.push(`${t.specBore}: ${fBore.value} mm`);
+      }
+      if (selectedSlug) lines.push(`${t.specCandidate}: ${selectedSlug}`);
+      lines.push(`${t.specQty}: ${qty} pcs`);
+      if (fNotes.value.trim()) lines.push(`${t.specNotes}: ${fNotes.value.trim()}`);
+      lines.push(t.specDisclaimer);
+      return lines.join('\n');
+    }
+
+    function goInquiry(selectedSlug?: string) {
+      const spec = buildSpec(selectedSlug);
+      const model = selectedSlug || fCode.value.trim() || 'Cooler bearing unit';
+      const quantity = String(Math.max(1, parseInt(fQty.value || '1', 10) || 1));
+      try {
+        sessionStorage.setItem(
+          'evapfit-tool-rfq',
+          JSON.stringify({ model, quantity, spec, source: 'tool-bearing-shaft-lookup', cta: 'bearing-lookup-quote' })
+        );
+      } catch {}
+      const qs = new URLSearchParams({
+        source: 'tool-bearing-shaft-lookup',
+        cta: 'bearing-lookup-quote',
+        model,
+        quantity,
+      });
+      if (spec.length < 900) qs.set('spec', spec);
+      window.location.href = `${cfg.inquiryUrl}?${qs.toString()}`;
+    }
+
+    function update() {
+      const { matched, alerts } = computeMatches();
+      alertsHost.innerHTML = alerts.join('');
+
+      const sLines: string[] = [];
+      if (mode === 'code' && fCode.value.trim()) sLines.push(`<div><span class="text-slate-400">${esc(t.specCode)}:</span> <strong dir="ltr">${esc(fCode.value.trim())}</strong></div>`);
+      if (mode === 'bore' && fBore.value) sLines.push(`<div><span class="text-slate-400">${esc(t.specBore)}:</span> <strong dir="ltr">${esc(fBore.value)} mm</strong></div>`);
+      sLines.push(`<div><span class="text-slate-400">${esc(t.colCode)}:</span> <strong dir="ltr">${matched.length}</strong></div>`);
+      sLines.push(`<div><span class="text-slate-400">${esc(t.specQty)}:</span> <strong dir="ltr">${Math.max(1, parseInt(fQty.value || '1', 10) || 1)} pcs</strong></div>`);
+      summaryHost.innerHTML = sLines.join('');
+
+      resultsHost.innerHTML = matched
+        .map((b) => {
+          const badge = b.dimsVerifiedInCatalog
+            ? `<span class="rounded-[4px] bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">${esc(t.badgeCatalog)}</span>`
+            : `<span class="rounded-[4px] bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">${esc(t.badgeConfirmIso)}</span>`;
+          const odW = b.odMm && b.widthMm ? `${b.odMm} × ${b.widthMm} mm${b.dimsVerifiedInCatalog ? '' : ' (ISO)'}` : 'Confirm on quote';
+          return `
+            <article class="rounded-[4px] border border-[#DCE2E8] bg-white p-4 dark:border-slate-700 dark:bg-slate-800/50">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <a href="${esc(b.href)}" class="text-sm font-bold text-[#1B2430] hover:text-[#0B5FA5] dark:text-white dark:hover:text-[#55A9F0]">${esc(b.name)}</a>
+                  <div class="mt-0.5 text-xs text-[#6B7785] tabular-nums" dir="ltr">${esc(b.slug)}</div>
+                </div>
+                ${badge}
+              </div>
+              <dl class="mt-3 grid gap-2 text-xs sm:grid-cols-2">
+                <div class="flex items-center justify-between gap-2 rounded-[4px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60">
+                  <dt class="text-[#6B7785]">${esc(t.colBore)}</dt>
+                  <dd class="font-semibold text-[#1B2430] tabular-nums dark:text-slate-100" dir="ltr">${esc(b.boreDisplay)}</dd>
+                </div>
+                <div class="flex items-center justify-between gap-2 rounded-[4px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60">
+                  <dt class="text-[#6B7785]">${esc(t.colOdWidth)}</dt>
+                  <dd class="font-semibold text-[#1B2430] tabular-nums dark:text-slate-100" dir="ltr">${esc(odW)}</dd>
+                </div>
+                <div class="flex items-center justify-between gap-2 rounded-[4px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60 sm:col-span-2">
+                  <dt class="text-[#6B7785]">${esc(t.colHousing)}</dt>
+                  <dd class="text-end font-semibold text-[#1B2430] dark:text-slate-100">${esc(b.housingOrSeal)}</dd>
+                </div>
+                <div class="flex items-center justify-between gap-2 rounded-[4px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60 sm:col-span-2">
+                  <dt class="text-[#6B7785]">${esc(t.colLock)}</dt>
+                  <dd class="text-end text-[#4E5D6C] dark:text-slate-300">${esc(b.lockStyle)}</dd>
+                </div>
+              </dl>
+              <p class="mt-2.5 text-xs leading-relaxed text-[#4E5D6C] dark:text-slate-300">${esc(b.note)}${b.weightDisplay ? ` · <span dir="ltr">${esc(b.weightDisplay)}</span>` : ''}</p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <button type="button" data-quote-bearing="${esc(b.slug)}" class="inline-flex h-8 items-center rounded-[4px] bg-[#1B2430] px-3 text-xs font-semibold text-white hover:bg-[#121820] dark:bg-[#0B5FA5] dark:hover:bg-[#084D85]">${esc(t.quoteThisSku)}</button>
+                <a href="${esc(b.href)}" class="inline-flex h-8 items-center rounded-[4px] border border-[#BCC5CF] bg-white px-3 text-xs font-semibold text-[#1B2430] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100">${esc(t.viewProduct)}</a>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      resultsHost.querySelectorAll<HTMLButtonElement>('[data-quote-bearing]').forEach((btn) => {
+        btn.addEventListener('click', () => goInquiry(btn.dataset.quoteBearing));
+      });
+    }
+
+    modeBtns.forEach((b) => b.addEventListener('click', () => setMode(b.dataset.blMode as 'code' | 'bore' | 'missing')));
+    root.querySelectorAll<HTMLButtonElement>('[data-bl-example]').forEach((b) => {
+      b.addEventListener('click', () => {
+        fCode.value = b.dataset.blExample || '';
+        update();
+      });
+    });
+    [fCode, fKind, fBore, fQty, fNotes].forEach((el) => {
+      el.addEventListener('input', update);
+      el.addEventListener('change', update);
+    });
+    resetBtn.addEventListener('click', () => {
+      fCode.value = '';
+      fKind.value = '';
+      fBore.value = '';
+      fQty.value = '1';
+      fNotes.value = '';
+      update();
+    });
+    submitBtn.addEventListener('click', () => goInquiry());
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard?.writeText(buildSpec()).then(() => {
+        copyLabel.textContent = t.copiedCta;
+        setTimeout(() => {
+          copyLabel.textContent = t.copyCta;
+        }, 1600);
+      }).catch(() => {});
+    });
+
+    update();
+  }
+
+  function boot() {
+    document.querySelectorAll<HTMLElement>('[data-bearing-tool]').forEach(initBearingTool);
+  }
+  boot();
+</script>

@@ -1,0 +1,122 @@
+{
+  "generated_at": "2026-12-31",
+  "connection_path": "DataForSEO MCP (api_request, AI-mode subset) + web_search fallback for 1 failed SERP (40101)",
+  "budget_usd": 5.0,
+  "cost_tracking_note": "DataForSEO MCP AI-mode omits per-task .cost field from JSON output. Total calls: 6 search_volume/live + 8 serp/google/organic/live/advanced (7 succeeded, 1 returned 40101). Well under $5 default budget.",
+  "volume_batches": [
+    {
+      "task_id": "12310335-1734-0367-0000-9a17a8cff9f0",
+      "location_code": 2840,
+      "language_code": "en",
+      "market": "US",
+      "keywords": [
+        { "keyword": "cbb61 capacitor", "search_volume": 1900, "cpc": 0.70, "competition": "HIGH", "peak_note": "Jul 2,900" },
+        { "keyword": "6204rs bearing", "search_volume": 320, "cpc": 1.36, "competition": "HIGH", "peak_note": "May-Aug/Oct 390" },
+        { "keyword": "6200-2rs bearing", "search_volume": 110, "cpc": 3.05, "competition": "HIGH" },
+        { "keyword": "ucp204-12", "search_volume": 70, "cpc": 5.85, "high_top_of_page_bid": 7.87, "competition": "HIGH" },
+        { "keyword": "kp002 bearing", "search_volume": 20, "cpc": 0.54, "competition": "HIGH" },
+        { "keyword": "ucp204 bearing", "search_volume": 10, "cpc": 1.78 },
+        { "keyword": "6204-2rz", "search_volume": 10, "cpc": 0.25 },
+        { "keyword": "cbb61 12uf", "search_volume": 10, "cpc": null },
+        { "keyword": "cbb61 8uf", "search_volume": 10, "cpc": null },
+        { "keyword": "cbb61 6uf", "search_volume": 10, "cpc": null }
+      ]
+    },
+    {
+      "task_id": "12310336-1734-0367-0000-c00ed433fb4c",
+      "location_code": 2840,
+      "language_code": "en",
+      "market": "US",
+      "keywords": [
+        { "keyword": "7090 cooling pad", "search_volume": 10, "cpc": null },
+        { "keyword": "evaporative cooler float valve", "search_volume": 1300, "cpc": 0.42, "high_top_of_page_bid": 1.70, "competition": "HIGH", "competition_index": 100, "peak_note": "Jun-Jul 2,900" },
+        { "keyword": "swamp cooler float valve", "search_volume": 1300, "cpc": 0.42, "high_top_of_page_bid": 1.70, "competition": "HIGH", "competition_index": 100, "peak_note": "Jun-Jul 2,900" },
+        { "keyword": "swamp cooler belt replacement", "search_volume": 260, "cpc": 0.11, "competition": "LOW", "competition_index": 27, "peak_note": "Jul 1,000" },
+        { "keyword": "swamp cooler belt squealing", "search_volume": null },
+        { "keyword": "swamp cooler pump not working", "search_volume": 90, "cpc": null, "peak_note": "Jul 260" },
+        { "keyword": "swamp cooler pump buzzing", "search_volume": null },
+        { "keyword": "swamp cooler pads smell", "search_volume": null },
+        { "keyword": "swamp cooler motor capacitor", "search_volume": null },
+        { "keyword": "how to measure evaporative cooler pads", "search_volume": null }
+      ]
+    },
+    {
+      "task_id": "12310336-1734-0367-0000-2928ff54bc61",
+      "location_code": 2840,
+      "language_code": "en",
+      "market": "US",
+      "keywords": [
+        { "keyword": "mastercool replacement pads", "search_volume": 70, "cpc": null, "competition": "HIGH", "competition_index": 100, "peak_note": "Jul 210" },
+        { "keyword": "mastercool replacement pump", "search_volume": 10, "cpc": null },
+        { "keyword": "hessaire replacement pads", "search_volume": 50, "cpc": 0.59, "competition": "HIGH", "competition_index": 94, "peak_note": "Jul 170" },
+        { "keyword": "honeywell air cooler pump", "search_volume": null },
+        { "keyword": "evaporative cooler pump calculator", "search_volume": null },
+        { "keyword": "swamp cooler pad size calculator", "search_volume": null },
+        { "keyword": "v belt length calculator", "search_volume": 210, "cpc": 0.71, "high_top_of_page_bid": 0.80, "competition": "LOW", "competition_index": 12, "peak_note": "Apr 320" },
+        { "keyword": "capacitor size calculator", "search_volume": 90, "cpc": null, "competition": "LOW", "peak_note": "Jun-Jul 140" },
+        { "keyword": "auto drain valve evaporative cooler", "search_volume": null },
+        { "keyword": "evaporative cooler bearings", "search_volume": 720, "cpc": 0.34, "high_top_of_page_bid": 1.07, "competition": "HIGH", "competition_index": 91, "peak_note": "Jul 1,900" }
+      ]
+    },
+    {
+      "task_id": "12310335-1734-0367-0000-c646c7567437",
+      "location_code": 2484,
+      "language_code": "es",
+      "market": "MX",
+      "keywords": [
+        { "keyword": "bomba para aire lavado", "search_volume": 720, "cpc": 0.04, "peak_note": "Jun-Aug 1,300" },
+        { "keyword": "flotador para aire lavado", "search_volume": 480, "cpc": 0.16, "peak_note": "Jun 1,000" },
+        { "keyword": "motor para aire lavado", "search_volume": 390, "cpc": 0.09, "peak_note": "Jun 880" },
+        { "keyword": "paneles para aire lavado", "search_volume": 170, "cpc": 0.34, "peak_note": "Jun 390" },
+        { "keyword": "refacciones para aire lavado", "search_volume": 110, "cpc": 0.04, "competition": "LOW", "competition_index": 12 },
+        { "keyword": "banda para aire lavado", "search_volume": 90, "cpc": 0.03, "competition": "LOW", "competition_index": 19 },
+        { "keyword": "capacitor para aire lavado", "search_volume": 70, "cpc": 0.05 },
+        { "keyword": "polea para aire lavado", "search_volume": 70, "cpc": null, "competition": "LOW", "competition_index": 10 }
+      ]
+    },
+    {
+      "task_id": "12310335-1734-0367-0000-a6cda647ef87",
+      "location_code": 2682,
+      "language_code": "ar",
+      "market": "SA",
+      "keywords": [
+        { "keyword": "قطع غيار مكيف صحراوي", "search_volume": 480, "cpc": 0.12, "peak_note": "Jun 1,300" },
+        { "keyword": "عوامة مكيف صحراوي", "search_volume": 320, "cpc": 0.11, "peak_note": "Jun 880" },
+        { "keyword": "مروحة مكيف صحراوي", "search_volume": 320, "cpc": 0.20, "peak_note": "Jun 880" },
+        { "keyword": "دينمو مكيف صحراوي", "search_volume": 260, "cpc": 0.13, "competition": "LOW", "competition_index": 15, "peak_note": "May-Jul 590" },
+        { "keyword": "مضخة مكيف صحراوي", "search_volume": 210, "cpc": 0.23, "peak_note": "Jun 480" },
+        { "keyword": "طرمبة مكيف صحراوي", "search_volume": 210, "cpc": 0.17, "peak_note": "Jun-Jul 480" },
+        { "keyword": "سير مكيف صحراوي", "search_volume": 140, "cpc": null, "competition": "LOW", "competition_index": 9 },
+        { "keyword": "خلايا تبريد مكيف صحراوي", "search_volume": 30, "cpc": null }
+      ]
+    },
+    {
+      "task_id": "12310335-1734-0367-0000-833e13c96fc1",
+      "location_code": 2356,
+      "language_code": "en",
+      "market": "IN",
+      "keywords": [
+        { "keyword": "cooler water pump", "search_volume": 9900, "cpc": 0.01, "peak_note": "Apr-May 33,100" },
+        { "keyword": "honeycomb cooling pad", "search_volume": 3600, "cpc": 0.03, "peak_note": "Apr 14,800" },
+        { "keyword": "air cooler motor", "search_volume": 1900, "cpc": 0.01, "peak_note": "Apr 5,400" },
+        { "keyword": "air cooler pump", "search_volume": 590, "cpc": 0.01, "peak_note": "Apr 1,600" },
+        { "keyword": "air cooler spare parts", "search_volume": 390, "cpc": 0.01, "peak_note": "Apr 1,300" },
+        { "keyword": "air cooler fan blade", "search_volume": 210, "cpc": null, "competition": "LOW", "competition_index": 9 },
+        { "keyword": "cooler motor capacitor", "search_volume": 170, "cpc": null, "competition": "LOW", "competition_index": 10 },
+        { "keyword": "air cooler capacitor", "search_volume": 140, "cpc": null, "competition": "LOW", "competition_index": 16 },
+        { "keyword": "cooler control panel", "search_volume": 70, "cpc": null },
+        { "keyword": "cooler float valve", "search_volume": 70, "cpc": null }
+      ]
+    }
+  ],
+  "serp_files": [
+    { "slug": "swamp-cooler-pump-replacement", "file": "seo/data/serp/swamp-cooler-pump-replacement.json", "status": 20000, "aio": true, "paa": true, "poisoned_check": "PASS (Amazon, Lowes, DoItYourself, HomeDepot, LittleGiant)" },
+    { "slug": "cbb61-capacitor", "file": "seo/data/serp/cbb61-capacitor.json", "status": 20000, "aio": true, "paa": true, "poisoned_check": "PASS (Amazon, Lowes, Walmart, eBay, HomeDepot ApplianceRepair)" },
+    { "slug": "ucp204-12", "file": "seo/data/serp/ucp204-12.json", "status": 20000, "aio": true, "paa": true, "poisoned_check": "PASS (SKF, BearingsDirect, Amazon, AMIBearings, GlobalIndustrial, PartsTown)" },
+    { "slug": "v-belt-length-calculator", "file": "seo/data/serp/v-belt-length-calculator.json", "status": 20000, "aio": true, "paa": true, "poisoned_check": "PASS (BaumHydraulics, OmniCalculator, Sudenga, HoustonBearing, SKF, DuraBelt)" },
+    { "slug": "swamp-cooler-float-valve", "file": "seo/data/serp/swamp-cooler-float-valve.json", "status": 20000, "aio": false, "paa": true, "poisoned_check": "PASS (Amazon, DialMfg, BKProducts, Hessaire, Lowes)" },
+    { "slug": "swamp-cooler-belt-replacement", "file": "seo/data/serp/swamp-cooler-belt-replacement.json", "status": 20000, "aio": true, "paa": true, "poisoned_check": "PASS (YouTube, HomeDepot, Amazon, Reddit #5, IndoorComfortSupply, MasterCool)" },
+    { "slug": "mastercool-replacement-pads", "file": "seo/data/serp/mastercool-replacement-pads.json", "status": 20000, "aio": true, "paa": true, "poisoned_check": "PASS (Amazon, MasterCool, Lowes, HomeDepot, IndoorComfortSupply, TractorSupply)" },
+    { "slug": "evaporative-cooler-pad-size-calculator", "file": null, "status": 40101, "source": "web_search_fallback", "note": "DataForSEO returned Internal SE Server Error; fallback web search confirmed mixed formula/sizing-guide + residential replacement pages (piec.com, uconn.edu, poultryventilation.com, polarcoolstore.com)." }
+  ]
+}

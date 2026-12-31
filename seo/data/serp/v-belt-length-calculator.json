@@ -1,0 +1,482 @@
+{
+  "id": "12310342-1734-0139-0000-ee2cf847efd2",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "items": [
+    {
+      "type": "organic",
+      "rank_group": 1,
+      "rank_absolute": 1,
+      "page": 1,
+      "domain": "www.baumhydraulics.com",
+      "title": "V-Belt Length Calculator",
+      "url": "https://www.baumhydraulics.com/images/calculators/belt_length.htm",
+      "breadcrumb": "https://www.baumhydraulics.com › images › calculators",
+      "website_name": "Baum Hydraulics",
+      "checks": [
+        "from_web"
+      ],
+      "description": "V-BELT LENGTH CALCULATOR. 1. Enter Pulley Center Distance, Large Pulley Diameter and Other Pulley Diameter 2. Click to Compute the V-Belt Length *Disclaimer ... Read more",
+      "highlighted": [
+        "Enter Pulley Center Distance, Large Pulley Diameter and Other Pulley Diameter"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://www.baumhydraulics.com/images/calculators/belt_length.htm#:~:text=V-BELT%20LENGTH%20CALCULATOR,the%20V-Belt%20Length%20*Disclaimer%20below.",
+          "domain": "www.baumhydraulics.com"
+        }
+      ]
+    },
+    {
+      "type": "ai_overview",
+      "rank_group": 1,
+      "rank_absolute": 2,
+      "page": 1,
+      "markdown": "Use the  [Highlight start] [Omni Calculator Belt Length Calculator](https://www.omnicalculator.com/physics/belt-length) [Highlight end] for an interactive two-pulley estimate, or calculate it directly with the standard open-belt formula:⁠Houston Bearing & Supply +2[[1]](https://www.houstonbearing.com/belt_calculator/belt-calculator)[[2]](https://www.omnicalculator.com/physics/belt-length)[[3]](https://calculatoredge.com/calculators/v-belt-length-calculator)\n\nL=2 C+1.57(D+d)+(D−d)2 4 C cap L equals 2 cap C plus 1.57 open paren cap D plus d close paren plus the fraction with numerator open paren cap D minus d close paren squared and denominator 4 cap C end-fraction𝐿=2𝐶+1.5 7(𝐷+𝑑)+(𝐷−𝑑)2 4𝐶\n\n- **L** = Belt length (same units as your inputs)\n- **C** = Center-to-center distance between the two pulley shafts\n- **D** = Large pulley (sheave) diameter\n- **d** = Small pulley (sheave) diameter⁠Sudenga Industries Inc.+2[[1]](https://sudenga.com/resources/figuring-belt-lengths-and-distance-between-pulleys/)[[2]](https://www.houstonbearing.com/belt_calculator/belt-calculator)[[3]](https://calculatoredge.com/calculators/v-belt-length-calculator)\n\n### Other Online Calculators\n\n- [CalculatorEdge V-Belt Length Calculator](https://calculatoredge.com/calculators/v-belt-length-calculator) — Computes approximate belt length with metric/imperial unit conversion.\n- [Sudenga Industries Belt Length Calculator](https://sudenga.com/resources/figuring-belt-lengths-and-distance-between-pulleys/) — Handles both belt length and center-to-center distance lookups.\n- [SKF Belt Calculation Tool](https://www.skf.com/us/digital-tools/select-and-evaluate/belt-drive-design-calculations-tool) — Full drive-design and optimization tool for engineers.⁠SKF +2[[1]](https://www.skf.com/us/digital-tools/select-and-evaluate/belt-drive-design-calculations-tool)[[2]](https://sudenga.com/resources/figuring-belt-lengths-and-distance-between-pulleys/)[[3]](https://calculatoredge.com/calculators/v-belt-length-calculator)\n\n### Quick Buying Notes\n\n- **Match the datum:** Use pitch/datum diameters when checking catalog sizes—geometric formulas give an approximation rather than an exact part number.[[1]](https://calculatoredge.com/calculators/v-belt-length-calculator)[[2]](https://www.youtube.com/watch?v=7EJT6FlN1Wg&t=25)\n- **Check adjustment travel:** If your motor mount or idler has limited tensioning range, round to the nearest standard belt size your setup can actually take up.⁠YouTube·Wisc-Online (Part of WisTech Open)[[1]](https://www.youtube.com/watch?v=ejWEB3VC1lc&t=10)\n- **Extreme ratios:** Very large pulley-ratio drives or tight center distances can lose accuracy with simplified formulas.[[1]](https://www.youtube.com/watch?v=ejWEB3VC1lc&t=10)[[2]](https://www.omnicalculator.com/physics/belt-length)\n\nIf you share your **large pulley diameter**, **small pulley diameter** , and **center-to-center distance** (with units), I can run the exact math for you—and we can also check a **V-belt size chart** or **belt profile (A, B, 3L, 4L, 5L)** if you're ordering a replacement.",
+      "items": [
+        {
+          "type": "ai_overview_element",
+          "text": "Use the  [Highlight start] Omni Calculator Belt Length Calculator [Highlight end]  for an interactive two-pulley estimate, or calculate it directly with the standard open-belt formula: ⁠ Houston Bearing & Supply +2",
+          "markdown": "Use the  [Highlight start] [Omni Calculator Belt Length Calculator](https://www.omnicalculator.com/physics/belt-length) [Highlight end] for an interactive two-pulley estimate, or calculate it directly with the standard open-belt formula:⁠Houston Bearing & Supply +2[[1]](https://www.houstonbearing.com/belt_calculator/belt-calculator)[[2]](https://www.omnicalculator.com/physics/belt-length)[[3]](https://calculatoredge.com/calculators/v-belt-length-calculator)",
+          "links": [
+            {
+              "type": "link_element",
+              "title": "Omni Calculator Belt Length Calculator",
+              "url": "https://www.omnicalculator.com/physics/belt-length",
+              "domain": "www.omnicalculator.com"
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "source": "Houston Bearing & Supply",
+              "domain": "www.houstonbearing.com",
+              "url": "https://www.houstonbearing.com/belt_calculator/belt-calculator",
+              "title": "Belt Calculator | Houston Bearing & Supply Inc.",
+              "text": "# Belt Calculator | Houston Bearing & Supply Inc. Belt Calculator | Houston Bearing & Supply Inc. # Belt Length Calculator Calcula..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "source": "Omni Calculator",
+              "domain": "www.omnicalculator.com",
+              "url": "https://www.omnicalculator.com/physics/belt-length",
+              "title": "Belt Length Calculator",
+              "text": "Belt Length Calculator: Computes belt length or center distance for two-pulley systems using large pulley diameter (DL), small pul..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "source": "CalculatorEdge",
+              "domain": "calculatoredge.com",
+              "url": "https://calculatoredge.com/calculators/v-belt-length-calculator",
+              "title": "V-Belt Length Calculator",
+              "text": "# V-Belt Length Calculator * About this calculator Open-belt approximation from the original calculator: L ≈ 2C + 1.57(D+d) + (D-d..."
+            }
+          ]
+        },
+        {
+          "type": "ai_overview_element",
+          "text": "L = 2 C + 1.57 ( D + d ) + ( D − d ) 2 4 C cap L equals 2 cap C plus 1.57 open paren cap D plus d close paren plus the fraction with numerator open paren cap D minus d close paren squared and denominator 4 cap C end-fraction 𝐿 = 2 𝐶 + 1. 5 7 ( 𝐷 + 𝑑 ) + ( 𝐷 − 𝑑 ) 2 4 𝐶",
+          "markdown": "L=2 C+1.57(D+d)+(D−d)2 4 C cap L equals 2 cap C plus 1.57 open paren cap D plus d close paren plus the fraction with numerator open paren cap D minus d close paren squared and denominator 4 cap C end-fraction𝐿=2𝐶+1.5 7(𝐷+𝑑)+(𝐷−𝑑)2 4𝐶"
+        },
+        {
+          "type": "ai_overview_element",
+          "text": "L = Belt length (same units as your inputs) C = Center-to-center distance between the two pulley shafts D = Large pulley (sheave) diameter d = Small pulley (sheave) diameter",
+          "markdown": "- **L** = Belt length (same units as your inputs)\n- **C** = Center-to-center distance between the two pulley shafts\n- **D** = Large pulley (sheave) diameter\n- **d** = Small pulley (sheave) diameter⁠Sudenga Industries Inc.+2[[1]](https://sudenga.com/resources/figuring-belt-lengths-and-distance-between-pulleys/)[[2]](https://www.houstonbearing.com/belt_calculator/belt-calculator)[[3]](https://calculatoredge.com/calculators/v-belt-length-calculator)",
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "source": "Sudenga Industries Inc.",
+              "domain": "sudenga.com",
+              "url": "https://sudenga.com/resources/figuring-belt-lengths-and-distance-between-pulleys/",
+              "title": "Belt Length and Distance Between Pulleys Calculator | Sudenga Industries",
+              "text": "Sudenga Industries calculators: Belt length calculator uses Center to Center Distance Between Pulleys, Diameter of the Large Pulle..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "source": "Houston Bearing & Supply",
+              "domain": "www.houstonbearing.com",
+              "url": "https://www.houstonbearing.com/belt_calculator/belt-calculator",
+              "title": "Belt Calculator | Houston Bearing & Supply Inc.",
+              "text": "# Belt Calculator | Houston Bearing & Supply Inc. Belt Calculator | Houston Bearing & Supply Inc. # Belt Length Calculator Calcula..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "source": "CalculatorEdge",
+              "domain": "calculatoredge.com",
+              "url": "https://calculatoredge.com/calculators/v-belt-length-calculator",
+              "title": "V-Belt Length Calculator",
+              "text": "# V-Belt Length Calculator * About this calculator Open-belt approximation from the original calculator: L ≈ 2C + 1.57(D+d) + (D-d)²/(4C). This is an approximate g..."
+            }
+          ]
+        },
+        {
+          "type": "ai_overview_element",
+          "title": "Other Online Calculators",
+          "text": "CalculatorEdge V-Belt Length Calculator — Computes approximate belt length with metric/imperial unit conversion. Sudenga Industries Belt Length Calculator — Handles both belt length and center-to-center distance lookups. SKF Belt Calculation Tool — Full drive-design and optimization tool for engineers.",
+          "markdown": "- [CalculatorEdge V-Belt Length Calculator](https://calculatoredge.com/calculators/v-belt-length-calculator) — Computes approximate belt length with metric/imperial unit conversion.\n- [Sudenga Industries Belt Length Calculator](https://sudenga.com/resources/figuring-belt-lengths-and-distance-between-pulleys/) — Handles both belt length and center-to-center distance lookups.\n- [SKF Belt Calculation Tool](https://www.skf.com/us/digital-tools/select-and-evaluate/belt-drive-design-calculations-tool) — Full drive-design and optimization tool for engineers.⁠SKF +2[[1]](https://www.skf.com/us/digital-tools/select-and-evaluate/belt-drive-design-calculations-tool)[[2]](https://sudenga.com/resources/figuring-belt-lengths-and-distance-between-pulleys/)[[3]](https://calculatoredge.com/calculators/v-belt-length-calculator)",
+          "links": [
+            {
+              "type": "link_element",
+              "title": "CalculatorEdge V-Belt Length Calculator",
+              "url": "https://calculatoredge.com/calculators/v-belt-length-calculator",
+              "domain": "calculatoredge.com"
+            },
+            {
+              "type": "link_element",
+              "title": "Sudenga Industries Belt Length Calculator",
+              "url": "https://sudenga.com/resources/figuring-belt-lengths-and-distance-between-pulleys/",
+              "domain": "sudenga.com"
+            },
+            {
+              "type": "link_element",
+              "title": "SKF Belt Calculation Tool",
+              "url": "https://www.skf.com/us/digital-tools/select-and-evaluate/belt-drive-design-calculations-tool",
+              "domain": "www.skf.com"
+            }
+          ],
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "source": "SKF",
+              "domain": "www.skf.com",
+              "url": "https://www.skf.com/us/digital-tools/select-and-evaluate/belt-drive-design-calculations-tool",
+              "title": "SKF Belt Calculation tool | SKF",
+              "text": "SKF Belt Calculation tool: Design or optimize belt drive systems; evaluate and optimize belt drive designs; select the most approp..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "source": "Sudenga Industries Inc.",
+              "domain": "sudenga.com",
+              "url": "https://sudenga.com/resources/figuring-belt-lengths-and-distance-between-pulleys/",
+              "title": "Belt Length and Distance Between Pulleys Calculator | Sudenga Industries",
+              "text": "Sudenga Industries calculators: Belt length calculator uses Center to Center Distance Between Pulleys, Diameter of the Large Pulley or Sheave, and Diameter of the ..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "source": "CalculatorEdge",
+              "domain": "calculatoredge.com",
+              "url": "https://calculatoredge.com/calculators/v-belt-length-calculator",
+              "title": "V-Belt Length Calculator",
+              "text": "# V-Belt Length Calculator * About this calculator Open-belt approximation from the original calculator: L ≈ 2C + 1.57(D+d) + (D-d)²/(4C). This is an approximate g..."
+            }
+          ]
+        },
+        {
+          "type": "ai_overview_element",
+          "title": "Quick Buying Notes",
+          "text": "Match the datum: Use pitch/datum diameters when checking catalog sizes—geometric formulas give an approximation rather than an exact part number. Check adjustment travel: If your motor mount or idler has limited tensioning range, round to the nearest standard belt size your setup can actually take up. Extreme ratios: Very large pulley-ratio drives or tight center distances can lose accuracy with simplified formulas.",
+          "markdown": "- **Match the datum:** Use pitch/datum diameters when checking catalog sizes—geometric formulas give an approximation rather than an exact part number.[[1]](https://calculatoredge.com/calculators/v-belt-length-calculator)[[2]](https://www.youtube.com/watch?v=7EJT6FlN1Wg&t=25)\n- **Check adjustment travel:** If your motor mount or idler has limited tensioning range, round to the nearest standard belt size your setup can actually take up.⁠YouTube·Wisc-Online (Part of WisTech Open)[[1]](https://www.youtube.com/watch?v=ejWEB3VC1lc&t=10)\n- **Extreme ratios:** Very large pulley-ratio drives or tight center distances can lose accuracy with simplified formulas.[[1]](https://www.youtube.com/watch?v=ejWEB3VC1lc&t=10)[[2]](https://www.omnicalculator.com/physics/belt-length)",
+          "references": [
+            {
+              "type": "ai_overview_reference",
+              "source": "CalculatorEdge",
+              "domain": "calculatoredge.com",
+              "url": "https://calculatoredge.com/calculators/v-belt-length-calculator",
+              "title": "V-Belt Length Calculator",
+              "text": "# V-Belt Length Calculator * About this calculator Open-belt approximation from the original calculator: L ≈ 2C + 1.57(D+d) + (D-d)²/(4C). This is an approximate g..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "source": "YouTube",
+              "domain": "www.youtube.com",
+              "url": "https://www.youtube.com/watch?v=7EJT6FlN1Wg&t=25",
+              "title": "HOW TO CALCULATE LENGTH OF V-BELT?",
+              "text": "To calculate the length (L) of a V-belt, use the formula: L = 2C + 1.57(DB + DA) + (DB - DA)^2 / 4C. In this formula, C represents..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "source": "YouTube",
+              "domain": "www.youtube.com",
+              "url": "https://www.youtube.com/watch?v=ejWEB3VC1lc&t=10",
+              "title": "Calculating Belt Length (Screencast)",
+              "text": "To find the length of a mechanical drive belt such as a V belt or timing belt you could use the following formula. But this proces..."
+            },
+            {
+              "type": "ai_overview_reference",
+              "source": "Omni Calculator",
+              "domain": "www.omnicalculator.com",
+              "url": "https://www.omnicalculator.com/physics/belt-length",
+              "title": "Belt Length Calculator",
+              "text": "Belt Length Calculator: Computes belt length or center distance for two-pulley systems using large pulley diameter (DL), small pulley diameter (DS), and axle dista..."
+            }
+          ]
+        },
+        {
+          "type": "ai_overview_element",
+          "text": "If you share your large pulley diameter, small pulley diameter, and center-to-center distance (with units), I can run the exact math for you—and we can also check a V-belt size chart or belt profile (A, B, 3L, 4L, 5L) if you're ordering a replacement.",
+          "markdown": "If you share your **large pulley diameter**, **small pulley diameter** , and **center-to-center distance** (with units), I can run the exact math for you—and we can also check a **V-belt size chart** or **belt profile (A, B, 3L, 4L, 5L)** if you're ordering a replacement."
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 2,
+      "rank_absolute": 3,
+      "page": 1,
+      "domain": "www.omnicalculator.com",
+      "title": "Belt Length Calculator",
+      "url": "https://www.omnicalculator.com/physics/belt-length",
+      "breadcrumb": "https://www.omnicalculator.com › physics › belt-length",
+      "website_name": "Omni Calculator",
+      "checks": [
+        "from_web"
+      ],
+      "description": "The belt length calculator will tell you the length of a belt spread out between two pulleys.",
+      "highlighted": [
+        "The belt length calculator"
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 3,
+      "rank_absolute": 4,
+      "page": 1,
+      "domain": "sudenga.com",
+      "title": "Belt Length and Distance Between Pulleys Calculator",
+      "url": "https://sudenga.com/resources/figuring-belt-lengths-and-distance-between-pulleys/",
+      "breadcrumb": "https://sudenga.com › resources › figuring-belt-lengths-...",
+      "website_name": "Sudenga Industries Inc.",
+      "checks": [
+        "from_web"
+      ],
+      "description": "BELT LENGTH CALCULATOR · Center to Center Distance Between Pulleys · Diameter of the Large Pulley or Sheave · Diameter of the Small Pulley or Sheave. Read more",
+      "highlighted": [
+        "BELT LENGTH CALCULATOR"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://sudenga.com/resources/figuring-belt-lengths-and-distance-between-pulleys/#:~:text=BELT%20LENGTH%20CALCULATOR&text=Center%20to%20Center%20Distance%20Between,Pulleys&text=Diameter%20of%20the%20Large%20Pulley,or%20Sheave&text=Diameter%20of%20the%20Small%20Pulley,or%20Sheave",
+          "domain": "sudenga.com"
+        }
+      ]
+    },
+    {
+      "type": "people_also_ask",
+      "rank_group": 1,
+      "rank_absolute": 5,
+      "page": 1,
+      "items": [
+        {
+          "type": "people_also_ask_element",
+          "title": "How long should my belt be if my waist is 26?",
+          "expanded_element": [
+            {
+              "type": "people_also_ask_ai_overview_expanded_element",
+              "asynchronous_ai_overview": true
+            }
+          ]
+        },
+        {
+          "type": "people_also_ask_element",
+          "title": "How to select V-belt size?",
+          "expanded_element": [
+            {
+              "type": "people_also_ask_ai_overview_expanded_element",
+              "asynchronous_ai_overview": true
+            }
+          ]
+        },
+        {
+          "type": "people_also_ask_element",
+          "title": "What is the size chart for V-belts?",
+          "expanded_element": [
+            {
+              "type": "people_also_ask_ai_overview_expanded_element",
+              "asynchronous_ai_overview": true
+            }
+          ]
+        },
+        {
+          "type": "people_also_ask_element",
+          "title": "Are V belts measured on the inside or outside?",
+          "expanded_element": [
+            {
+              "type": "people_also_ask_ai_overview_expanded_element",
+              "asynchronous_ai_overview": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 4,
+      "rank_absolute": 6,
+      "page": 1,
+      "domain": "www.houstonbearing.com",
+      "title": "Belt Length Calculator",
+      "url": "https://www.houstonbearing.com/belt_calculator/belt-calculator",
+      "breadcrumb": "https://www.houstonbearing.com › belt_calculator › belt-...",
+      "website_name": "Houston Bearing & Supply",
+      "checks": [
+        "from_web"
+      ],
+      "description": "Belt Length Calculator. Calculate V-belt length with easy unit conversion. Center Distance (C). Inches, Centimeters, Millimeters. Read more",
+      "highlighted": [
+        "Calculate V-belt length"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://www.houstonbearing.com/belt_calculator/belt-calculator#:~:text=Belt%20Length%20Calculator,Inches",
+          "domain": "www.houstonbearing.com"
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 5,
+      "rank_absolute": 7,
+      "page": 1,
+      "domain": "www.skf.com",
+      "title": "Belt Calculator Tool",
+      "url": "https://www.skf.com/us/digital-tools/select-and-evaluate/belt-drive-design-calculations-tool",
+      "breadcrumb": "https://www.skf.com › belt-drive-design-calculations-tool",
+      "website_name": "SKF",
+      "checks": [
+        "from_web"
+      ],
+      "description": "Belt Calculation tool. Supports you to easily design or optimize belt drive systems. Your go-to solution to evaluate and optimize belt drive designs. Read more",
+      "highlighted": [
+        "Belt Calculation tool"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://www.skf.com/us/digital-tools/select-and-evaluate/belt-drive-design-calculations-tool#:~:text=Belt%20Calculation%20tool,and%20optimize%20belt%20drive%20designs.",
+          "domain": "www.skf.com"
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 6,
+      "rank_absolute": 8,
+      "page": 1,
+      "domain": "www.youtube.com",
+      "title": "Belt length, distance between pulley wheels",
+      "url": "https://www.youtube.com/watch?v=yxCBhD9nguw",
+      "breadcrumb": "242.7K+ views  ·  9 years ago",
+      "website_name": "YouTube · The Engineering Mindset",
+      "checks": [
+        "from_web"
+      ],
+      "description": "In this video we learn how to calculate the belt length as well as the distance between the two pulleys This is common in the HVAC and ...",
+      "highlighted": [
+        "how to calculate the belt length"
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 7,
+      "rank_absolute": 9,
+      "page": 1,
+      "domain": "wcproducts.com",
+      "title": "Belt Calculator – WestCoast Products",
+      "url": "https://wcproducts.com/pages/calculator-belt",
+      "breadcrumb": "https://wcproducts.com › pages › calculator-belt",
+      "website_name": "WestCoast Products",
+      "checks": [
+        "from_web"
+      ],
+      "description": "Center Distance (Shorter Belt ) · Center Distance (Desired Belt) · Center Distance (Longer Belt). Read more",
+      "highlighted": [
+        "Center Distance (Shorter Belt"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://wcproducts.com/pages/calculator-belt#:~:text=Center%20Distance%20(Shorter%20Belt)&text=Center%20Distance%20(Desired%20Belt)&text=Center%20Distance%20(Longer%20Belt)",
+          "domain": "wcproducts.com"
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 8,
+      "rank_absolute": 10,
+      "page": 1,
+      "domain": "www.durabelt.com",
+      "title": "Belt Length Calculator",
+      "url": "https://www.durabelt.com/beltlengthcalculator.php",
+      "breadcrumb": "https://www.durabelt.com › beltlengthcalculator",
+      "website_name": "Dura-Belt",
+      "checks": [
+        "from_web"
+      ],
+      "description": "Enter round belt cross-section diameter, V-belt height, or flat belt thickness. ; Please enter ONE of the following: ; Inside Diameter (ID): ; Outside Diameter (OD):. Read more",
+      "highlighted": [
+        "Enter round belt cross-section diameter, V-belt height, or flat belt thickness"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://www.durabelt.com/beltlengthcalculator.php#:~:text=Enter%20round%20belt%20cross-section%20diameter%2C,height%2C%20or%20flat%20belt%20thickness.&text=Please%20enter%20ONE%20of%20the,following%3A&text=Inside%20Diameter%20(ID)%3A&text=Outside%20Diameter%20(OD)%3A",
+          "domain": "www.durabelt.com"
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 9,
+      "rank_absolute": 11,
+      "page": 1,
+      "domain": "www.pic-design.com",
+      "title": "Belt Length and Center Distance Calculator",
+      "url": "https://www.pic-design.com/calculators/belts-and-pulleys/calculator.htm",
+      "breadcrumb": "https://www.pic-design.com › belts-and-pulleys › calcula...",
+      "website_name": "PIC Design",
+      "checks": [
+        "from_web"
+      ],
+      "description": "Belt & Pulley. Belt Length-Center Distance Calculator. D = Pitch Diameter Large Pulley. d = Pitch Diameter Small Pulley. C = Center Distance. L = Belt Pitch ... Read more",
+      "highlighted": [
+        "Belt Length-Center Distance Calculator"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://www.pic-design.com/calculators/belts-and-pulleys/calculator.htm#:~:text=Belt%20%26%20Pulley,L%20%3D%20Belt%20Pitch%20Length",
+          "domain": "www.pic-design.com"
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 10,
+      "rank_absolute": 12,
+      "page": 1,
+      "domain": "calculatoredge.com",
+      "title": "V-Belt Length Calculator",
+      "url": "https://calculatoredge.com/calculators/v-belt-length-calculator",
+      "breadcrumb": "https://calculatoredge.com › calculators › v-belt-length-...",
+      "website_name": "CalculatorEdge",
+      "checks": [
+        "from_web"
+      ],
+      "description": "Free V-Belt Length calculator : open-belt approximation from the original calculator: L ≈ 2C + 1.57(D+d) + (D-d)²/(4C), with formula and worked example.",
+      "highlighted": [
+        "Free V-Belt Length calculator"
+      ]
+    },
+    {
+      "type": "related_searches",
+      "rank_group": 1,
+      "rank_absolute": 13,
+      "page": 1,
+      "items": [
+        "V belt length calculator pulley",
+        "Metric v belt length calculator"
+      ]
+    }
+  ]
+}

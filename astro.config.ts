@@ -98,6 +98,7 @@ export default defineConfig({
           'book',
           'books',
           'box',
+          'calculator',
           'brackets-angle',
           'brand-facebook',
           'brand-instagram',

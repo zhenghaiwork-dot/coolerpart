@@ -3,6 +3,8 @@ import Layout from '~/layouts/InquiryLayout.astro';
 import { Icon } from 'astro-icon/components';
 import { getAllProducts } from '~/data/product-helpers';
 import { getCompanionSlugs } from '~/data/companions';
+import { getPartReferenceSheet } from '~/data/part-reference-sheets';
+import PartReferenceSection from '~/components/inquiry/PartReferenceSection.astro';
 import { PAD_TOOL_PRODUCT_SLUGS } from '~/data/cooling-pad-tool';
 import { PUMP_TOOL_PRODUCT_SLUGS } from '~/data/water-pump-tool';
 import { CAPACITOR_TOOL_PRODUCT_SLUGS } from '~/data/motor-capacitor-tool';
@@ -89,9 +91,16 @@ const linkedGuides = (hub?.resources || []).slice(0, 3).map((ref) => {
 }).filter((x): x is NonNullable<typeof x> => x !== null);
 
 const showFaqs = locale === 'en' && Boolean(product.faqs && product.faqs.length > 0);
+const refSheet = getPartReferenceSheet(product.slug);
+const refJsonLdProps = (refSheet?.dimensions || [])
+  .filter((d) => d.confidence !== 'verify' && d.value && !/not published|not stated/i.test(d.value))
+  .map((d) => ({
+    label: `${d.parameter}${d.symbol ? ` (${d.symbol})` : ''} [${d.confidence}]`,
+    value: `${d.value}${d.unit ? ` ${d.unit}` : ''}`,
+  }));
 const altSurface = (i: number) =>
   i % 2 === 0 ? 'bg-white dark:bg-[#0E141B]' : 'bg-[#F5F7F9] dark:bg-[#141C25]';
-let nextIdx = 0;
+let nextIdx = refSheet ? 1 : 0;
 const faqBg = showFaqs ? altSurface(nextIdx++) : '';
 const relatedBg = relatedProducts.length > 0 ? altSurface(nextIdx++) : '';
 const crossSellBg = crossSell.length > 0 ? altSurface(nextIdx++) : '';
@@ -118,10 +127,13 @@ const guidesBg = linkedGuides.length > 0 ? altSurface(nextIdx) : '';
     category: typeName,
     sku: product.slug,
     moq: product.moq,
-    specs: product.specs.map((spec) => ({
-      label: getSpecLabel(spec.label, locale),
-      value: getSpecValue(spec.value, locale),
-    })),
+    specs: [
+      ...product.specs.map((spec) => ({
+        label: getSpecLabel(spec.label, locale),
+        value: getSpecValue(spec.value, locale),
+      })),
+      ...refJsonLdProps,
+    ],
   }} />
   {locale === 'en' && product.faqs && product.faqs.length > 0 && (
     <StructuredData type="FAQPage" faqs={product.faqs} />
@@ -196,8 +208,8 @@ const guidesBg = linkedGuides.length > 0 ? altSurface(nextIdx) : '';
           </div>
 
           <p class="mt-4 max-w-[66ch] text-base leading-relaxed text-[#4E5D6C] dark:text-slate-300">{displayDesc}</p>
-          {byRequest && !isUV && <p class="mt-4 border-s-4 border-[#0B5FA5] bg-slate-50 p-4 text-sm leading-relaxed dark:bg-slate-800">{__('catalog.review')}</p>}
-          {isUV && <aside class="mt-4 space-y-2 border-s-4 border-[#0B5FA5] bg-slate-50 p-4 text-sm leading-relaxed dark:bg-slate-800">
+          {byRequest && !isUV && <p class="mt-4 rounded-[4px] border border-[#B6D4EC] bg-[#F2F7FC] p-4 text-sm leading-relaxed dark:border-sky-800 dark:bg-sky-950/30">{__('catalog.review')}</p>}
+          {isUV && <aside class="mt-4 space-y-2 rounded-[4px] border border-[#B6D4EC] bg-[#F2F7FC] p-4 text-sm leading-relaxed dark:border-sky-800 dark:bg-sky-950/30">
             {byRequest && <><strong>{__('uv.match')}</strong><p>{__('uv.check.' + product.slug)}</p><p>{__('uv.pending')}</p></>}
             <p>{__('uv.notice')}</p>
           </aside>}
@@ -211,7 +223,7 @@ const guidesBg = linkedGuides.length > 0 ? altSurface(nextIdx) : '';
             <div class="p-4">
               <span class="text-xs font-medium text-[#6B7785] dark:text-slate-400">{__('product.price')}</span>
               <p class="mt-1 text-sm font-bold text-[#1B2430] dark:text-white">{__('product.price_quote')}</p>
-              <span class="mt-0.5 block text-[11px] leading-snug text-[#6B7785] dark:text-slate-400">{__('product.price_note')}</span>
+              <span class="mt-0.5 block text-xs leading-snug text-[#6B7785] dark:text-slate-400">{__('product.price_note')}</span>
             </div>
             <div class="p-4">
               <span class="text-xs font-medium text-[#6B7785] dark:text-slate-400">{__('product.lead_time')}</span>
@@ -358,6 +370,9 @@ const guidesBg = linkedGuides.length > 0 ? altSurface(nextIdx) : '';
       </div>
     </section>
   )}
+
+  <!-- Reference Drawings, Dimension Table & Replacement Matrix (15 core SKUs) -->
+  {refSheet && <PartReferenceSection sheet={refSheet} locale={locale} />}
 
   <!-- Features -->
   {product.features.length > 0 && (
@@ -560,6 +575,5 @@ const guidesBg = linkedGuides.length > 0 ? altSurface(nextIdx) : '';
     });
   }
 
-  document.addEventListener('astro:page-load', initProductPage);
   initProductPage();
 </script>

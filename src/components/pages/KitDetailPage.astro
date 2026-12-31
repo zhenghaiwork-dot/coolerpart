@@ -60,9 +60,19 @@ const labels = {
   locale={locale}
 >
   <StructuredData
+    type="CollectionPage"
+    collection={{
+      name: kit.title[locale],
+      description: kit.lead[locale],
+      url: L(`/kits/${kit.slug}`),
+      items: resolvedItems.map((i) => ({ name: i.displayName, url: L(`/products/${i.product.slug}`) })),
+    }}
+  />
+  <StructuredData
     type="BreadcrumbList"
     items={[
       { name: __('breadcrumb.home'), url: L('/') },
+      { name: tr('Tools', 'Herramientas', 'الأدوات'), url: L('/tools') },
       { name: tr('Quote Sets', 'Juegos', 'مجموعات'), url: L('/kits') },
       { name: kit.title[locale], url: L(`/kits/${kit.slug}`) },
     ]}
@@ -84,7 +94,7 @@ const labels = {
       <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div class="max-w-3xl">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="rounded-[3px] bg-[#0B5FA5] px-2 py-0.5 text-[11px] font-bold text-white">
+            <span class="rounded-[4px] bg-[#0B5FA5] px-2 py-0.5 text-xs font-bold text-white">
               {tr('Bundle & Verify Set', 'Cotización agrupada', 'مجموعة تحقق وتسعير')}
             </span>
             <span class="text-xs font-semibold text-[#6B7785] dark:text-slate-400">
@@ -109,7 +119,7 @@ const labels = {
       </div>
 
       <!-- Verification Warning Box -->
-      <aside class="mt-6 rounded-[4px] border-s-4 border-[#B45309] bg-[#FFFBEB] p-4 text-xs leading-relaxed text-[#78350F] sm:text-sm dark:bg-amber-950/35 dark:text-amber-200">
+      <aside class="mt-6 rounded-[4px] border border-[#E5C98E] bg-[#FFFBEB] p-4 text-xs leading-relaxed text-[#78350F] sm:text-sm dark:border-amber-800 dark:bg-amber-950/35 dark:text-amber-200">
         <strong class="block">{kit.verifyTitle[locale]}</strong>
         <ul class="mt-2 space-y-1">
           {kit.verifyPoints[locale].map((pt) => (
@@ -166,12 +176,12 @@ const labels = {
                       <a href={L(`/products/${product.slug}`)} class="text-sm font-bold text-[#1B2430] hover:text-[#0B5FA5] dark:text-white dark:hover:text-[#55A9F0]">
                         {displayName}
                       </a>
-                      <div class="mt-0.5 text-[11px] text-[#6B7785] tabular-nums" dir="ltr">{product.slug}</div>
+                      <div class="mt-0.5 text-xs text-[#6B7785] tabular-nums" dir="ltr">{product.slug}</div>
                       <p class="mt-1 text-xs leading-snug text-[#B45309] dark:text-amber-300">{checkNote[locale]}</p>
                     </div>
                   </div>
                   <div class="flex items-center justify-end gap-2 sm:shrink-0">
-                    <label class="text-[11px] font-semibold text-[#4E5D6C] dark:text-slate-400" for={`qty-${product.slug}`}>
+                    <label class="text-xs font-semibold text-[#4E5D6C] dark:text-slate-400" for={`qty-${product.slug}`}>
                       {tr('Qty', 'Cant.', 'الكمية')}
                     </label>
                     <input
@@ -342,6 +352,5 @@ const labels = {
   function boot() {
     document.querySelectorAll<HTMLElement>('[data-kit-root]').forEach(initKitPage);
   }
-  document.addEventListener('astro:page-load', boot);
   boot();
 </script>

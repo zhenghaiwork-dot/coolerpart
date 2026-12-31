@@ -1,0 +1,1096 @@
+{
+  "id": "12310344-1734-0139-0000-3c8aa636bdc3",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "items": [
+    {
+      "type": "popular_products",
+      "rank_group": 1,
+      "rank_absolute": 1,
+      "page": 1,
+      "title": "Popular products",
+      "items": [
+        {
+          "type": "popular_products_element",
+          "title": "Dial Evaporative Cooler Float Valve 4101",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:12536261048986014137,rds:PC_12536261048986014137%7CPROD_PC_12536261048986014137,headlineOfferDocid:2001093297238492212,catalogid:5366505030898972875,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Home Depot & more\nFree delivery",
+          "more_sellers": true,
+          "seller": "Home Depot",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:0",
+          "price": {
+            "current": 8.48,
+            "currency": "USD",
+            "displayed_price": "$8.48"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 3.9,
+            "votes_count": 116,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "product_id": "5366505030898972875",
+            "data_docid": "8979055668187020419",
+            "gid": "12536261048986014137"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Dial 4153 Float Valve Brass",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:2398770012167248216,rds:PC_2398770012167248216%7CPROD_PC_2398770012167248216,headlineOfferDocid:7515132673665391063,catalogid:2155833878579533303,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Ace Hardware & more",
+          "more_sellers": true,
+          "seller": "Ace Hardware",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:1",
+          "price": {
+            "current": 16.99,
+            "currency": "USD",
+            "displayed_price": "$16.99"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.5,
+            "votes_count": 286,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "product_id": "2155833878579533303",
+            "data_docid": "6929817056579688935",
+            "gid": "2398770012167248216"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Hessaire Float Valve 6018058",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:771715472937447577,rds:PC_771715472937447577%7CPROD_PC_771715472937447577,headlineOfferDocid:5791666233777549373,catalogid:17164485223047938224,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Home Depot & more\nFree delivery by Mon",
+          "more_sellers": true,
+          "seller": "Home Depot",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:2",
+          "price": {
+            "current": 18.7,
+            "currency": "USD",
+            "displayed_price": "$18.70"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 3.6,
+            "votes_count": 57,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "product_id": "17164485223047938224",
+            "data_docid": "8409475690134556153",
+            "gid": "771715472937447577"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "1/4 in. Evaporative Cooler Celcon Float Valve",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:8565301772963258450,rds:PC_8565301772963258450%7CPROD_PC_8565301772963258450,headlineOfferDocid:13682399593820872332,catalogid:12122958464961378735,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Ace Hardware & more\nEasy to install and easy to adjust. A reviewer on homedepot.com",
+          "more_sellers": true,
+          "seller": "Ace Hardware",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:3",
+          "price": {
+            "current": 11.99,
+            "currency": "USD",
+            "displayed_price": "$11.99"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.8,
+            "votes_count": 8,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "product_id": "12122958464961378735",
+            "data_docid": "12416193329351091551",
+            "gid": "8565301772963258450"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Dial 3 In. H Green Bronze Evaporative Cooler Float Valve 4162",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:538831133943017632,rds:PC_538831133943017632%7CPROD_PC_538831133943017632,headlineOfferDocid:17692597789561989230,catalogid:15024796382385380492,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Lowe's & more\nFree delivery on $25+",
+          "more_sellers": true,
+          "seller": "Lowe's",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:4",
+          "price": {
+            "current": 13.98,
+            "currency": "USD",
+            "displayed_price": "$13.98"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.1,
+            "votes_count": 178,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "product_id": "15024796382385380492",
+            "data_docid": "7282954477416061209",
+            "gid": "538831133943017632"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Dial 4159 Bronze Evaporative Cooler Float Valve",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:12967239943594266241,rds:PC_12967239943594266241%7CPROD_PC_12967239943594266241,headlineOfferDocid:17421950499716341535,catalogid:2175161826080325637,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Home Depot & more\nFree delivery",
+          "more_sellers": true,
+          "seller": "Home Depot",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:5",
+          "price": {
+            "current": 12.58,
+            "currency": "USD",
+            "displayed_price": "$12.58"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.4,
+            "votes_count": 337,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "product_id": "2175161826080325637",
+            "data_docid": "14640421576251435700",
+            "gid": "12967239943594266241"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Dial Manufacturing 0.37 in. Pool Float Valve 4180",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:11092541593014946592,rds:PC_11092541593014946592%7CPROD_PC_11092541593014946592,headlineOfferDocid:2223658923971655701,catalogid:15358784194625891950,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Lowe's & more\nFree delivery on $25+",
+          "more_sellers": true,
+          "seller": "Lowe's",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:6",
+          "price": {
+            "current": 15.88,
+            "currency": "USD",
+            "displayed_price": "$15.88"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4,
+            "votes_count": 145,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "product_id": "15358784194625891950",
+            "data_docid": "6270631488797239117",
+            "gid": "11092541593014946592"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Dial 3/8 in. Brass Heavy-Duty Evaporative Cooler Float Valve 4164",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:754936482197957994,rds:PC_754936482197957994%7CPROD_PC_754936482197957994,headlineOfferDocid:10021508539024477049,catalogid:3402248475576468130,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Home Depot & more\nFree delivery by Sat",
+          "more_sellers": true,
+          "seller": "Home Depot",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:7",
+          "price": {
+            "current": 15.87,
+            "currency": "USD",
+            "displayed_price": "$15.87"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 3.9,
+            "votes_count": 108,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "product_id": "3402248475576468130",
+            "data_docid": "6100081563599300707",
+            "gid": "754936482197957994"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "B&K Multicolored Brass Evaporative Cooler Float Valve",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:3363413234381508975,rds:PC_3363413234381508975%7CPROD_PC_3363413234381508975,headlineOfferDocid:6449860131059529299,catalogid:11165702218493792039,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Ace Hardware & more",
+          "more_sellers": true,
+          "seller": "Ace Hardware",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:8",
+          "price": {
+            "current": 17.99,
+            "currency": "USD",
+            "displayed_price": "$17.99"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4,
+            "votes_count": 2,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "product_id": "11165702218493792039",
+            "data_docid": "16308456956735464923",
+            "gid": "3363413234381508975"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "PROLINE Evaporative Cooler Float Valve,1/4\"",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=headlineOfferDocid:13545886509217806318,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Grainger Industrial Supply",
+          "seller": "Grainger Industrial Supply",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:9",
+          "price": {
+            "current": 15.81,
+            "currency": "USD",
+            "displayed_price": "$15.81"
+          },
+          "product_identifiers": {
+            "data_docid": "13545886509217806318"
+          }
+        }
+      ]
+    },
+    {
+      "type": "people_also_ask",
+      "rank_group": 1,
+      "rank_absolute": 2,
+      "page": 1,
+      "items": [
+        {
+          "type": "people_also_ask_element",
+          "title": "How do I know if my float valve is bad?",
+          "expanded_element": [
+            {
+              "type": "people_also_ask_ai_overview_expanded_element",
+              "asynchronous_ai_overview": true
+            }
+          ]
+        },
+        {
+          "type": "people_also_ask_element",
+          "title": "What is the purpose of the float valve?",
+          "expanded_element": [
+            {
+              "type": "people_also_ask_ai_overview_expanded_element",
+              "asynchronous_ai_overview": true
+            }
+          ]
+        },
+        {
+          "type": "people_also_ask_element",
+          "title": "What is the average lifespan of a swamp cooler?",
+          "expanded_element": [
+            {
+              "type": "people_also_ask_ai_overview_expanded_element",
+              "asynchronous_ai_overview": true
+            }
+          ]
+        },
+        {
+          "type": "people_also_ask_element",
+          "title": "Are all float valves the same size?",
+          "expanded_element": [
+            {
+              "type": "people_also_ask_ai_overview_expanded_element",
+              "asynchronous_ai_overview": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 1,
+      "rank_absolute": 3,
+      "page": 1,
+      "domain": "www.amazon.com",
+      "title": "Float Valve For Swamp Coolers",
+      "url": "https://www.amazon.com/Float-Valve-Swamp-Coolers/s?k=Float+Valve+For+Swamp+Coolers",
+      "breadcrumb": "https://www.amazon.com › Float-Valve-Swamp-Coolers",
+      "website_name": "Amazon.com",
+      "checks": [
+        "from_web"
+      ],
+      "description": "Find quality float valves designed for evaporative coolers. Swamp Cooler Float Valve, 1/4\" Brass. Dial 3/8 in. H x 1-7/8 in. Auto Overflow Protection. 5-Min ...",
+      "highlighted": [
+        "Swamp Cooler Float Valve, 1/4\" Brass"
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 2,
+      "rank_absolute": 4,
+      "page": 1,
+      "domain": "dialmfg.com",
+      "title": "Float Valves",
+      "url": "https://dialmfg.com/product-category/float-valves/",
+      "breadcrumb": "https://dialmfg.com › Products",
+      "website_name": "Dial Manufacturing, Inc.",
+      "checks": [
+        "from_web"
+      ],
+      "description": "Standard Plastic Float Valve. Heavy Duty Brass ・ 1.800.350.3425 ・ is an independent manufacturer of replacement parts and accessories for evaporative coolers",
+      "highlighted": [
+        "Float Valve",
+        "evaporative coolers"
+      ]
+    },
+    {
+      "type": "popular_products",
+      "rank_group": 2,
+      "rank_absolute": 5,
+      "page": 1,
+      "title": "More products",
+      "items": [
+        {
+          "type": "popular_products_element",
+          "title": "Replacement Float Valve for Dial Mobile Evaporative Coolers - Adjustable Arm",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=headlineOfferDocid:7668101489244662470,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Indoor Comfort Supply",
+          "seller": "Indoor Comfort Supply",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:10",
+          "price": {
+            "current": 28.99,
+            "currency": "USD",
+            "displayed_price": "$28.99"
+          },
+          "product_identifiers": {
+            "data_docid": "7668101489244662470"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Global Industrial Replacement Float Valve for Evaporative Coolers 292788",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:6128808679610799783,rds:PC_6128808679610799783%7CPROD_PC_6128808679610799783,headlineOfferDocid:5580423441960641170,catalogid:11189828889567720563,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Global Industrial & more\nI liked this type of float as the water is allowed in farther from the sidewall of the cooler. A reviewer on globalindustrial.com",
+          "more_sellers": true,
+          "seller": "Global Industrial",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:11",
+          "price": {
+            "current": 17.75,
+            "currency": "USD",
+            "displayed_price": "$17.75"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.7,
+            "votes_count": 3,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "product_id": "11189828889567720563",
+            "data_docid": "9506421517739732662",
+            "gid": "6128808679610799783"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Float valve",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=headlineOfferDocid:6238431564211448996,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "EvapAir",
+          "seller": "EvapAir",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:12",
+          "price": {
+            "current": 15,
+            "currency": "USD",
+            "displayed_price": "$15.00"
+          },
+          "product_identifiers": {
+            "data_docid": "6238431564211448996"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Dial 3 in. H Bronze Green Evaporative Cooler Float Valve",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=headlineOfferDocid:10551193848388338941,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Walmart - Max Warehouse\nFree delivery",
+          "seller": "Walmart - Max Warehouse",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:13",
+          "price": {
+            "current": 18.25,
+            "regular": 37,
+            "currency": "USD",
+            "displayed_price": "$18.25 $37"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.1,
+            "votes_count": 178,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "data_docid": "10551193848388338941"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Polar Blades Polar-Jet Float Valve Replacement",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:14213566259529162600,rds:PC_14213566259529162600%7CPROD_PC_14213566259529162600,headlineOfferDocid:2548603348567937987,catalogid:934389459617229520,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Polar Blades",
+          "seller": "Polar Blades",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:14",
+          "price": {
+            "current": 25,
+            "currency": "USD",
+            "displayed_price": "$25.00"
+          },
+          "product_identifiers": {
+            "product_id": "934389459617229520",
+            "data_docid": "5186418576326771007",
+            "gid": "14213566259529162600"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "1/4\" T-35 EVAP. FLOAT VALVE",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:14571006608156538349,rds:PC_14571006608156538349%7CPROD_PC_14571006608156538349,headlineOfferDocid:9307345975906520996,catalogid:13871084112316182359,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Blastline USA & more",
+          "more_sellers": true,
+          "seller": "Blastline USA",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:15",
+          "price": {
+            "current": 14.66,
+            "currency": "USD",
+            "displayed_price": "$14.66"
+          },
+          "product_identifiers": {
+            "product_id": "13871084112316182359",
+            "data_docid": "12843372746241407811",
+            "gid": "14571006608156538349"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Matco-Norca 1/4\" Evap Cooler Float Valve",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=headlineOfferDocid:5885863863229693995,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Irrigation-Mart",
+          "seller": "Irrigation-Mart",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:16",
+          "price": {
+            "current": 18.09,
+            "currency": "USD",
+            "displayed_price": "$18.09"
+          },
+          "product_identifiers": {
+            "data_docid": "5885863863229693995"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Portacool flts0006k Apex Float Valve",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:15496664386393940768,rds:PC_15496664386393940768%7CPROD_PC_15496664386393940768,headlineOfferDocid:17911959174165618167,catalogid:6471421496963161151,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Grainger Industrial Supply & more",
+          "more_sellers": true,
+          "seller": "Grainger Industrial Supply",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:17",
+          "price": {
+            "current": 76.84,
+            "currency": "USD",
+            "displayed_price": "$76.84"
+          },
+          "product_identifiers": {
+            "product_id": "6471421496963161151",
+            "data_docid": "5936498345246101482",
+            "gid": "15496664386393940768"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Evaporator Cooler (Swamp Cooler) ¼” Brass Float Valve, 4154",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=headlineOfferDocid:8471739868791223398,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Seneca River Trading",
+          "seller": "Seneca River Trading",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:18",
+          "price": {
+            "current": 9.08,
+            "currency": "USD",
+            "displayed_price": "$9.08"
+          },
+          "product_identifiers": {
+            "data_docid": "8471739868791223398"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Essick Air Float Valve Assembly,Metal and Plastic FL-3/8",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:5436905711320720586,rds:PC_5436905711320720586%7CPROD_PC_5436905711320720586,headlineOfferDocid:11260231468378068402,catalogid:17776385010552385275,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Grainger Industrial Supply & more",
+          "more_sellers": true,
+          "seller": "Grainger Industrial Supply",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310344-1734-0139-0000-3c8aa636bdc3:19",
+          "price": {
+            "current": 17.56,
+            "currency": "USD",
+            "displayed_price": "$17.56"
+          },
+          "product_identifiers": {
+            "product_id": "17776385010552385275",
+            "data_docid": "1325120315357177701",
+            "gid": "5436905711320720586"
+          }
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 3,
+      "rank_absolute": 6,
+      "page": 1,
+      "domain": "www.youtube.com",
+      "title": "How To Repalce A Swamp Cooler Float",
+      "url": "https://www.youtube.com/watch?v=gpy5cpIJcUE",
+      "breadcrumb": "94.2K+ views  ·  9 years ago",
+      "website_name": "YouTube · see how to do it",
+      "checks": [
+        "from_web"
+      ],
+      "description": "How to install a new swamp cooler float and adjust the water level. Fix a Leaking Float Valve for Free ~ Evaporative \"Swamp\" Cooler Valve ...",
+      "highlighted": [
+        "How to install a new swamp cooler float"
+      ]
+    },
+    {
+      "type": "popular_products",
+      "rank_group": 3,
+      "rank_absolute": 7,
+      "page": 1,
+      "title": "More products",
+      "items": [
+        {
+          "type": "popular_products_element",
+          "title": "Watts Evaporative Cooler Valve and Float",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:11583504216815494106,rds:PC_11583504216815494106%7CPROD_PC_11583504216815494106,headlineOfferDocid:13370929005945838366,catalogid:11065531401185531496,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "ADA Supply & more\nFree delivery",
+          "more_sellers": true,
+          "seller": "ADA Supply",
+          "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQjiRUnEa_sQB69hXCsB9365J7n1eNgBaZPZS3B2aogDRaVZyykMXQSkNZ5fXSm4xfyDmtGMXkqPYzasbJBhTdSvLLrD-ZwatDJZmqfp8J8eWes0reYSJu0",
+          "price": {
+            "current": 25.36,
+            "max_value": 42,
+            "currency": "USD",
+            "is_price_range": true,
+            "displayed_price": "$25.36 Usually $42"
+          },
+          "product_identifiers": {
+            "product_id": "11065531401185531496",
+            "data_docid": "3115850308175812903",
+            "gid": "11583504216815494106"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Swamp Cooler Float Valve, 1/4\" Brass Float Valve For Evaporative",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=headlineOfferDocid:8471686999028260966,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "eBay - uddinmusaib\nFree delivery",
+          "seller": "eBay - uddinmusaib",
+          "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcScUPOKT_cPM4kMIMN2WByZQr9D9Prx-q3wFiNmH-EKJJoSyrZ1Cftvg6IeEvY-PZ2gMtI2sUViTmZK4RuMs3yLPue_Gvkttma1iCenFik",
+          "price": {
+            "current": 19.67,
+            "currency": "USD",
+            "displayed_price": "$19.67"
+          },
+          "product_identifiers": {
+            "data_docid": "8471686999028260966"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Portacool Float Valve For 16",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:13567991391230946471,rds:PC_13567991391230946471%7CPROD_PC_13567991391230946471,headlineOfferDocid:4394077493170958950,catalogid:13758191511827246429,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Indoor Comfort Supply & more",
+          "more_sellers": true,
+          "seller": "Indoor Comfort Supply",
+          "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSw5LmqoC_Ry8KuDNdSzDFbhJ0M4ebMvuk41t89Uf76HX4RcSjo3xGKa9SiyEkrc9gnxVANikHZCgUmHsdubazEKPWhMvoyg23VTtMoXcI0eQVMFLL1SWPO",
+          "price": {
+            "current": 36.99,
+            "currency": "USD",
+            "displayed_price": "$36.99"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 3.7,
+            "votes_count": 3,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "product_id": "13758191511827246429",
+            "data_docid": "13557267929363869782",
+            "gid": "13567991391230946471"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Compression Evaporative Swamp Cooler Economy Float Valve 05-1053",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=headlineOfferDocid:18288319671825713966,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "eBay - geekyvibes\nFree delivery",
+          "seller": "eBay - geekyvibes",
+          "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcREK1CQRnCXXVhhWcpIyOPUAnYjn4V7q90RR49BP4AoFDYszjL_otV_Xw2HkZyCtu4f3FmRjewKbb6Xs1PJDuqu0ySW_CZ-MzW4h-phyw",
+          "price": {
+            "current": 22.99,
+            "currency": "USD",
+            "displayed_price": "$22.99"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 5,
+            "votes_count": 1,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "data_docid": "18288319671825713966"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Portacool Apex 500 & 700 Replacement Float Valve flts0007k",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:7998585788236286093,rds:PC_7998585788236286093%7CPROD_PC_7998585788236286093,headlineOfferDocid:12637930208658493587,catalogid:10218590731824976019,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Northern Tool & more",
+          "more_sellers": true,
+          "seller": "Northern Tool",
+          "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcSsmW3XUnBq4_iizqGQhFbdTgs8H_-_13S1JQkdH13PxC2W05ZeiP2MySmEpGIfANbXsjHigThlT9JQSqSaMOhLW4nSzAX1MT-kn6KR6wae0h9WF12nTdGEEA",
+          "price": {
+            "current": 46.99,
+            "currency": "USD",
+            "displayed_price": "$46.99"
+          },
+          "product_identifiers": {
+            "product_id": "10218590731824976019",
+            "data_docid": "15387284159777578559",
+            "gid": "7998585788236286093"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Portacool fltr0004k Replacement 3/4\" Float Valve",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:18352701807936435112,rds:PC_18352701807936435112%7CPROD_PC_18352701807936435112,headlineOfferDocid:2200798182736408783,catalogid:7888058461962794796,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Grainger Industrial Supply & more",
+          "more_sellers": true,
+          "seller": "Grainger Industrial Supply",
+          "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSp5jfSOSVxU-39bVXFxnzhTNO1sphrcbs1dg_yAK_d4heYbeJzI47mvkfbDTXWjP3KxRxy3m-FH36RvKwNjDsyTeZ8ymUFy1HsTFqfXWpYXhrxQCcr7NxI",
+          "price": {
+            "current": 54.95,
+            "currency": "USD",
+            "displayed_price": "$54.95"
+          },
+          "product_identifiers": {
+            "product_id": "7888058461962794796",
+            "data_docid": "8799377208896457194",
+            "gid": "18352701807936435112"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Portacool flts0005 Jetstream 3/4\" Float Valve",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:6980687741685707747,rds:PC_6980687741685707747%7CPROD_PC_6980687741685707747,headlineOfferDocid:4896056595018506270,catalogid:5805113258899709102,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "WebstaurantStore.com & more",
+          "more_sellers": true,
+          "seller": "WebstaurantStore.com",
+          "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcSSsmbLDSQwc_8n6JnvR6-fuQypmAlObFKsYMIhmyKwYbZbFBr_-D6m26JOHwHY1SqKe67x1T9qhBuazu0vBF9zzDvOtTgrVXE1xiz3wghwN-6EG04cxJVM",
+          "price": {
+            "current": 58.99,
+            "max_value": 65,
+            "currency": "USD",
+            "is_price_range": true,
+            "displayed_price": "$58.99 Usually $65"
+          },
+          "product_identifiers": {
+            "product_id": "5805113258899709102",
+            "data_docid": "5517057246764031678",
+            "gid": "6980687741685707747"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Heavy Duty Float Valve For Swamp Cooler & Evaporative Cooler – 1/4′′",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=headlineOfferDocid:14410892840978721985,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "eBay - wonderfuldeal",
+          "seller": "eBay - wonderfuldeal",
+          "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSAZ_S3G6n4z8BYtKvuqLBcmu2mzN0t7fiT6oXF467rndMF4DnqHeoMNHdl59YIuMnVoJ5O8QsALBpU6K7nnYVM4zg9iHDGIjgEPm1zPqbWzo3ZETvA4uNooA",
+          "price": {
+            "current": 16.34,
+            "currency": "USD",
+            "displayed_price": "$16.34"
+          },
+          "product_identifiers": {
+            "data_docid": "14410892840978721985"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "3032 Float Valve",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=headlineOfferDocid:14528011980994477290,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Cutler's Pheasant and Poultry Supply",
+          "seller": "Cutler's Pheasant and Poultry Supply",
+          "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTxJPyLkL8o4_eODo9KSY6_1el3JIqCRlF6ipb3Y6GJ550ThG0RQdyhefTyx1br5H6gyqsFkidfc5yTveDqXzWg-XvG1KfenN0T7Gmrxv4Uu0jyUSlfOnOh9Q",
+          "price": {
+            "current": 20.7,
+            "currency": "USD",
+            "displayed_price": "$20.70"
+          },
+          "product_identifiers": {
+            "data_docid": "14528011980994477290"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Phoenix FVK7 Float Valve for Commercial Evaporative Coolers",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+float+valve&prds=gpcid:16955957362624844622,rds:PC_16955957362624844622%7CPROD_PC_16955957362624844622,headlineOfferDocid:8227009219306158553,catalogid:8506825330314451313,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "MasterBuilder Mercantile & more\nFree delivery on $125+",
+          "more_sellers": true,
+          "seller": "MasterBuilder Mercantile",
+          "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcT76TMwsjicPWqYXJN5N5U6-xodqRwovXNLZL9C8HTjI6qMvnzzXBFD6Tj8UvfSKmjq5vbItQAu4ndM20Qz5LCLI_xw6cTGpeB3_FCk2C-bMzSo7FTkima5_g",
+          "price": {
+            "current": 67.99,
+            "currency": "USD",
+            "displayed_price": "$67.99"
+          },
+          "product_identifiers": {
+            "product_id": "8506825330314451313",
+            "data_docid": "9350835801370424112",
+            "gid": "16955957362624844622"
+          }
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 4,
+      "rank_absolute": 8,
+      "page": 1,
+      "domain": "bkproducts.com",
+      "title": "Brass 1/4-in OD Evaporative Cooler Float Valve",
+      "url": "https://bkproducts.com/brass-1-4-in-od-evaporative-cooler-float-valve",
+      "breadcrumb": "https://bkproducts.com › brass-1-4-in-od-evaporative-co...",
+      "website_name": "BK Products",
+      "checks": [
+        "from_web"
+      ],
+      "description": "The Evaporative Cooler Float Valve by ProLine Series provides your cooler with a consistent water level and reliable shutoff operations based on the preset ... Read more",
+      "price": {
+        "current": 30.49,
+        "currency": "USD",
+        "displayed_price": "$30.49"
+      },
+      "highlighted": [
+        "provides your cooler with a consistent water level"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://bkproducts.com/brass-1-4-in-od-evaporative-cooler-float-valve#:~:text=The%20Evaporative%20Cooler%20Float%20Valve,based%20on%20the%20preset%20level.",
+          "domain": "bkproducts.com"
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 5,
+      "rank_absolute": 9,
+      "page": 1,
+      "domain": "www.doityourself.com",
+      "title": "MasterCool Evap Cooler problems - float valve",
+      "url": "https://www.doityourself.com/forum/evaporative-water-coolers/505549-mastercool-evap-cooler-problems-float-valve.html",
+      "breadcrumb": "https://www.doityourself.com › evaporative-water-coolers",
+      "website_name": "DoItYourself.com",
+      "checks": [
+        "from_web"
+      ],
+      "description": "Sep 15, 2013 — Those float valves need to be changed every two to three years as a small portion of it corrodes. A float valve is only around 6 bucks and on ...",
+      "pre_snippet": "09/15/2013 00:00:00",
+      "highlighted": [
+        "Those float valves need to be changed every two to three years"
+      ],
+      "timestamp": "2013-09-15 00:00:00 +00:00"
+    },
+    {
+      "type": "organic",
+      "rank_group": 6,
+      "rank_absolute": 10,
+      "page": 1,
+      "domain": "www.youtube.com",
+      "title": "Mastercool Swamp Cooler Water Float valve Replacement",
+      "url": "https://www.youtube.com/watch?v=MuPVBi3pbLk",
+      "breadcrumb": "32.6K+ views  ·  6 years ago",
+      "website_name": "YouTube · see how to do it",
+      "checks": [
+        "from_web"
+      ],
+      "description": "Swamp Cooler Water Float Valve Replacement. Repair a Swamp Cooler that Shuts Down, Very Easy!",
+      "highlighted": [
+        "Swamp Cooler Water Float Valve Replacement"
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 7,
+      "rank_absolute": 11,
+      "page": 1,
+      "domain": "hessaire.com",
+      "title": "Float Valve Kit PN: 6018058",
+      "url": "https://hessaire.com/shop/float-valve-kit-pn-6018058",
+      "breadcrumb": "https://hessaire.com › Parts & Accessories",
+      "website_name": "Hessaire",
+      "checks": [
+        "from_web"
+      ],
+      "description": "All Mobile Cooler Models · Upgraded look. · Float valve for continuous water supply with automatic level shutoff · Works best at 20-30 psi household water pressure ... Read more",
+      "price": {
+        "current": 19.95,
+        "currency": "USD",
+        "displayed_price": "$19.95"
+      },
+      "highlighted": [
+        "Float valve for continuous water supply with automatic level shutoff"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://hessaire.com/shop/float-valve-kit-pn-6018058#:~:text=All%20Mobile%20Cooler%20Models&text=Upgraded%20look.%20Same%20easy%20installation&text=Float%20valve%20for%20continuous%20water,supply%20with%20automatic%20level%20shutoff&text=Works%20best%20at%2020-30%20psi,household%20water%20pressure",
+          "domain": "hessaire.com"
+        }
+      ]
+    },
+    {
+      "type": "images",
+      "rank_group": 1,
+      "rank_absolute": 12,
+      "page": 1,
+      "title": "Images",
+      "items": [
+        {
+          "type": "images_element",
+          "alt": "DIAL 1/4 in. Evaporative Cooler Brass Float Valve 4154 - The Home Depot",
+          "url": "https://www.homedepot.com/p/1-4-in-Evaporative-Cooler-Brass-Float-Valve-4154/100560907",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaJYxuX-D9bZu0vJ6zgQAHLDQNjF9D_w_xMGTFEKsyBVRUlb2-aHpUjC8&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "DIAL 1/4 in. Evaporative Cooler Bronze Float Valve 4161 - The Home Depot",
+          "url": "https://www.homedepot.com/p/DIAL-1-4-in-Evaporative-Cooler-Bronze-Float-Valve-4161/100346646",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5u-FsIiTZ49r1YwUhQOdmHSEgTko0H0avbQeZv_9HYztP8bDN8C3iEv4&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "Swamp Cooler Float Valve, 1/4\" Brass Float Valve for ...",
+          "url": "https://www.amazon.com/Swamp-Cooler-Float-Valve-Evaporative/dp/B0GHR6G7SM",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRo1j5xAfOa9lEWCzevWk6ag2gQQO5AvCyjWEHTx8hPcwq1O6u0GG1fFPE&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "Dial 2.5-in x 2.5-in x 12-in Brass Evaporative Cooler Float valve",
+          "url": "https://www.lowes.com/pd/Dial-Brass-Plastic-Evaporative-Cooler-Float-Valve/3956087",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcmH6l8y_mw2sTRm8EEErYXrCypUJYQqg3VT3Etqtcudk9MIkQIoAwF1g&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "Dial 1/4 in. Compression Brass Evaporative Cooler Float Valve - 3 in. Arm",
+          "url": "https://indoorcomfortsupply.com/1-4-heavy-duty-brass-float-valve-3-arm/?srsltid=AY6E963_jZAhZ6QCvTdhSAPYUR15lcUx4RHwIT-U6FZZQCkX_7gfpsH8",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI-xZtpzW6qWPaAA1U_0HTnviGP91TRe4rnvdYOmmsKBuEi5KPWJ-UxGg&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "Dial 2.5-in x 10.75-in x 1.5-in Brass Evaporative Cooler Float valve",
+          "url": "https://www.lowes.com/pd/Dial-Plastic-Brass-Evaporative-Cooler-Float-Valve/3956003",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbTQpMVWM5GEtCVSu97zDyVj713scjXIXzun83PSFWqFLXj4LFgfu3HOA&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "PROLINE Evaporative Cooler Float Valve,1/4\"",
+          "url": "https://www.grainger.com/product/PROLINE-Evaporative-Cooler-Float-Valve-59ZC81",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuyrB9IZhp5yTQsfhsuP66C6hayWkCJEP448D3xKnaH0GmlH704NL8BVI&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "1/2\" Evaporative Swamp Cooler Float Valve",
+          "url": "https://www.ebay.com/itm/196303287863",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1SmvqiqzufRCilikSpR6xpPi8UTaMaAy6daR-j5PbnbfOR2eHpRVmOifBYg&s"
+        }
+      ]
+    },
+    {
+      "type": "short_videos",
+      "rank_group": 1,
+      "rank_absolute": 13,
+      "page": 1,
+      "title": "Short videos",
+      "items": [
+        {
+          "type": "short_videos_element",
+          "title": "Swamp Cooler Fix- Beat the Vegas Heat!",
+          "url": "https://www.youtube.com/shorts/uBJeim1aLXo",
+          "domain": "google.com",
+          "source": "Mr Fred’s DIY Garage School"
+        },
+        {
+          "type": "short_videos_element",
+          "title": "How to Change a Float Valve in Cool Air Evaporative Units",
+          "url": "https://www.tiktok.com/@pov.onsite/video/7614828957501771026",
+          "domain": "google.com",
+          "source": "pov.onsite"
+        },
+        {
+          "type": "short_videos_element",
+          "title": "Evaporative cooler float valve repair and unit service",
+          "url": "https://www.facebook.com/damnsmartplumbing/videos/evaporative-cooler-float-valve-repair-and-unit-service-morningtonpeninsula-plumb/970042598721592/",
+          "domain": "google.com",
+          "source": "Damn Smart Plumbing Services"
+        },
+        {
+          "type": "short_videos_element",
+          "title": "Basic Look at Swamp Cooler Floats SwampCoolerNinja.com",
+          "url": "https://www.youtube.com/watch?v=s6twqav_ci4",
+          "domain": "google.com",
+          "source": "SwampCoolerNinja.com"
+        },
+        {
+          "type": "short_videos_element",
+          "title": "How to Fix a Swamp Cooler Float Valve That's Not Working",
+          "url": "https://www.tiktok.com/@honeydosecrets/video/6988296457795243269",
+          "domain": "google.com",
+          "source": "honeydosecrets"
+        },
+        {
+          "type": "short_videos_element",
+          "title": "Las Vegas Swamp Cooler Repair: Fixing Float Valves & Hard ...",
+          "url": "https://www.tiktok.com/@mrfredsdiy/video/7506376747793927470",
+          "domain": "google.com",
+          "source": "mrfredsdiy"
+        },
+        {
+          "type": "short_videos_element",
+          "title": "Swamp Cooler DIY Tips for Spring in Las Vegas | Mr Fred's DIY",
+          "url": "https://www.facebook.com/mrfredsdiy/videos/do-you-have-a-swamp-cooler/898025896154232/",
+          "domain": "google.com",
+          "source": "Mr Fred's DIY"
+        },
+        {
+          "type": "short_videos_element",
+          "title": "Evaporative Cooler Float Valve  Maintain a Constant Water ...",
+          "url": "https://www.youtube.com/shorts/yvykgeRxmzA",
+          "domain": "google.com",
+          "source": "LaMousyHerramienta"
+        },
+        {
+          "type": "short_videos_element",
+          "title": "Please help with Swamp Cooler : r/hvacadvice",
+          "url": "https://www.reddit.com/r/hvacadvice/comments/1n4z7ax/please_help_with_swamp_cooler/",
+          "domain": "google.com",
+          "source": "rlcoughlin"
+        },
+        {
+          "type": "short_videos_element",
+          "title": "Search \"how to fix a float valve\"",
+          "url": "https://www.youtube.com/shorts/2C-GdfrV4M4",
+          "domain": "google.com",
+          "source": "BuildWise Academy"
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 8,
+      "rank_absolute": 14,
+      "page": 1,
+      "domain": "www.justanswer.com",
+      "title": "Have changed float twice plus valve still a constant drip. ...",
+      "url": "https://www.justanswer.com/hvac/pl8p9-changed-float-twice-plus-valve-constant-drip.html",
+      "breadcrumb": "https://www.justanswer.com › HVAC Questions",
+      "website_name": "JustAnswer",
+      "checks": [
+        "from_web"
+      ],
+      "description": "Jul 20, 2024 — Have changed float twice plus valve still a constant drip. Repair man lowered it but still over flowing. Been going on.",
+      "pre_snippet": "07/20/2024 00:00:00",
+      "highlighted": [
+        "Have changed float twice plus valve still a constant drip"
+      ],
+      "timestamp": "2024-07-20 00:00:00 +00:00"
+    },
+    {
+      "type": "organic",
+      "rank_group": 9,
+      "rank_absolute": 15,
+      "page": 1,
+      "domain": "www.acfgreenhouses.com",
+      "title": "Evaporative Cooler Float Valve Adjustment Help",
+      "url": "https://www.acfgreenhouses.com/shared/files/d8019-2-cooler-float-adj.pdf?srsltid=AY6E960KBcatyPLowtDJzqwQSgNjW36xGfBQKy_8frYIAICM6wYU9Yt0",
+      "breadcrumb": "https://www.acfgreenhouses.com › shared › files",
+      "website_name": "ACF Greenhouses",
+      "checks": [
+        "from_web"
+      ],
+      "description": "Remove the float valve from the cooler. 3. Loosen the adjustment screw and move the float 2 notches forward so that it looks like the AFTER picture. 4. Read more",
+      "highlighted": [
+        "Remove the float valve from the cooler"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://www.acfgreenhouses.com/shared/files/d8019-2-cooler-float-adj.pdf?srsltid=AY6E960KBcatyPLowtDJzqwQSgNjW36xGfBQKy_8frYIAICM6wYU9Yt0#:~:text=Remove%20the%20float%20valve%20from,4.",
+          "domain": "www.acfgreenhouses.com"
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 10,
+      "rank_absolute": 16,
+      "page": 1,
+      "domain": "www.lowes.com",
+      "title": "Evaporative Cooler Float Valves by Size & Material",
+      "url": "https://www.lowes.com/pl/air-conditioners-fans/evaporative-cooler-accessories/float-valve/4294859077-4294394437",
+      "breadcrumb": "https://www.lowes.com › float-valve",
+      "website_name": "Lowe's",
+      "checks": [
+        "from_web"
+      ],
+      "description": "Explore evaporative cooler float valves in different sizes and materials to regulate water levels in cooling systems. Shop online for delivery or store ...",
+      "price": {
+        "current": 8,
+        "max_value": 53,
+        "currency": "USD",
+        "is_price_range": true,
+        "displayed_price": "$8 to $53"
+      },
+      "highlighted": [
+        "Explore evaporative cooler float valves in different sizes and materials"
+      ]
+    }
+  ]
+}

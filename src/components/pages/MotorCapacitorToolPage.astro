@@ -19,10 +19,18 @@ const forwardArrow = locale === 'ar' ? 'tabler:arrow-left' : 'tabler:arrow-right
 
 <Layout metadata={{ title: c.metaTitle, description: c.metaDesc, ignoreTitleTemplate: true }} locale={locale}>
   <StructuredData
+    type="WebApplication"
+    webApp={{
+      name: c.title,
+      description: c.metaDesc,
+      url: L(MOTOR_CAPACITOR_TOOL_PATH),
+    }}
+  />
+  <StructuredData
     type="BreadcrumbList"
     items={[
       { name: __('breadcrumb.home'), url: L('/') },
-      { name: __('nav.all_products'), url: L('/collections') },
+      { name: locale === 'es' ? 'Herramientas' : locale === 'ar' ? 'الأدوات' : 'Tools', url: L('/tools') },
       { name: c.title, url: L(MOTOR_CAPACITOR_TOOL_PATH) },
     ]}
   />
@@ -47,7 +55,7 @@ const forwardArrow = locale === 'ar' ? 'tabler:arrow-left' : 'tabler:arrow-right
             <Icon name="tabler:bolt" class="h-4 w-4" />
             <span>{c.kicker}</span>
           </p>
-          <h1 class="mt-1.5 text-2xl font-bold leading-[1.18] tracking-[-0.02em] text-[#1B2430] dark:text-white sm:text-[34px]">{c.title}</h1>
+          <h1 class="mt-1.5 text-2xl font-bold leading-[1.18] tracking-[-0.02em] text-[#1B2430] dark:text-white sm:text-[32px]">{c.title}</h1>
           <div class="mt-2.5 h-[3px] w-10 bg-[#0B5FA5]"></div>
           <p class="mt-3 text-base leading-relaxed text-[#4E5D6C] dark:text-slate-300">{c.lead}</p>
         </div>

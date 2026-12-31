@@ -1,0 +1,984 @@
+{
+  "id": "12310346-1734-0139-0000-a5f67c3821aa",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "items": [
+    {
+      "type": "ai_overview",
+      "rank_group": 1,
+      "rank_absolute": 1,
+      "page": 1,
+      "asynchronous_ai_overview": true
+    },
+    {
+      "type": "organic",
+      "rank_group": 1,
+      "rank_absolute": 2,
+      "page": 1,
+      "domain": "www.youtube.com",
+      "title": "Mastercool Evaporative Swamp Cooler Belt Replacement",
+      "url": "https://www.youtube.com/watch?v=jyWp4fFbKLY",
+      "breadcrumb": "41.2K+ views  ·  6 years ago",
+      "website_name": "YouTube · see how to do it",
+      "checks": [
+        "from_web"
+      ],
+      "description": "How to Install a Swamp Cooler/Evaporative Cooler Motor. Randy the Mobile Home Guy · 14K views ; Easy 15-min Evaporative Swamp Cooler Maintenance ... Read more",
+      "highlighted": [
+        "How to Install a Swamp Cooler/Evaporative Cooler Motor"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://www.youtube.com/watch?v=jyWp4fFbKLY#:~:text=How%20to%20Install%20a%20Swamp,the%20Mobile%20Home%20Guy%E2%80%A214K%20views&text=Randy%20the%20Mobile%20Home%20Guy%E2%80%A214K,views&text=Easy%2015-min%20Evaporative%20Swamp%20Cooler,Maintenance%20DIY%20Service%20Breezair",
+          "domain": "www.youtube.com"
+        }
+      ]
+    },
+    {
+      "type": "popular_products",
+      "rank_group": 1,
+      "rank_absolute": 3,
+      "page": 1,
+      "title": "Popular products",
+      "items": [
+        {
+          "type": "popular_products_element",
+          "title": "DIAL 64 in. Evaporative Cooler V-Belt",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:4128876261677779815,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Home Depot\nFree delivery",
+          "seller": "Home Depot",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310346-1734-0139-0000-a5f67c3821aa:0",
+          "price": {
+            "current": 4.68,
+            "currency": "USD",
+            "displayed_price": "$4.68"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.3,
+            "votes_count": 229,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "data_docid": "4128876261677779815"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Champion Replacement Part - Fits Models and more - Evaporative coolers Belts | 110210",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:14055709677958003855,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Lowe's\nFree delivery on $25+",
+          "seller": "Lowe's",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310346-1734-0139-0000-a5f67c3821aa:1",
+          "price": {
+            "current": 24.4,
+            "currency": "USD",
+            "displayed_price": "$24.40"
+          },
+          "product_identifiers": {
+            "data_docid": "14055709677958003855"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Replacement Belt belr0001 For Portacool Hurricane 370",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=gpcid:14525242211741928876,rds:PC_14525242211741928876%7CPROD_PC_14525242211741928876,headlineOfferDocid:15613359632260299377,catalogid:3426919240726821629,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Advance Auto Parts & more",
+          "more_sellers": true,
+          "seller": "Advance Auto Parts",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310346-1734-0139-0000-a5f67c3821aa:2",
+          "price": {
+            "current": 15.99,
+            "currency": "USD",
+            "displayed_price": "$15.99"
+          },
+          "product_identifiers": {
+            "product_id": "3426919240726821629",
+            "data_docid": "17518296733586099361",
+            "gid": "14525242211741928876"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Portacool Replacement 48\" Fan Belt",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=gpcid:11706310785103810177,rds:PC_11706310785103810177%7CPROD_PC_11706310785103810177,headlineOfferDocid:374599399329486468,catalogid:7266019051371269196,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Grainger Industrial Supply & more",
+          "more_sellers": true,
+          "seller": "Grainger Industrial Supply",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310346-1734-0139-0000-a5f67c3821aa:3",
+          "price": {
+            "current": 34.73,
+            "currency": "USD",
+            "displayed_price": "$34.73"
+          },
+          "product_identifiers": {
+            "product_id": "7266019051371269196",
+            "data_docid": "12454181969257610628",
+            "gid": "11706310785103810177"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "41054 UNIVERSAL COOLER MFG. CO. Replacement Belt | V-Belt Guys",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:887772666549756361,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "V-Belt Guys\nFree delivery on $150+",
+          "seller": "V-Belt Guys",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310346-1734-0139-0000-a5f67c3821aa:4",
+          "price": {
+            "current": 7.52,
+            "regular": 10,
+            "currency": "USD",
+            "displayed_price": "$7.52 $10"
+          },
+          "product_identifiers": {
+            "data_docid": "887772666549756361"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "MASTERCOOL DAL6552 - Belts - Evaporative Cooler Parts",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:17168915826900105684,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Appliance Factory Parts",
+          "seller": "Appliance Factory Parts",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310346-1734-0139-0000-a5f67c3821aa:5",
+          "price": {
+            "current": 8.74,
+            "currency": "USD",
+            "displayed_price": "$8.74"
+          },
+          "product_identifiers": {
+            "data_docid": "17168915826900105684"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Rubber Evaporative Cooler V-belt Fractional Hp Motor Replacement Multi",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:4683754004931407831,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "eBay - savemoneysaveearth\nFree delivery",
+          "seller": "eBay - savemoneysaveearth",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310346-1734-0139-0000-a5f67c3821aa:6",
+          "price": {
+            "current": 12.85,
+            "currency": "USD",
+            "displayed_price": "$12.85"
+          },
+          "product_identifiers": {
+            "data_docid": "4683754004931407831"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Dial 48 in. Evaporative Cooler V-Belt - (4L480 / A46)",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:12705114255730904495,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Saber Sales",
+          "seller": "Saber Sales",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310346-1734-0139-0000-a5f67c3821aa:7",
+          "price": {
+            "current": 6.05,
+            "currency": "USD",
+            "displayed_price": "$6.05"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.2,
+            "votes_count": 86,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "data_docid": "12705114255730904495"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Appliance Factory Parts 5-3-24 Belt 4l690",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=gpcid:3972786522497810933,rds:PC_3972786522497810933%7CPROD_PC_3972786522497810933,headlineOfferDocid:11719865955123309850,catalogid:10648919083859919121,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Lowe's & more\nFree delivery",
+          "more_sellers": true,
+          "seller": "Lowe's",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310346-1734-0139-0000-a5f67c3821aa:8",
+          "price": {
+            "current": 46.2,
+            "currency": "USD",
+            "displayed_price": "$46.20"
+          },
+          "product_identifiers": {
+            "product_id": "10648919083859919121",
+            "data_docid": "5257814918486360848",
+            "gid": "3972786522497810933"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "GENUINE Dial V-Belt Swamp Evaporative Cooler Industrial | 45\" 50\" 52\" 63\" 66\" 69\"",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:11896713650665544287,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "eBay - vegas_tyrone",
+          "seller": "eBay - vegas_tyrone",
+          "image_url": "https://api.dataforseo.com/cdn/i/12310346-1734-0139-0000-a5f67c3821aa:9",
+          "price": {
+            "current": 3.99,
+            "currency": "USD",
+            "displayed_price": "$3.99"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.3,
+            "votes_count": 229,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "data_docid": "11896713650665544287"
+          }
+        }
+      ]
+    },
+    {
+      "type": "people_also_ask",
+      "rank_group": 1,
+      "rank_absolute": 4,
+      "page": 1,
+      "items": [
+        {
+          "type": "people_also_ask_element",
+          "title": "Can you replace a belt yourself?",
+          "expanded_element": [
+            {
+              "type": "people_also_ask_ai_overview_expanded_element",
+              "asynchronous_ai_overview": true
+            }
+          ]
+        },
+        {
+          "type": "people_also_ask_element",
+          "title": "What is the average lifespan of a swamp cooler?",
+          "expanded_element": [
+            {
+              "type": "people_also_ask_ai_overview_expanded_element",
+              "asynchronous_ai_overview": true
+            }
+          ]
+        },
+        {
+          "type": "people_also_ask_element",
+          "title": "How do I determine what size V belt I need?",
+          "expanded_element": [
+            {
+              "type": "people_also_ask_ai_overview_expanded_element",
+              "asynchronous_ai_overview": true
+            }
+          ]
+        },
+        {
+          "type": "people_also_ask_element",
+          "title": "How much does it cost to replace a water pump drive belt?",
+          "expanded_element": [
+            {
+              "type": "people_also_ask_ai_overview_expanded_element",
+              "asynchronous_ai_overview": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 2,
+      "rank_absolute": 5,
+      "page": 1,
+      "domain": "www.homedepot.com",
+      "title": "Evaporative Cooler Belts",
+      "url": "https://www.homedepot.com/b/Heating-Venting-Cooling-Evaporative-Coolers-Evaporative-Cooler-Parts-Accessories-Evaporative-Cooler-Belts/Belt/N-5yc1vZckaxZ1z180g4",
+      "breadcrumb": "https://www.homedepot.com › Belt",
+      "website_name": "The Home Depot",
+      "checks": [
+        "from_web"
+      ],
+      "description": "Get free shipping on qualified Belt Evaporative Cooler Belts products or Buy Online Pick Up in Store today in the Heating, Venting & Cooling Department.",
+      "price": {
+        "current": 5,
+        "max_value": 9,
+        "currency": "USD",
+        "is_price_range": true,
+        "displayed_price": "$5 to $9"
+      },
+      "highlighted": [
+        "Belt Evaporative Cooler Belts products"
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 3,
+      "rank_absolute": 6,
+      "page": 1,
+      "domain": "www.youtube.com",
+      "title": "How to adjust the belt tension on a swamp cooler",
+      "url": "https://www.youtube.com/watch?v=t8nWZpc45ag",
+      "breadcrumb": "158.2K+ views  ·  12 years ago",
+      "website_name": "YouTube · iScaper1",
+      "checks": [
+        "from_web"
+      ],
+      "description": "Tips for adjusting the blower drive belt on a swamp cooler ... Evaporative (swamp) cooler bearing replacement. Product and Equipment ... Read more",
+      "highlighted": [
+        "Tips for adjusting the blower drive belt on a swamp cooler"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://www.youtube.com/watch?v=t8nWZpc45ag#:~:text=Evaporative%20(swamp)%20cooler%20bearing%20replacement,Product%20and%20Equipment%20Reviews%E2%80%A2323K%20views",
+          "domain": "www.youtube.com"
+        }
+      ]
+    },
+    {
+      "type": "popular_products",
+      "rank_group": 2,
+      "rank_absolute": 7,
+      "page": 1,
+      "title": "More products",
+      "items": [
+        {
+          "type": "popular_products_element",
+          "title": "PPS Cooler V-Belt 88033",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=gpcid:3903005448497215329,rds:PC_3903005448497215329%7CPROD_PC_3903005448497215329,headlineOfferDocid:824082756640226763,catalogid:6458433610425540649,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Seneca River Trading & more",
+          "more_sellers": true,
+          "seller": "Seneca River Trading",
+          "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQC6U4XHqr697h67VDkM_462SJ2IZE-ctbPKCnzpz5klAFyqCJa_ZKUI9uMdwLh3rcJJxuIXOYa1H6gUVWZDD--AlKDkg2aIQfEJAmDFiqGX5mRPXf5kk43",
+          "price": {
+            "current": 5.96,
+            "max_value": 11,
+            "currency": "USD",
+            "is_price_range": true,
+            "displayed_price": "$5.96 Usually $11"
+          },
+          "product_identifiers": {
+            "product_id": "6458433610425540649",
+            "data_docid": "15810223105721122120",
+            "gid": "3903005448497215329"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "13-00717 EVAPCO Classic Banded Replacement V-Belt | V-Belt Guys",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:2369709185366185719,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "V-Belt Guys\nFree delivery on $150+",
+          "seller": "V-Belt Guys",
+          "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRpeyjHl9-rzL3bY8xOXtrEUOVoNVlc2Y4N5P4DT9z4NnkzS2_vGLjjSSfG11pwCj_jcgfBnY2G2pDHUQE_xWCTm30b7UpIMAXofCm9wlY",
+          "price": {
+            "current": 34.98,
+            "regular": 49,
+            "currency": "USD",
+            "displayed_price": "$34.98 $49"
+          },
+          "product_identifiers": {
+            "data_docid": "2369709185366185719"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Rubber Evaporative Cooler V-belt Fractional Hp Motor Replacement 2 44\"",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:8363901110343724536,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "eBay",
+          "seller": "eBay",
+          "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSK7sDYfCxECvZmWhAOr4qNV2HYl63YyJ2u8Z6_IAyxjlryscmSB0Gjm3j3nQfjD1MSiq26gxD4GHRnVOrR8cPKGQVMz4v7XMpPOPProWLC",
+          "price": {
+            "current": 9.99,
+            "currency": "USD",
+            "displayed_price": "$9.99 Pre-owned"
+          },
+          "product_identifiers": {
+            "data_docid": "8363901110343724536"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Dial Manufacturing 6556 56-Inch Precision Engineered V-Belts",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=gpcid:11790447890379232323,rds:PC_11790447890379232323%7CPROD_PC_11790447890379232323,headlineOfferDocid:13866245654550747093,catalogid:681301640646124184,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Hardware World & more",
+          "more_sellers": true,
+          "seller": "Hardware World",
+          "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQRYdP2O-KkbJ-HJIpQQxZa54gL-ONi6t6DQxJhkBtT4lZJst5AltgBFvbkcJDLGx6ltwfv5AlZwEJVfUTGXK6_0HdgL34H-rggypiM5dh6OlH2Bs3S3BSm",
+          "price": {
+            "current": 5.45,
+            "currency": "USD",
+            "displayed_price": "$5.45"
+          },
+          "product_identifiers": {
+            "product_id": "681301640646124184",
+            "data_docid": "14539580739121016629",
+            "gid": "11790447890379232323"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Evaporative Cooler V-Belt 1/2 x",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=gpcid:11234079079842456796,rds:PC_11234079079842456796%7CPROD_PC_11234079079842456796,headlineOfferDocid:7062195017308321377,catalogid:13698898727194915701,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "BigR",
+          "seller": "BigR",
+          "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQv38IbL_WBN17Vu3szGGZyrYpVLIVyIYPqqiAraHTFNhWh_NY3MK3k2Av-H_QGdm6cjTHMcUaVtnX4ubl5WUIHgUN26LpnpqawK59W55iS_9sZKEEBeW94ZQ",
+          "price": {
+            "current": 9.99,
+            "currency": "USD",
+            "displayed_price": "$9.99"
+          },
+          "product_identifiers": {
+            "product_id": "13698898727194915701",
+            "data_docid": "11770364216499300024",
+            "gid": "11234079079842456796"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "2 Dial V-belt Swamp Evaporative Cooler 60\" Or 59\" Your Choice",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:10271430895327425955,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "eBay",
+          "seller": "eBay",
+          "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQ5S_hwFdCJdzdE-ddqOt0-x6ha_uLV3R-vf1pdNcSwpx9xyCUXN5LA8g80l1mUMveSZMcfOtq1fa7EoexZlwmf4ct1WrY99uI8I2pRIsX1",
+          "price": {
+            "current": 10,
+            "currency": "USD",
+            "displayed_price": "$10.00"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.3,
+            "votes_count": 229,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "data_docid": "10271430895327425955"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "MASTERCOOL CHM110222 - Belts - Evaporative Cooler Parts",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:7675022988950733708,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Appliance Factory Parts",
+          "seller": "Appliance Factory Parts",
+          "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSz_q0ycMBRnLMfS8oI3e3Dot3dfyaEI0vAYMYbT1WHJKoUTMhfOS4IR1MlygAImqIoH8FS5iyyNOx3aLpHHkh9UKB0K5Hn_VM6pE1wKXwsf4oFidZM1W1bvQ",
+          "price": {
+            "current": 19.97,
+            "currency": "USD",
+            "displayed_price": "$19.97"
+          },
+          "product_identifiers": {
+            "data_docid": "7675022988950733708"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Dial Manufacturing 6551-4L510 51\" Precision Engineered V-Belt",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:5024992492617175209,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Snook & Aderton HVAC Supply",
+          "seller": "Snook & Aderton HVAC Supply",
+          "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRbWF7mShA46-K4GZzRA8KWHR2QvrA8EipbtJr8tsU6PNe1Lf4T78KdtGo28f8WLiXB-O8tme1ALYNvSKB_DgcHdbBsXLRz_wGJi4jEt3l4-pTDQQber-x6hus",
+          "price": {
+            "current": 4.14,
+            "currency": "USD",
+            "displayed_price": "$4.14"
+          },
+          "product_identifiers": {
+            "data_docid": "5024992492617175209"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "American Excelsior Evaporative Cooler Drive Belt 68 Inch 082-4068 Swamp Cooler",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:12125688674903009854,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "mercari.com",
+          "seller": "mercari.com",
+          "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTyKbdoadYkAhybTpPtu41s5eMckQBlHlRSyX17ItRVNbScmStnGZAM0i80U16WuVpZKxrxB4Z-OB9Ox30wYoP6qTdMagI3Bg",
+          "price": {
+            "current": 14.99,
+            "currency": "USD",
+            "displayed_price": "$14.99"
+          },
+          "product_identifiers": {
+            "data_docid": "12125688674903009854"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "65 In. Evaporative Cooler V-belt By Dial",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:11154547892815726343,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "eBay - toto2-163",
+          "seller": "eBay - toto2-163",
+          "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcTg5GWHxl0VnjSw8lxa7bGmZp8uy8j1tNXMNHBxWkbpVL0EiKGgHxyk9GhWJeCAPPEaboP2oKKMrWZdeLwaQR0gCKzL0X75YpBRShV8Y0mRqkr0X89hFYpi",
+          "price": {
+            "current": 4.99,
+            "currency": "USD",
+            "displayed_price": "$4.99"
+          },
+          "product_identifiers": {
+            "data_docid": "11154547892815726343"
+          }
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 4,
+      "rank_absolute": 8,
+      "page": 1,
+      "domain": "www.amazon.com",
+      "title": "Swamp Cooler Belt",
+      "url": "https://www.amazon.com/swamp-cooler-belt/s?k=swamp+cooler+belt",
+      "breadcrumb": "https://www.amazon.com › swamp-cooler-belt › k=swam...",
+      "website_name": "Amazon.com",
+      "checks": [
+        "from_web"
+      ],
+      "description": "Portacool BELT2K-45-01K Replacement Fan Belt, 48\" Length | Fits APEX. Portacool BELT2K-45-01K Replacement Fan Belt, 48\" Length · Fits APEX 6500, Jetstream 270 ... Read more",
+      "highlighted": [
+        "Portacool BELT2K-45-01K Replacement Fan Belt"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://www.amazon.com/swamp-cooler-belt/s?k=swamp+cooler+belt#:~:text=Portacool%20BELT2K-45-01K%20Replacement%20Fan%20Belt%2C,360%2C%20Classic%20482S%20Evaporative%20Coolers",
+          "domain": "www.amazon.com"
+        }
+      ]
+    },
+    {
+      "type": "popular_products",
+      "rank_group": 3,
+      "rank_absolute": 9,
+      "page": 1,
+      "title": "More products",
+      "items": [
+        {
+          "type": "popular_products_element",
+          "title": "Lot Of 2 Dial Manufacturing Inc 65 In. Evaporative Cooler V-belt",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:8821880434652536973,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "eBay - avoidpayingretail\nFree delivery",
+          "seller": "eBay - avoidpayingretail",
+          "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQ-sAO2XuDbA5990CH1RMYI2R9eYgW0dGspgNM-kozrGdk3bSB8C6Hjfgg_LD1fnEqDyqFeIk5spjnvs7ptzc6dUxEcOCPKhFTLS0Pew1vVDhGOyw-ZslyFEg",
+          "price": {
+            "current": 25.99,
+            "currency": "USD",
+            "displayed_price": "$25.99"
+          },
+          "product_identifiers": {
+            "data_docid": "8821880434652536973"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "68 In. Evaporative Cooler V-belt By Dial",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:5413868029386962832,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "eBay - toto2-163\nFree delivery",
+          "seller": "eBay - toto2-163",
+          "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQbABzFjJddTEbkXbvER1Gni2RUckbDD4sFdHNWQnTn7uI8rD_Hp1QKJKTcQbyDkpoUlHnv6YIdtl4Iu0ak4msLs_nH524q6aHAFxZY8gYBJdkyxzdJZhhPOw",
+          "price": {
+            "current": 11.5,
+            "currency": "USD",
+            "displayed_price": "$11.50"
+          },
+          "product_identifiers": {
+            "data_docid": "5413868029386962832"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "EMPIRE BRZAX69 - Belts - Evaporative Cooler Parts",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:9975951879604504224,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Appliance Factory Parts",
+          "seller": "Appliance Factory Parts",
+          "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQ9AkLiSOyr5rAMWBpGINGoVeEJDUVR-S4UUbNykvXRjfjLu1PPg3rS1Qah_h-5PJ3OTKGtNX0Vf7KD3L4dmmHHFF8-YGyfL-HoFjjTaFQSXqClzRMp9h7BuZI",
+          "price": {
+            "current": 39.87,
+            "currency": "USD",
+            "displayed_price": "$39.87"
+          },
+          "product_identifiers": {
+            "data_docid": "9975951879604504224"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Dial Manufacturing 65592 V-belt 59\" 4l-590 (a-57) Evaporative Swamp",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:3430150816110110121,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "eBay\nFree delivery",
+          "seller": "eBay",
+          "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTdB6prjznVj2sUPbycrTxw-QmQvm8qxArs3l0SqRMXGIJjH6VTxfN_qaIi1-vggcq4UUxK58FDKxDkbOqxZXNF9v96YFLN6jwi334B2gN2",
+          "price": {
+            "current": 15,
+            "currency": "USD",
+            "displayed_price": "$15.00 Pre-owned"
+          },
+          "product_identifiers": {
+            "data_docid": "3430150816110110121"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Dial 6582 82 inch V-Belt, Size: One size",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:8133786690887924194,catalogid:13887533086206169594,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "PlumbersStock.com & more",
+          "more_sellers": true,
+          "seller": "PlumbersStock.com",
+          "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcSrQsYXVhkNeO5HyJQ7oazw1fdhzXCcIe1CtUngWvPlurCivRfM5Jc9TvLvfTmPP4lpF5IWK7Z0nTl9G2wJ26g3WS6phMQpZ5iLWGLyfIVyTYl99j59pT1g",
+          "price": {
+            "current": 8.17,
+            "currency": "USD",
+            "displayed_price": "$8.17"
+          },
+          "product_identifiers": {
+            "product_id": "13887533086206169594",
+            "data_docid": "7926373953169227385"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Lot Of 3 Dial Manufacturing Inc 65 In. Evaporative Cooler V-belt",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:11155531182726245631,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "eBay - avoidpayingretail\nFree delivery",
+          "seller": "eBay - avoidpayingretail",
+          "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQTr72K5IC69PzkpZ3qiUPHrN1AoMaQh5HGsBi4l1EbVOO2Oc9OefntJSIiPaPnlIIbcLkZ_igWJa3QyU1v3860T-61ZrtJYt9guNqeibx_Qg9gGkBTt4r6",
+          "price": {
+            "current": 32.99,
+            "currency": "USD",
+            "displayed_price": "$32.99"
+          },
+          "product_identifiers": {
+            "data_docid": "11155531182726245631"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Phoenix 5-3-73 - Belts - Evaporative Cooler Parts",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:7900621879130320876,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Appliance Factory Parts",
+          "seller": "Appliance Factory Parts",
+          "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcRtpyAzEXbH-s-hGTMFLfIERnz9lZxPvw5bZhhqQQvl49vbDHPYTsA4z99Ndt9rjkahtyPZ3V4a65LuH09soUiCZ9JyGBlr991fpdq3iYUimM3YPjir4XHz",
+          "price": {
+            "current": 43.5,
+            "currency": "USD",
+            "displayed_price": "$43.50"
+          },
+          "product_identifiers": {
+            "data_docid": "7900621879130320876"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "Dial Manufacturing 6558 58\" Precision Engineered V-Belts",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=gpcid:2309436193888690934,rds:PC_2309436193888690934%7CPROD_PC_2309436193888690934,headlineOfferDocid:3793027209340813901,catalogid:5484217298517669332,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "Seneca River Trading & more",
+          "more_sellers": true,
+          "seller": "Seneca River Trading",
+          "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQQW8BYL7uvnEiFau0iHutnJHeRN1ri63NpGn-am9PRF7XOikgMPkItnQxekO8gsUWa3STdgGiF2cc3qG5EeRA2Iysrgno3yyFwfYn-jpDcm1pzKo5JeVgE",
+          "price": {
+            "current": 5.27,
+            "currency": "USD",
+            "displayed_price": "$5.27"
+          },
+          "product_identifiers": {
+            "product_id": "5484217298517669332",
+            "data_docid": "8926795236979328724",
+            "gid": "2309436193888690934"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "DIAL MFG. 68\" V-Belt for Evaporative / Swamp Coolers 4L-680 A-66 # 65682 | United States",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:9290917971988559238,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "eBay - collector337\nFree delivery",
+          "seller": "eBay - collector337",
+          "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQ5QYqEIXOK5tbCOK7G-4Cfsa4TLvHZsesmOLo9-ql8mHqvpOOZL8VIpefme-EKjpxuvxWRkPAPS_acw2-mwlUpLHKLKs_kdQgbNoZrdJX2NKZBwABqyZB_",
+          "price": {
+            "current": 15.94,
+            "currency": "USD",
+            "displayed_price": "$15.94"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.3,
+            "votes_count": 229,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "data_docid": "9290917971988559238"
+          }
+        },
+        {
+          "type": "popular_products_element",
+          "title": "GENUINE Dial V-Belt Swamp Evaporative Cooler Industrial 69\" 65695 | 4L-690 A67",
+          "url": "https://www.google.com/search?ibp=oshop&q=swamp+cooler+belt+replacement&prds=headlineOfferDocid:9645126848613006379,pvo:3,pvt:hg&hl=en&gl=US",
+          "domain": "www.google.com",
+          "description": "eBay",
+          "seller": "eBay",
+          "image_url": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSq-7Y8NtimAc8Od6uLEHtIhIFpT7rpUqivCf1Vd3P2KBbtQMMiNTTBtRV7KyypnSra0F3WNInv2CB7tSWf6NDPqZ_A0ha3Ie_iW_k0wehs7NvuFo-Up-u1",
+          "price": {
+            "current": 9.8,
+            "currency": "USD",
+            "displayed_price": "$9.80"
+          },
+          "rating": {
+            "rating_type": "Max5",
+            "value": 4.3,
+            "votes_count": 229,
+            "rating_max": 5
+          },
+          "product_identifiers": {
+            "data_docid": "9645126848613006379"
+          }
+        }
+      ]
+    },
+    {
+      "type": "images",
+      "rank_group": 1,
+      "rank_absolute": 10,
+      "page": 1,
+      "title": "Images",
+      "items": [
+        {
+          "type": "images_element",
+          "alt": "Mastercool Evaporative Swamp Cooler Belt Replacement",
+          "url": "https://www.youtube.com/watch?v=jyWp4fFbKLY",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHvd5mp2uWr1mmk3fDNvH8hZaHPfcY2WWOcp8viUUi&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "evaporative cooling - What causes a black line around the ...",
+          "url": "https://diy.stackexchange.com/questions/264091/what-causes-a-black-line-around-the-belt-in-my-swamp-cooler-black-line-on-pad",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSlWT9_UV0k7dx8v7DFKS1Moyhy09wJvTX7b7UnHfWTLgMlMbiJl0AZm4&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "Swamp Cooler V-Belt Replacement in Palm Springs",
+          "url": "https://www.tiktok.com/discover/how-to-change-swamp-cooler-belt",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSy3IYR0cF_sFFfJnEVfUTPFDmvzv6pqLt48fgcFdl37ZPSqlS37ukFNVR6qQ&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "How to adjust the belt tension on a swamp cooler - YouTube",
+          "url": "https://www.youtube.com/watch?v=t8nWZpc45ag",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB_mVPvNpxUEhi3sKfMyidEGVrHF1pGKjHv5m62pW7rkI9Py1DXDK9U_U&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "DIAL 60 in. Evaporative Cooler V-Belt 65605 - The Home Depot",
+          "url": "https://www.homedepot.com/p/60-in-Evaporative-Cooler-V-Belt-65605/100345106",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSK3JLVOG1m9nypJOjwaC7h6YjV4R2ZZM6_0mgFjWvXz3wvuIjZODZNYVg&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "How to adjust the belt tension on a swamp cooler",
+          "url": "https://www.youtube.com/watch?v=t8nWZpc45ag",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2MPUm0L3OBCUt3upwfoVOAog0Jwht_rJMhsEi8lMh&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "Dial 0.5-in x 0.38-in x 60-in Rubber Evaporative Cooler V-Belt",
+          "url": "https://www.lowes.com/pd/Dial-Rubber-Evaporative-Cooler-V-belt/3092833",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzswZGcOBWtRjFOQF6AJkUZbQ4BO_8QGdZp2ksyIJ6-9VyFnmSnQTkrgc&s"
+        },
+        {
+          "type": "images_element",
+          "alt": "Installing a New Belt on the Swamp Cooler",
+          "url": "https://www.tiktok.com/discover/how-to-replac-belt-on-swamp-cooler",
+          "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwr1lgA5r6RPb8kpdgi3p9aMwdX7LGejQAtgjXRYCj3OBmbx0qYG2k8dGI3w&s"
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 5,
+      "rank_absolute": 11,
+      "page": 1,
+      "domain": "www.reddit.com",
+      "title": "Just tightened swamp cooler belt now the unit is shaking ...",
+      "url": "https://www.reddit.com/r/HomeMaintenance/comments/15e5v3w/just_tightened_swamp_cooler_belt_now_the_unit_is/",
+      "breadcrumb": "2 comments  ·  3 years ago",
+      "website_name": "Reddit · r/HomeMaintenance",
+      "checks": [
+        "from_web"
+      ],
+      "description": "Belt is tightened by moving the motor mount. Could I have broken it? Also had to buy a new bolt because the old motor mount bolt was rusted in ... Read more",
+      "highlighted": [
+        "Belt is tightened by moving the motor mount"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://www.reddit.com/r/HomeMaintenance/comments/15e5v3w/just_tightened_swamp_cooler_belt_now_the_unit_is/#:~:text=Belt%20is%20tightened%20by%20moving,bolt%20was%20rusted%20in%20place.",
+          "domain": "www.reddit.com"
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 6,
+      "rank_absolute": 12,
+      "page": 1,
+      "domain": "indoorcomfortsupply.com",
+      "title": "V-Belts & Drive Belts for HVAC and Industrial Equipment",
+      "url": "https://indoorcomfortsupply.com/motors-drives-air-movement/v-belts-drive-belts/?srsltid=AY6E960DiiGl88IP8QFLb5V6CH3XyQckTXLLSElNfLzeM1dyJYln0b01",
+      "breadcrumb": "https://indoorcomfortsupply.com › v-belts-drive-belts",
+      "website_name": "Indoor Comfort Supply",
+      "checks": [
+        "from_web"
+      ],
+      "description": "Shop fractional-horsepower and classical V-belts for evaporative coolers, blowers, fans, HVAC equipment and industrial drive applications. Read more",
+      "price": {
+        "current": 8,
+        "max_value": 10,
+        "currency": "USD",
+        "is_price_range": true,
+        "displayed_price": "$8 to $10"
+      },
+      "highlighted": [
+        "Shop fractional-horsepower and classical V-belts"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://indoorcomfortsupply.com/motors-drives-air-movement/v-belts-drive-belts/?srsltid=AY6E960DiiGl88IP8QFLb5V6CH3XyQckTXLLSElNfLzeM1dyJYln0b01#:~:text=Shop%20fractional-horsepower%20and%20classical%20V-belts,equipment%20and%20industrial%20drive%20applications.",
+          "domain": "indoorcomfortsupply.com"
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 7,
+      "rank_absolute": 13,
+      "page": 1,
+      "domain": "www.youtube.com",
+      "title": "How to replace Evaporative Swamp cooler fan motor Belt",
+      "url": "https://www.youtube.com/watch?v=MoGoBQvYems",
+      "breadcrumb": "31.7K+ views  ·  11 years ago",
+      "website_name": "YouTube · Bravo Von Muller",
+      "checks": [
+        "from_web"
+      ],
+      "description": "if your fan motor belt looks as bad as this one, make sure you replace it before you start using your Swamp cooler for the summer.",
+      "highlighted": [
+        "make sure you replace it"
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 8,
+      "rank_absolute": 14,
+      "page": 1,
+      "domain": "www.lowes.com",
+      "title": "V-Belt Evaporative Cooler Accessories",
+      "url": "https://www.lowes.com/pl/air-conditioners-fans/evaporative-cooler-accessories/v-belt/4294859077-1421635026",
+      "breadcrumb": "https://www.lowes.com › air-conditioners-fans › v-belt",
+      "website_name": "Lowe's",
+      "checks": [
+        "from_web"
+      ],
+      "description": "V-Belt Evaporative Cooler Accessories ; 0.5-in x 0.38-in x 50-in Rubber Evaporative Cooler V-Belt · 5.0. 2. Dial 0.5-in x 0.38-in x 56-in Rubber Evaporative ... Read more",
+      "price": {
+        "current": 8,
+        "max_value": 53,
+        "currency": "USD",
+        "is_price_range": true,
+        "displayed_price": "$8 to $53"
+      },
+      "highlighted": [
+        "0.5-in x 0.38-in x 50-in Rubber Evaporative Cooler V-Belt"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://www.lowes.com/pl/air-conditioners-fans/evaporative-cooler-accessories/v-belt/4294859077-1421635026#:~:text=V-Belt%20Evaporative%20Cooler%20Accessories&text=0.5-in%20x%200.38-in%20x%2050-in,Rubber%20Evaporative%20Cooler%20V-Belt&text=5.0,2",
+          "domain": "www.lowes.com"
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 9,
+      "rank_absolute": 15,
+      "page": 1,
+      "domain": "mastercoolproducts.com",
+      "title": "52-Inch Belt",
+      "url": "https://mastercoolproducts.com/shop/parts-accessories/52-inch-belt/",
+      "breadcrumb": "https://mastercoolproducts.com › shop › parts-accessories",
+      "website_name": "MasterCoolUSA",
+      "checks": [
+        "from_web"
+      ],
+      "description": "52-Inch Belt. 110208. $12.98. Belt 4L-520 for MasterCool ADA51 and ADA5112 evaporative coolers. Add to Cart. Dimensional Data. Privacy Policy. Read more",
+      "highlighted": [
+        "52-Inch Belt"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://mastercoolproducts.com/shop/parts-accessories/52-inch-belt/#:~:text=52-Inch%20Belt,Privacy%20Policy",
+          "domain": "mastercoolproducts.com"
+        }
+      ]
+    },
+    {
+      "type": "organic",
+      "rank_group": 10,
+      "rank_absolute": 16,
+      "page": 1,
+      "domain": "www.ehow.com",
+      "title": "How to Tighten a Belt on a Swamp Cooler",
+      "url": "https://www.ehow.com/how_6017506_tighten-belt-swamp-cooler.html",
+      "breadcrumb": "https://www.ehow.com › how_6017506_tighten-belt-swa...",
+      "website_name": "eHow",
+      "checks": [
+        "from_web"
+      ],
+      "description": "If the belt comes off the pulleys, it is worn out and will need to be replaced. Oil the fan motor, drain the water from the reservoir, clean the pan of mineral ... Read more",
+      "highlighted": [
+        "belt",
+        "replaced"
+      ],
+      "links": [
+        {
+          "type": "link_element",
+          "title": "Read more",
+          "url": "https://www.ehow.com/how_6017506_tighten-belt-swamp-cooler.html#:~:text=If%20the%20belt%20comes%20off,the%20reservoir%20with%20fresh%20water.",
+          "domain": "www.ehow.com"
+        }
+      ]
+    }
+  ]
+}

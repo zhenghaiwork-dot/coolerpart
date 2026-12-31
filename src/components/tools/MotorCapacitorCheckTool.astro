@@ -122,7 +122,7 @@ const clientPayload = {
   )}
 
   <!-- Persistent electrical safety banner -->
-  <div class="mb-6 rounded-[4px] border-s-4 border-[#B91C1C] bg-[#FEF2F2] p-3.5 text-xs leading-relaxed text-[#7F1D1D] dark:bg-red-950/35 dark:text-red-200" role="note">
+  <div class="mb-6 rounded-[4px] border border-[#F0B4B4] bg-[#FEF2F2] dark:border-red-800 p-3.5 text-xs leading-relaxed text-[#7F1D1D] dark:bg-red-950/35 dark:text-red-200" role="note">
     <strong class="block">{c.safetyTitle}</strong>
     <span class="mt-0.5 block">{c.safetyBody}</span>
   </div>
@@ -144,13 +144,13 @@ const clientPayload = {
               <input type="radio" name={`cap-type-${pfx}`} value={opt.value} checked={i === 0} class="mt-0.5 h-4 w-4 shrink-0 accent-[#0B5FA5]" data-cap-type />
               <span>
                 <span class="block font-semibold text-[#1B2430] dark:text-white">{opt.title}</span>
-                <span class="mt-0.5 block text-[11px] text-[#4E5D6C] dark:text-slate-400">{opt.desc}</span>
+                <span class="mt-0.5 block text-xs text-[#4E5D6C] dark:text-slate-400">{opt.desc}</span>
               </span>
             </label>
           ))}
         </div>
 
-        <div class="hidden rounded-[4px] border-s-4 border-[#B45309] bg-[#FFFBEB] p-3.5 text-xs leading-relaxed text-[#78350F] dark:bg-amber-950/40 dark:text-amber-200" data-cap-blocked role="status">
+        <div class="hidden rounded-[4px] border border-[#E5C98E] bg-[#FFFBEB] dark:border-amber-800 p-3.5 text-xs leading-relaxed text-[#78350F] dark:bg-amber-950/40 dark:text-amber-200" data-cap-blocked role="status">
           <p data-cap-blocked-text></p>
           <a href={L('/find-a-part')} class="mt-2 inline-flex font-bold text-[#0B5FA5] underline dark:text-[#7CC0F5]">{c.findPartCta}</a>
         </div>
@@ -171,7 +171,7 @@ const clientPayload = {
               <option value={m.motorSlug} selected={m.motorSlug === presetMotorSlug}>{m.label[locale]}</option>
             ))}
           </select>
-          <p class="mt-1 hidden text-[11px] text-[#0B5FA5] dark:text-[#7CC0F5]" data-motor-basis></p>
+          <p class="mt-1 hidden text-xs text-[#0B5FA5] dark:text-[#7CC0F5]" data-motor-basis></p>
         </div>
 
         <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -196,7 +196,7 @@ const clientPayload = {
           </div>
         </div>
 
-        <div class="hidden rounded-[4px] border-s-4 border-[#B91C1C] bg-[#FEF2F2] p-3 text-xs font-semibold text-[#991B1B] dark:bg-red-950/40 dark:text-red-200" data-uf-conflict role="alert">
+        <div class="hidden rounded-[4px] border border-[#F0B4B4] bg-[#FEF2F2] dark:border-red-800 p-3 text-xs font-semibold text-[#991B1B] dark:bg-red-950/40 dark:text-red-200" data-uf-conflict role="alert">
           {c.ufConflict}
         </div>
 
@@ -233,13 +233,13 @@ const clientPayload = {
           </div>
         </div>
 
-        <p class="text-[11px] text-[#6B7785] dark:text-slate-400">{c.voltageNote}</p>
+        <p class="text-xs text-[#6B7785] dark:text-slate-400">{c.voltageNote}</p>
 
         <div class="grid gap-3 sm:grid-cols-2">
           <div>
             <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-w`}>{c.wattageLabel}</label>
             <input id={`${pfx}-w`} type="text" data-cf="wattage" placeholder={c.wattagePlaceholder} class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
-            <p class="mt-1 text-[11px] text-[#6B7785] dark:text-slate-400">{c.wattageHint}</p>
+            <p class="mt-1 text-xs text-[#6B7785] dark:text-slate-400">{c.wattageHint}</p>
           </div>
           <div>
             <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-notes`}>{c.sizeNotesLabel}</label>
@@ -273,7 +273,7 @@ const clientPayload = {
             <span data-cap-copy-label>{c.copyCta}</span>
           </button>
         </div>
-        <p class="mt-3 text-[11px] leading-relaxed text-slate-400">{c.summaryNote}</p>
+        <p class="mt-3 text-xs leading-relaxed text-slate-400">{c.summaryNote}</p>
       </div>
     </aside>
   </div>
@@ -291,9 +291,9 @@ const clientPayload = {
 
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const pill = (st: State, t: Record<string, any>) => {
-    if (st === 'match') return `<span class="rounded-[3px] bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">${esc(t.statusMatch)}</span>`;
-    if (st === 'confirm') return `<span class="rounded-[3px] bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">${esc(t.statusConfirm)}</span>`;
-    if (st === 'conflict') return `<span class="rounded-[3px] bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-800 dark:bg-red-900/40 dark:text-red-300">${esc(t.statusConflict)}</span>`;
+    if (st === 'match') return `<span class="rounded-[4px] bg-emerald-100 px-1.5 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">${esc(t.statusMatch)}</span>`;
+    if (st === 'confirm') return `<span class="rounded-[4px] bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">${esc(t.statusConfirm)}</span>`;
+    if (st === 'conflict') return `<span class="rounded-[4px] bg-red-100 px-1.5 py-0.5 text-xs font-bold text-red-800 dark:bg-red-900/40 dark:text-red-300">${esc(t.statusConflict)}</span>`;
     return '';
   };
 
@@ -448,26 +448,26 @@ const clientPayload = {
       resultsHost.innerHTML = candidates.map((e) => {
         const cap = e.cap;
         const badge = e.confirms > 0
-          ? `<span class="rounded-[3px] bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">${esc(t.badgeConfirm)}</span>`
-          : `<span class="rounded-[3px] bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">${esc(t.badgeMatch)}</span>`;
+          ? `<span class="rounded-[4px] bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">${esc(t.badgeConfirm)}</span>`
+          : `<span class="rounded-[4px] bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">${esc(t.badgeMatch)}</span>`;
         const showLowerVoltNote = fVolt.value && Number(fVolt.value) < 450;
         return `
           <article class="rounded-[4px] border border-[#DCE2E8] bg-white p-4 dark:border-slate-700 dark:bg-slate-800/50">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <a href="${esc(cap.href)}" class="text-sm font-bold text-[#1B2430] hover:text-[#0B5FA5] dark:text-white dark:hover:text-[#55A9F0]">${esc(cap.name)}</a>
-                <div class="mt-0.5 text-[11px] text-[#6B7785] tabular-nums" dir="ltr">${esc(cap.slug)}</div>
+                <div class="mt-0.5 text-xs text-[#6B7785] tabular-nums" dir="ltr">${esc(cap.slug)}</div>
               </div>
               ${badge}
             </div>
             <dl class="mt-3 grid gap-2 text-xs sm:grid-cols-2">
-              <div class="flex items-center justify-between rounded-[3px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60"><dt class="text-[#6B7785]">${esc(t.colSeries)}</dt><dd class="flex items-center gap-1 font-semibold text-[#1B2430] dark:text-slate-100">${esc(cap.seriesDisplay)} ${pill(e.serState, t)}</dd></div>
-              <div class="flex items-center justify-between rounded-[3px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60"><dt class="text-[#6B7785]">${esc(t.colVoltage)}</dt><dd class="flex items-center gap-1 font-semibold text-[#1B2430] dark:text-slate-100" dir="ltr">${cap.voltageVac} VAC ${pill(e.vState, t)}</dd></div>
-              <div class="flex items-center justify-between rounded-[3px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60"><dt class="text-[#6B7785]">${esc(t.colTolerance)}</dt><dd class="flex items-center gap-1 font-semibold text-[#1B2430] dark:text-slate-100">${esc(cap.toleranceDisplay)} ${pill(e.tolState, t)}</dd></div>
-              <div class="flex items-center justify-between rounded-[3px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60"><dt class="text-[#6B7785]">${esc(t.colTerminal)}</dt><dd class="flex items-center gap-1 font-semibold text-[#1B2430] dark:text-slate-100">${esc(cap.terminalDisplay)} ${pill(e.termState, t)}</dd></div>
+              <div class="flex items-center justify-between rounded-[4px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60"><dt class="text-[#6B7785]">${esc(t.colSeries)}</dt><dd class="flex items-center gap-1 font-semibold text-[#1B2430] dark:text-slate-100">${esc(cap.seriesDisplay)} ${pill(e.serState, t)}</dd></div>
+              <div class="flex items-center justify-between rounded-[4px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60"><dt class="text-[#6B7785]">${esc(t.colVoltage)}</dt><dd class="flex items-center gap-1 font-semibold text-[#1B2430] dark:text-slate-100" dir="ltr">${cap.voltageVac} VAC ${pill(e.vState, t)}</dd></div>
+              <div class="flex items-center justify-between rounded-[4px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60"><dt class="text-[#6B7785]">${esc(t.colTolerance)}</dt><dd class="flex items-center gap-1 font-semibold text-[#1B2430] dark:text-slate-100">${esc(cap.toleranceDisplay)} ${pill(e.tolState, t)}</dd></div>
+              <div class="flex items-center justify-between rounded-[4px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60"><dt class="text-[#6B7785]">${esc(t.colTerminal)}</dt><dd class="flex items-center gap-1 font-semibold text-[#1B2430] dark:text-slate-100">${esc(cap.terminalDisplay)} ${pill(e.termState, t)}</dd></div>
             </dl>
-            ${showLowerVoltNote ? `<p class="mt-2 text-[11px] text-[#0B5FA5] dark:text-[#7CC0F5]">${esc(t.voltageCoverNote)}</p>` : ''}
-            <p class="mt-2 text-[11px] text-[#4E5D6C] dark:text-slate-400">${esc(cap.extraDisplay)} · ${esc(cap.caseNote)}</p>
+            ${showLowerVoltNote ? `<p class="mt-2 text-xs text-[#0B5FA5] dark:text-[#7CC0F5]">${esc(t.voltageCoverNote)}</p>` : ''}
+            <p class="mt-2 text-xs text-[#4E5D6C] dark:text-slate-400">${esc(cap.extraDisplay)} · ${esc(cap.caseNote)}</p>
             <div class="mt-3 flex flex-wrap gap-2">
               <button type="button" data-quote-cap="${esc(cap.slug)}" class="inline-flex h-8 items-center rounded-[4px] bg-[#1B2430] px-3 text-xs font-semibold text-white hover:bg-[#121820] dark:bg-[#0B5FA5]">${esc(t.quoteThisSku)}</button>
               <a href="${esc(cap.href)}" class="inline-flex h-8 items-center rounded-[4px] border border-[#BCC5CF] bg-white px-3 text-xs font-semibold text-[#1B2430] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100">${esc(t.viewProduct)}</a>
@@ -508,6 +508,5 @@ const clientPayload = {
   function boot() {
     document.querySelectorAll<HTMLElement>('[data-cap-tool]').forEach(initCapTool);
   }
-  document.addEventListener('astro:page-load', boot);
   boot();
 </script>

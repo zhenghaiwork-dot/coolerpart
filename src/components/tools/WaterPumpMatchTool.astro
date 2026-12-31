@@ -158,7 +158,7 @@ const pfx = compact ? 'pm-e' : 'pm-p';
           ))}
         </div>
 
-        <div class="hidden rounded-[4px] border-s-4 border-[#B45309] bg-[#FFFBEB] p-3.5 text-xs leading-relaxed text-[#78350F] dark:bg-amber-950/40 dark:text-amber-200" data-purge-notice role="status">
+        <div class="hidden rounded-[4px] border border-[#E5C98E] bg-[#FFFBEB] dark:border-amber-800 p-3.5 text-xs leading-relaxed text-[#78350F] dark:bg-amber-950/40 dark:text-amber-200" data-purge-notice role="status">
           <strong class="block">{c.purgeNoticeTitle}</strong>
           <span class="mt-1 block">{c.purgeNoticeBody}</span>
         </div>
@@ -252,7 +252,7 @@ const pfx = compact ? 'pm-e' : 'pm-p';
             <div class="sm:col-span-2">
               <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-lift`}>{c.liftLabel}</label>
               <input id={`${pfx}-lift`} type="number" min="0" step="0.1" dir="ltr" data-pf="lift" placeholder={c.liftPlaceholder} class="h-9 w-full rounded-[4px] border border-[#BCC5CF] bg-white px-2.5 text-sm tabular-nums text-[#1B2430] focus:border-[#0B5FA5] focus:outline-none dark:border-slate-600 dark:bg-slate-800 dark:text-white" />
-              <p class="mt-1 text-[11px] text-[#6B7785] dark:text-slate-400">{c.liftHint}</p>
+              <p class="mt-1 text-xs text-[#6B7785] dark:text-slate-400">{c.liftHint}</p>
             </div>
             <div>
               <label class="mb-1 block text-xs font-semibold text-[#3F4D5A] dark:text-slate-300" for={`${pfx}-pwr`}>{c.powerLabel}</label>
@@ -264,14 +264,14 @@ const pfx = compact ? 'pm-e' : 'pm-p';
             </div>
           </div>
 
-          <div class="hidden rounded-[4px] border-s-4 border-[#B45309] bg-[#FFFBEB] p-3 text-xs text-[#78350F] dark:bg-amber-950/40 dark:text-amber-200" data-special-voltage-note>
+          <div class="hidden rounded-[4px] border border-[#E5C98E] bg-[#FFFBEB] dark:border-amber-800 p-3 text-xs text-[#78350F] dark:bg-amber-950/40 dark:text-amber-200" data-special-voltage-note>
             {c.specialVoltageNote}
           </div>
         </div>
 
         <!-- Mode B: Cooler model / CFM -->
         <div class="hidden space-y-3" data-mode-panel="cooler">
-          <p class="rounded-[4px] border-s-4 border-[#0B5FA5] bg-[#F2F7FC] p-3 text-xs leading-relaxed text-[#3F4D5A] dark:bg-sky-950/30 dark:text-slate-300">
+          <p class="rounded-[4px] border border-[#B6D4EC] bg-[#F2F7FC] dark:border-sky-800 p-3 text-xs leading-relaxed text-[#3F4D5A] dark:bg-sky-950/30 dark:text-slate-300">
             {c.coolerNotice}
           </p>
           <div class="grid gap-3 sm:grid-cols-3">
@@ -349,7 +349,7 @@ const pfx = compact ? 'pm-e' : 'pm-p';
             <span data-pump-copy-label>{c.copyCta}</span>
           </button>
         </div>
-        <p class="mt-3 text-[11px] leading-relaxed text-slate-400">{c.summaryNote}</p>
+        <p class="mt-3 text-xs leading-relaxed text-slate-400">{c.summaryNote}</p>
       </div>
 
       <div class="rounded-[8px] border border-[#DCE2E8] bg-[#F8FAFC] p-4 dark:border-slate-700 dark:bg-[#141C25]">
@@ -361,7 +361,7 @@ const pfx = compact ? 'pm-e' : 'pm-p';
           <li><a href={L('/products/pump-seal-kit')} class="hover:underline">· {c.relatedSeal}</a></li>
           <li><a href={L('/products/pump-impeller-standard')} class="hover:underline">· {c.relatedImpeller}</a></li>
         </ul>
-        <p class="mt-2.5 text-[11px] leading-relaxed text-[#6B7785] dark:text-slate-400">{c.relatedNote}</p>
+        <p class="mt-2.5 text-xs leading-relaxed text-[#6B7785] dark:text-slate-400">{c.relatedNote}</p>
       </div>
     </aside>
   </div>
@@ -399,9 +399,9 @@ const pfx = compact ? 'pm-e' : 'pm-p';
   }
 
   function statePill(state: CheckState, t: Record<string, any>): string {
-    if (state === 'match') return `<span class="rounded-[3px] bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">${esc(t.statusMatch)}</span>`;
-    if (state === 'confirm') return `<span class="rounded-[3px] bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">${esc(t.statusConfirm)}</span>`;
-    if (state === 'conflict') return `<span class="rounded-[3px] bg-red-100 px-1.5 py-0.5 text-[10px] font-bold text-red-800 dark:bg-red-900/40 dark:text-red-300">${esc(t.statusConflict)}</span>`;
+    if (state === 'match') return `<span class="rounded-[4px] bg-emerald-100 px-1.5 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">${esc(t.statusMatch)}</span>`;
+    if (state === 'confirm') return `<span class="rounded-[4px] bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">${esc(t.statusConfirm)}</span>`;
+    if (state === 'conflict') return `<span class="rounded-[4px] bg-red-100 px-1.5 py-0.5 text-xs font-bold text-red-800 dark:bg-red-900/40 dark:text-red-300">${esc(t.statusConflict)}</span>`;
     return '';
   }
 
@@ -625,42 +625,42 @@ const pfx = compact ? 'pm-e' : 'pm-p';
       for (const e of candidates) {
         const p = e.p;
         const badge = e.confirms > 0
-          ? `<span class="rounded-[3px] bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">${esc(t.badgeConfirm)}</span>`
-          : `<span class="rounded-[3px] bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">${esc(t.badgeMatch)}</span>`;
+          ? `<span class="rounded-[4px] bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">${esc(t.badgeConfirm)}</span>`
+          : `<span class="rounded-[4px] bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">${esc(t.badgeMatch)}</span>`;
 
         parts.push(`
           <article class="rounded-[4px] border border-[#DCE2E8] bg-white p-4 dark:border-slate-700 dark:bg-slate-800/50">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div class="min-w-0">
                 <a href="${esc(p.href)}" class="text-sm font-bold text-[#1B2430] hover:text-[#0B5FA5] dark:text-white dark:hover:text-[#55A9F0]">${esc(p.name)}</a>
-                <div class="mt-0.5 text-[11px] text-[#6B7785] tabular-nums" dir="ltr">${esc(p.slug)}</div>
+                <div class="mt-0.5 text-xs text-[#6B7785] tabular-nums" dir="ltr">${esc(p.slug)}</div>
               </div>
               ${badge}
             </div>
             <dl class="mt-3 grid gap-2 text-xs sm:grid-cols-2 lg:grid-cols-3">
-              <div class="flex items-center justify-between gap-2 rounded-[3px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60">
+              <div class="flex items-center justify-between gap-2 rounded-[4px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60">
                 <dt class="text-[#6B7785]">${esc(t.colVoltage)}</dt>
                 <dd class="flex items-center gap-1 font-semibold text-[#1B2430] dark:text-slate-100"><span>${esc(p.voltageDisplay)}</span>${statePill(e.vState, t)}</dd>
               </div>
-              <div class="flex items-center justify-between gap-2 rounded-[3px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60">
+              <div class="flex items-center justify-between gap-2 rounded-[4px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60">
                 <dt class="text-[#6B7785]">${esc(t.colFreq)}</dt>
                 <dd class="flex items-center gap-1 font-semibold text-[#1B2430] dark:text-slate-100"><span>${esc(p.freqDisplay)}</span>${statePill(e.frState, t)}</dd>
               </div>
-              <div class="flex items-center justify-between gap-2 rounded-[3px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60">
+              <div class="flex items-center justify-between gap-2 rounded-[4px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60">
                 <dt class="text-[#6B7785]">${esc(t.colOutlet)}</dt>
                 <dd class="flex items-center gap-1 font-semibold text-[#1B2430] dark:text-slate-100"><span>${esc(p.outletDisplay)}</span>${statePill(e.oState, t)}</dd>
               </div>
-              <div class="flex items-center justify-between gap-2 rounded-[3px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60">
+              <div class="flex items-center justify-between gap-2 rounded-[4px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60">
                 <dt class="text-[#6B7785]">${esc(t.colPower)}</dt>
                 <dd class="font-semibold text-[#1B2430] tabular-nums dark:text-slate-100" dir="ltr">${p.powerW} W</dd>
               </div>
-              <div class="flex items-center justify-between gap-2 rounded-[3px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60 sm:col-span-2">
+              <div class="flex items-center justify-between gap-2 rounded-[4px] bg-[#F5F7F9] px-2.5 py-1.5 dark:bg-slate-900/60 sm:col-span-2">
                 <dt class="text-[#6B7785]">${esc(t.colFlowHead)}</dt>
                 <dd class="flex items-center gap-1 font-semibold text-[#1B2430] tabular-nums dark:text-slate-100" dir="ltr"><span>${p.maxFlowLph} L/h · ${p.maxHeadM} m</span>${statePill(e.hState, t)}</dd>
               </div>
             </dl>
-            ${e.hasLift ? `<p class="mt-2 text-[11px] text-[#0B5FA5] dark:text-[#7CC0F5]">${esc(t.headOkNote)}</p>` : ''}
-            <p class="mt-2 text-[11px] text-[#4E5D6C] dark:text-slate-400">${esc(p.dimsDisplay)} · ${esc(p.extraNote)}</p>
+            ${e.hasLift ? `<p class="mt-2 text-xs text-[#0B5FA5] dark:text-[#7CC0F5]">${esc(t.headOkNote)}</p>` : ''}
+            <p class="mt-2 text-xs text-[#4E5D6C] dark:text-slate-400">${esc(p.dimsDisplay)} · ${esc(p.extraNote)}</p>
             <div class="mt-3 flex flex-wrap gap-2">
               <button type="button" data-quote-sku="${esc(p.slug)}" class="inline-flex h-8 items-center rounded-[4px] bg-[#1B2430] px-3 text-xs font-semibold text-white hover:bg-[#121820] dark:bg-[#0B5FA5] dark:hover:bg-[#084D85]">${esc(t.quoteThisModel)}</button>
               <a href="${esc(p.href)}" class="inline-flex h-8 items-center rounded-[4px] border border-[#BCC5CF] bg-white px-3 text-xs font-semibold text-[#1B2430] hover:bg-[#F5F7F9] dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100">${esc(t.viewProduct)}</a>
@@ -723,6 +723,5 @@ const pfx = compact ? 'pm-e' : 'pm-p';
     document.querySelectorAll<HTMLElement>('[data-pump-tool]').forEach(initPumpTool);
   }
 
-  document.addEventListener('astro:page-load', bootAll);
   bootAll();
 </script>
