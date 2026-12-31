@@ -560,16 +560,18 @@ const pfx = compact ? 'pm-e' : 'pm-p';
     function goToInquiry(selectedSlug?: string) {
       const spec = buildSpecText(selectedSlug);
       const model = selectedSlug || 'Replacement water pump';
+      const quantity = String(Math.max(1, parseInt(fQty.value || '1', 10) || 1));
       try {
         sessionStorage.setItem(
           'evapfit-tool-rfq',
-          JSON.stringify({ model, spec, source: 'tool-water-pump-match', cta: 'pump-match-quote' })
+          JSON.stringify({ model, quantity, spec, source: 'tool-water-pump-match', cta: 'pump-match-quote' })
         );
       } catch {}
       const qs = new URLSearchParams({
         source: 'tool-water-pump-match',
         cta: 'pump-match-quote',
         model,
+        quantity,
       });
       if (spec.length < 900) qs.set('spec', spec);
       window.location.href = `${cfg.inquiryUrl}?${qs.toString()}`;

@@ -652,6 +652,7 @@ for (const product of allProducts) {
       if (isToolRfq) sessionStorage.removeItem('evapfit-tool-rfq');
       const spec = quick.spec || toolRfq.spec || params.get("spec");
       const model = toolRfq.model || params.get("model");
+      const qtyVal = String(toolRfq.quantity || params.get("quantity") || params.get("qty") || "").trim();
       const name = quick.name || params.get("name");
       const email = quick.email || params.get("email");
       const sourceParam = params.get("source");
@@ -665,6 +666,15 @@ for (const product of allProducts) {
       if (modelVal && productNameInput && (!productNameInput.value || (finder && model) || (isToolRfq && model))) {
         productNameInput.value = modelVal;
         productNameInput.dataset.userEdited = "true";
+      }
+
+      if (qtyVal) {
+        const qtyEl = document.getElementById("quantity") as HTMLInputElement | null;
+        if (qtyEl && (!qtyEl.value || isToolRfq)) {
+          qtyEl.value = qtyVal;
+          qtyEl.dataset.userEdited = "true";
+          saveDraft();
+        }
       }
 
       if (spec) {

@@ -378,10 +378,11 @@ const clientPayload = {
     function goInquiry(selectedSlug?: string) {
       const spec = buildSpec(selectedSlug);
       const model = selectedSlug || 'Motor run capacitor';
+      const quantity = String(Math.max(1, parseInt(fQty.value || '1', 10) || 1));
       try {
-        sessionStorage.setItem('evapfit-tool-rfq', JSON.stringify({ model, spec, source: 'tool-motor-capacitor-check', cta: 'capacitor-check-quote' }));
+        sessionStorage.setItem('evapfit-tool-rfq', JSON.stringify({ model, quantity, spec, source: 'tool-motor-capacitor-check', cta: 'capacitor-check-quote' }));
       } catch {}
-      const qs = new URLSearchParams({ source: 'tool-motor-capacitor-check', cta: 'capacitor-check-quote', model });
+      const qs = new URLSearchParams({ source: 'tool-motor-capacitor-check', cta: 'capacitor-check-quote', model, quantity });
       if (spec.length < 900) qs.set('spec', spec);
       window.location.href = `${cfg.inquiryUrl}?${qs.toString()}`;
     }

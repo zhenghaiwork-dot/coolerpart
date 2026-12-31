@@ -563,10 +563,11 @@ const clientPayload = {
     submitBtn.addEventListener('click', () => {
       const spec = buildSpec();
       const model = 'Cooler V-belt';
+      const quantity = String(Math.max(1, parseInt(fQty.value || '1', 10) || 1));
       try {
-        sessionStorage.setItem('evapfit-tool-rfq', JSON.stringify({ model, spec, source: 'tool-v-belt-length-check', cta: 'belt-length-quote' }));
+        sessionStorage.setItem('evapfit-tool-rfq', JSON.stringify({ model, quantity, spec, source: 'tool-v-belt-length-check', cta: 'belt-length-quote' }));
       } catch {}
-      const qs = new URLSearchParams({ source: 'tool-v-belt-length-check', cta: 'belt-length-quote', model });
+      const qs = new URLSearchParams({ source: 'tool-v-belt-length-check', cta: 'belt-length-quote', model, quantity });
       if (spec.length < 900) qs.set('spec', spec);
       window.location.href = `${cfg.inquiryUrl}?${qs.toString()}`;
     });

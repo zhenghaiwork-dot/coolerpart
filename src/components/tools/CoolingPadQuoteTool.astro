@@ -734,10 +734,11 @@ const clientPayload = {
 
       const spec = buildSpecText(validRows);
       const model = 'Custom cooling pad';
+      const quantity = String(validRows.reduce((s, r) => s + r.qty, 0));
       try {
         sessionStorage.setItem(
           'evapfit-tool-rfq',
-          JSON.stringify({ model, spec, source: 'tool-cooling-pad-spec', cta: 'pad-spec-quote' })
+          JSON.stringify({ model, quantity, spec, source: 'tool-cooling-pad-spec', cta: 'pad-spec-quote' })
         );
       } catch {}
 
@@ -745,6 +746,7 @@ const clientPayload = {
         source: 'tool-cooling-pad-spec',
         cta: 'pad-spec-quote',
         model,
+        quantity,
       });
       if (spec.length < 900) qs.set('spec', spec);
       window.location.href = `${cfg.inquiryUrl}?${qs.toString()}`;
