@@ -36,7 +36,7 @@ Belt manufacturers stamp the same physical loop using different reference lines.
 
 Always write the **exact suffix printed on the belt** when requesting a quote. Note that old belts stretch in service with no universal deduction factor — if the printing is worn off, wrap a flexible tape around the **outside** of the old belt (laid flat without stretching), and note clearly if the belt is stretched or broken.
 
-<div class="my-6 rounded-[8px] border border-[#0B5FA5]/30 border-s-4 border-s-[#0B5FA5] bg-[#F2F7FC] p-4 text-sm dark:border-sky-800 dark:bg-sky-950/30">
+<div class="my-6 rounded-[8px] border border-[#B6D4EC] bg-[#F2F7FC] p-4 text-sm dark:border-sky-800 dark:bg-sky-950/30">
 <strong class="text-[#1B2430] dark:text-white">Converting an old belt marking?</strong> Use our <a href={localeLink('/tools/v-belt-length-check', props.locale)} class="font-semibold text-[#0B5FA5] underline">V-Belt Length Check &amp; Quote tool</a> to convert metric <code>Li / Ld / La</code> and US <code>A / 4L</code> reference lengths (with stretch &amp; groove warnings) and send your specs straight into an inquiry.
 </div>
 
@@ -62,6 +62,25 @@ Even a properly sized belt fails quickly if the motor and blower pulleys sit in 
 2. Lay a straightedge across both pulley faces to verify they align within a couple of millimeters.
 3. Inspect the pulley groove sidewalls for shiny glazing or shoulder wear — worn grooves make new belts slip and overheat.
 4. Set tension per the cooler manufacturer's deflection specification; over-tightening puts heavy radial load on the motor and pillow block bearings.
+
+## 5. Why a New Belt Squeals or Shakes the Cabinet
+
+If squealing, chirping, or heavy cabinet vibration starts right after swapping a broken evaporative cooler belt, check these four causes before blaming the belt itself:
+
+| Symptom | Most Likely Cause | What to Check First |
+|---|---|---|
+| **Squealing on startup** | Belt too loose or slipped onto pulleys without resetting motor mount | Power off, slide motor mount back, and set ~1/2"–3/4" mid-span deflection (verify maker spec) |
+| **Chirping / rapid edge wear** | Pulleys out of plane or glazed/worn groove walls | Check faces with a straightedge; never apply WD-40 or belt dressing to rubber |
+| **Heavy shaking / humming** | Over-tightened belt, missing rubber mount isolator, or rough bearing | Slip belt off and spin the blower wheel by hand; inspect pillow block bearings |
+| **Runs high or slips constantly** | Wrong length standard (`Li` vs `La` / `A` vs `4L`) or mismatched groove section | Re-decode marking with <a href={localeLink('/tools/v-belt-length-check', props.locale)}>V-Belt Length Check</a> |
+
+If the blower wheel feels gritty, loose, or stiff when spun by hand, an over-tightened belt may have already damaged the mounted bearings. Compare `UCP204-12` (3/4″ / 19.05 mm) vs metric `UCP204` (20 mm), `KP002`, and `6204RS` / `6204-2RZ` codes in our <a href={localeLink('/tools/bearing-shaft-lookup', props.locale)}>Bearing &amp; Shaft Lookup tool</a>.
+
+## 6. Frequently Asked Questions
+
+- **Are V-belts measured on the inside or outside?** Both exist depending on standard: metric wrapped `A`-section belts typically stamp inside length (`Li`), while US `4L` fractional-horsepower belts use nominal outside length (`La`, roughly `Li + 50 mm` for A-section).
+- **Can I replace a swamp cooler V-belt myself?** Yes — shut off power at the disconnect first, loosen the motor mount bolts to relieve tension, slip the new belt over both sheaves without prying, align the faces, and re-tension evenly.
+- **How often should a swamp cooler belt be replaced?** Inspection at every spring startup is recommended; hot, dry outdoor air cracks rubber compounds and stretches cords over multiple seasons, so cracking, glazing, or fraying warrants replacement before peak summer.
 
 ## Checklist to Include in Your RFQ
 

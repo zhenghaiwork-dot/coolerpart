@@ -12,12 +12,12 @@ Generated: 2026-12-31 | Seasonal Alert: **India peaks Apr–May** (`cooler water
 ## Week 2 — High-CPC Bearing & CBB61 Capacitor Sprint
 - [x] Build **`/tools/bearing-shaft-lookup`** (trilingual EN/ES/AR) targeting the highest-CPC cluster (`ucp204-12` **`$5.85` CPC**, `6200-2rs` **`$3.05` CPC**, `6204rs` **`$1.36` CPC**, `evaporative cooler bearings` **720/mo**).
 - [ ] Upgrade `/products/pillow-block-ucp204-12`, `/products/ball-bearing-6204rs`, `/products/ball-bearing-6200-2rs`, and `/blog/ucp204-12-vs-ucp204-6204rs-2rz-bearings` with exact HTML dimension matrices (`bore`, `OD`, `width`, `bolt center`) answering Google PAA (`UC204-12 vs UCFL204-12 vs SA204-12`).
-- [ ] Add CBB61 quick-selection table (`6µF`, `8µF` leads/spade, `12µF`) + PAA FAQ (`What does a CBB61 capacitor do?`, `How to test?`) to `/collections/air-cooler-capacitors` (`1,900/mo`, `$0.70` CPC).
+- [x] Add CBB61 quick-selection table (`6µF`, `8µF` leads/spade, `12µF`) + PAA FAQ (`What does a CBB61 capacitor do?`, `How to test?`) to `/collections/air-cooler-capacitors` (`1,900/mo`, `$0.70` CPC).
 
 ## Week 3 — Float Valves + Belt Symptom Content (Beat Static PDFs!)
-- [ ] Upgrade `/collections/air-cooler-float-valves` (**1,300/mo**, high bid **`$1.70`**, peak **2,900/mo**) with DN15 / DN20 / 1/2" top-inlet sizing table + drip troubleshooting FAQ (directly outperforming static PDFs like `acfgreenhouses.com`).
-- [ ] Expand `/blog/evaporative-cooler-v-belt-pulley-guide` (`swamp cooler belt replacement` 260/mo, **LOW comp 27**, peak **1,000/mo**) with "Why a new belt squeals or shakes the cabinet" section + embedded `/tools/v-belt-length-check` banner.
-- [ ] Publish 1 honest **Rigid Media Dimension-Match Guide** (no OEM affiliation claims!) explaining how to measure replacement pads (`H × W × D`) for common cabinet styles (MasterCool / Hessaire style) funneling straight into `/tools/cooling-pad-size-quote`.
+- [x] Upgrade `/collections/air-cooler-float-valves` (**1,300/mo**, high bid **`$1.70`**, peak **2,900/mo**) with DN15 / DN20 / 1/2" top-inlet sizing table + drip troubleshooting FAQ (directly outperforming static PDFs like `acfgreenhouses.com`).
+- [x] Expand `/blog/evaporative-cooler-v-belt-pulley-guide` (`swamp cooler belt replacement` 260/mo, **LOW comp 27**, peak **1,000/mo**) with "Why a new belt squeals or shakes the cabinet" section + embedded `/tools/v-belt-length-check` banner.
+- [x] Publish 1 honest **Rigid Media Dimension-Match Guide** (no OEM affiliation claims!) explaining how to measure replacement pads (`H × W × D`) for common cabinet styles (MasterCool / Hessaire style) funneling straight into `/tools/cooling-pad-size-quote`.
 
 ## Week 4 — Blue-Ocean Non-English Titles (`es` MX + `ar` SA) & India Wholesale Pre-Season
 - [ ] Localize ES titles/H1s/meta descriptions to exact Mexico buyer terms from live DataForSEO data: `bomba para aire lavado` (720), `flotador para aire lavado` (480), `motor para aire lavado` (390), `paneles para aire lavado` (170), `refacciones para aire lavado` (110, LOW comp 12), `banda` (90, LOW comp 19), `polea` (70, LOW comp 10).
