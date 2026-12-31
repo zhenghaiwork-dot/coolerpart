@@ -20,7 +20,7 @@ Generated: 2026-12-31 | Seasonal Alert: **India peaks Apr–May** (`cooler water
 - [x] Publish 1 honest **Rigid Media Dimension-Match Guide** (no OEM affiliation claims!) explaining how to measure replacement pads (`H × W × D`) for common cabinet styles (MasterCool / Hessaire style) funneling straight into `/tools/cooling-pad-size-quote`.
 
 ## Week 4 — Blue-Ocean Non-English Titles (`es` MX + `ar` SA) & India Wholesale Pre-Season
-- [ ] Localize ES titles/H1s/meta descriptions to exact Mexico buyer terms from live DataForSEO data: `bomba para aire lavado` (720), `flotador para aire lavado` (480), `motor para aire lavado` (390), `paneles para aire lavado` (170), `refacciones para aire lavado` (110, LOW comp 12), `banda` (90, LOW comp 19), `polea` (70, LOW comp 10).
-- [ ] Localize AR titles/H1s/meta descriptions to exact Saudi buyer terms: `قطع غيار مكيف صحراوي` (480), `عوامة مكيف صحراوي` (320), `مروحة` (320), `دينمو` (260, LOW comp 15), `مضخة` / `طرمبة` (210 each), `سير` (140, LOW comp 9).
-- [ ] Prepare `/wholesale` pre-season landing section for India importers (`cooler water pump` peaks **33,100/mo in Apr–May**) emphasizing container MOQ / mixed-SKU consolidation (filtering out single-piece retail bounce).
+- [x] Localize ES titles/H1s/meta descriptions to exact Mexico buyer terms from live DataForSEO data: `bomba para aire lavado` (720), `flotador para aire lavado` (480), `motor para aire lavado` (390), `paneles para aire lavado` (170), `refacciones para aire lavado` (110, LOW comp 12), `banda` (90, LOW comp 19), `polea` (70, LOW comp 10).
+- [x] Localize AR titles/H1s/meta descriptions to exact Saudi buyer terms: `قطع غيار مكيف صحراوي` (480), `عوامة مكيف صحراوي` (320), `مروحة` (320), `دينمو` (260, LOW comp 15), `مضخة` / `طرمبة` (210 each), `سير` (140, LOW comp 9).
+- [x] Prepare `/wholesale` pre-season landing section for India importers (`cooler water pump` peaks **33,100/mo in Apr–May**) emphasizing container MOQ / mixed-SKU consolidation (filtering out single-piece retail bounce).
 - [ ] Optional: Re-run DataForSEO ChatGPT/Perplexity LLM citation check (`~$0.10`) + re-check Reddit thread lock status after 30 days.

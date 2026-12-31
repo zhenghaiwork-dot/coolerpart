@@ -67,21 +67,91 @@ const englishAreaSeo: Record<string, { title: string; heading: string; descripti
     description: 'Compare evaporative cooler control boards, relays, contactors, fuses and thermal protection parts by voltage, terminals and electrical specifications.',
   },
 };
-const englishSeo = englishAreaSeo[area.slug];
-const areaHeading = locale === 'en' && englishSeo
-  ? englishSeo.heading
+const esAreaSeo: Record<string, { title: string; heading: string; description: string }> = {
+  'water-pump-power': {
+    title: 'Bomba para Aire Lavado y Refacciones | EVAPFit',
+    heading: 'Bomba para Aire Lavado y Partes de Repuesto',
+    description: 'Compara bombas para aire lavado, impulsores, sellos y motores por voltaje, caudal, altura, conexión y medidas antes de cotizar.',
+  },
+  'cooling-media': {
+    title: 'Paneles para Aire Lavado (7090 / 5090) | EVAPFit',
+    heading: 'Paneles Evaporativos para Aire Lavado',
+    description: 'Encuentra paneles para aire lavado y enfriadores evaporativos (7090 y 5090), marcos y cortes a medida por alto, ancho y espesor.',
+  },
+  'motors-drive': {
+    title: 'Motor para Aire Lavado y Capacitores | EVAPFit',
+    heading: 'Motor para Aire Lavado, Capacitores y Control',
+    description: 'Compara motores para aire lavado, capacitores CBB61 y controles de velocidad por voltaje, potencia, RPM, eje y montaje.',
+  },
+  'v-belts': {
+    title: 'Banda para Aire Lavado (A / 4L / Li-Ld) | EVAPFit',
+    heading: 'Bandas y Correas en V para Aire Lavado',
+    description: 'Identifica tu banda para aire lavado por perfil (A, 4L, B, SPZ) y longitud Li/Ld/La antes de solicitar cotización.',
+  },
+  pulleys: {
+    title: 'Polea para Aire Lavado (1A / 2A) | EVAPFit',
+    heading: 'Poleas para Aire Lavado (Motor y Turbina)',
+    description: 'Compara poleas para aire lavado de 1 y 2 ranuras tipo A por diámetro exterior, barreno, cuñero y prisionero.',
+  },
+  'bearings-shafts': {
+    title: 'Baleros y Chumaceras para Aire Lavado | EVAPFit',
+    heading: 'Baleros y Chumaceras para Aire Lavado',
+    description: 'Compara chumaceras UCP204-12 (3/4″), KP002, SKP002 y baleros 6204RS, 6204-2RZ y 6200-2RS por eje y dimensiones.',
+  },
+  'valves-water-control': {
+    title: 'Flotador para Aire Lavado y Válvulas | EVAPFit',
+    heading: 'Flotadores para Aire Lavado y Válvulas de Agua',
+    description: 'Compara flotadores para aire lavado (1/4″, 1/2″, DN15, DN20), válvulas de drenaje automático y solenoides.',
+  },
+};
+const arAreaSeo: Record<string, { title: string; heading: string; description: string }> = {
+  'water-pump-power': {
+    title: 'مضخة وطرمبة مكيف صحراوي | EVAPFit',
+    heading: 'مضخة وطرمبة مكيف صحراوي وقطعها',
+    description: 'قارن مضخات وطرمبات المكيف الصحراوي (110V و220V و45W و18W و10W) حسب الجهد والتدفق وارتفاع الرفع ومقاس المخرج.',
+  },
+  'cooling-media': {
+    title: 'خلايا تبريد مكيف صحراوي (7090) | EVAPFit',
+    heading: 'خلايا ووسادات تبريد مكيف صحراوي',
+    description: 'قارن خلايا تبريد المكيف الصحراوي (7090 بسماكة 100 و150 مم وإطارات ألومنيوم) حسب الارتفاع والعرض والسماكة.',
+  },
+  'motors-drive': {
+    title: 'دينمو مكيف صحراوي ومكثفات | EVAPFit',
+    heading: 'دينمو مكيف صحراوي ومكثفات التشغيل',
+    description: 'قارن محركات ودينمو المكيف الصحراوي ومكثفات CBB61 ومنظمات السرعة حسب الجهد والقدرة والسرعة وقطر العمود.',
+  },
+  'v-belts': {
+    title: 'سير مكيف صحراوي (Li / Ld / La) | EVAPFit',
+    heading: 'سيور مكيف صحراوي ومطابقة الأطوال',
+    description: 'طابق سير المكيف الصحراوي حسب المقطع (A و4L وB وSPZ) وأطوال Li وLd وLa قبل طلب عرض السعر.',
+  },
+  'valves-water-control': {
+    title: 'عوامة مكيف صحراوي وصمامات المياه | EVAPFit',
+    heading: 'عوامة مكيف صحراوي وصمامات التحكم بالمياه',
+    description: 'قارن عوامات المكيف الصحراوي (1/4″ و1/2″ وDN15 وDN20) وصمامات التصريف التلقائي قبل الطلب.',
+  },
+  'fans-blowers': {
+    title: 'مروحة مكيف صحراوي وريش المروحة | EVAPFit',
+    heading: 'مروحة مكيف صحراوي ومكونات دفع الهواء',
+    description: 'قارن ريش ومراوح المكيف الصحراوي حسب القطر الخارجي وقطر العمود واتجاه الدوران قبل طلب التسعير.',
+  },
+  'bearings-shafts': {
+    title: 'رمان بلي ومحامل مكيف صحراوي | EVAPFit',
+    heading: 'رمان بلي ومحامل كرسي للمكيف الصحراوي',
+    description: 'طابق محامل UCP204-12 وKP002 وSKP002 ورمان بلي 6204RS و6204-2RZ و6200-2RS حسب قطر العمود.',
+  },
+};
+const localizedSeo = locale === 'es' ? esAreaSeo[area.slug] : locale === 'ar' ? arAreaSeo[area.slug] : englishAreaSeo[area.slug];
+const areaHeading = localizedSeo
+  ? localizedSeo.heading
   : `${areaName} ${__('product.for_evap_coolers')}`;
 
-const areaMetaTitle = locale === 'es'
-  ? `${areaName} | EVAPFit`
-  : locale === 'ar'
-    ? `${areaName} | EVAPFit`
-    : englishSeo?.title || `${areaName} | EVAPFit`;
-const areaMetaDescription = locale === 'es'
+const areaMetaTitle = localizedSeo?.title || `${areaName} | EVAPFit`;
+const areaMetaDescription = localizedSeo?.description || (locale === 'es'
   ? `Encuentre ${areaName.toLowerCase()} compatibles para enfriadores evaporativos. Compare medidas, conexiones y specs y solicite cotización.`
   : locale === 'ar'
     ? `اعثر على ${areaName} متوافقة للمبردات التبخيرية. طابق المقاسات والتوصيلات والمواصفات واطلب عرض سعر.`
-    : englishSeo?.description || `Find compatible ${areaName.toLowerCase()} for evaporative coolers. Compare dimensions, connections and specs, then request bulk pricing.`;
+    : `Find compatible ${areaName.toLowerCase()} for evaporative coolers. Compare dimensions, connections and specs, then request bulk pricing.`);
 const isMechanicalArea = system.slug === 'drive-transmission' || system.slug === 'air-system' || area.slug === 'cooling-media';
 const areaSeoLead = isMechanicalArea
   ? locale === 'es'

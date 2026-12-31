@@ -15,7 +15,7 @@ const L = (path: string) => localeLink(path, locale);
 const tr = (en: string, es: string, ar: string) => ({ en, es, ar })[locale];
 const title = custom
   ? tr('Custom air cooler part requests','Solicitudes de piezas especiales','طلبات قطع بمواصفات خاصة')
-  : tr('Wholesale air cooler parts','Refacciones para aire lavado al mayoreo','قطع غيار مبردات الهواء بالجملة');
+  : tr('Wholesale air cooler parts','Refacciones para aire lavado al mayoreo','قطع غيار مكيف صحراوي بالجملة');
 const description = custom
   ? tr('Need a different dimension, connector or label? Send the original part reference and the change you need. Feasibility, minimum quantities and timing depend on the part.', '¿Necesitas otra medida, conexión o etiqueta? Indica la referencia original y el cambio. La viabilidad, el mínimo y el plazo dependen de la pieza.', 'هل تحتاج إلى مقاس أو موصل أو ملصق مختلف؟ أرسل مرجع القطعة والتعديل المطلوب. تعتمد الإمكانية والحد الأدنى والمدة على القطعة.')
   : tr('For distributors, repair shops and maintenance teams. Select several parts or send your own list for a quote by model and destination.', 'Para distribuidores, talleres y equipos de mantenimiento. Selecciona varias piezas o envía tu lista para cotizar por modelo y destino.', 'للموزعين وورش الإصلاح وفرق الصيانة. اختر عدة قطع أو أرسل قائمتك لطلب سعر حسب الطراز والوجهة.');
@@ -45,7 +45,7 @@ const path = custom ? '/oem' : '/wholesale';
           <a class="border border-slate-400 px-5 py-3" href={L('/collections')}>{t('shop.parts')}</a>
         </div>
       </div>
-      <div class="border-t-4 border-[#0B5FA5] bg-white p-6 dark:bg-slate-800">
+      <div class="rounded-[8px] border border-[#DCE2E8] bg-white p-6 dark:border-slate-700 dark:bg-[#161E27]">
         <h2 class="text-xl font-bold">{custom ? tr('Drawings and photos','Planos y fotos','الرسومات والصور') : tr('Parts list template','Plantilla de compra','نموذج قائمة القطع')}</h2>
         <p class="my-3 text-sm leading-relaxed">{custom ? t('source.photo') : tr('Open the CSV in Excel. Paste the completed rows into the quote form or attach the file to an email.','Abre el CSV en Excel. Pega las filas en la solicitud o adjunta el archivo a un correo.','افتح ملف CSV في Excel ثم الصق الصفوف في الطلب أو أرفق الملف بالبريد.')}</p>
         <div class="flex flex-wrap gap-4 text-sm font-bold text-[#0B5FA5] underline dark:text-sky-300">
@@ -60,6 +60,43 @@ const path = custom ? '/oem' : '/wholesale';
     <div class="grid gap-7 md:grid-cols-3">
       {steps.map(([name,body],i)=><section class="border-t border-slate-300 pt-5"><h2 class="text-lg font-bold"><span class="me-3 text-[#0B5FA5] dark:text-sky-300">0{i+1}</span>{name}</h2><p class="mt-3 text-sm leading-relaxed">{body}</p></section>)}
     </div>
+    {!custom && (
+      <section class="mt-10 rounded-[8px] border border-[#DCE2E8] bg-[#F5F7F9] p-6 dark:border-slate-700 dark:bg-[#141C25]">
+        <div class="max-w-3xl">
+          <p class="text-xs font-semibold uppercase tracking-wide text-[#0B5FA5] dark:text-[#55A9F0]">
+            {tr('Pre-Season Container & Mixed-SKU Planning', 'Planeación de temporada y consolidación', 'تخطيط ما قبل الموسم ودمج الأصناف')}
+          </p>
+          <h2 class="mt-1.5 text-xl font-bold text-[#1B2430] dark:text-white">
+            {tr(
+              'Stocking ahead of peak cooling season?',
+              '¿Preparando inventario antes de temporada alta?',
+              'هل تجهّز مخزونك قبل ذروة الصيف؟'
+            )}
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-[#4E5D6C] dark:text-slate-300">
+            {tr(
+              'South Asia peaks hit earliest (March–May), while Middle East and North America run hottest May–August. We support wholesale importers, distributors and repair chains with consolidated multi-SKU orders from Ningbo (pumps, 7090 honeycomb pads, motors, CBB61 capacitors, float valves, V-belts and bearings). Single-piece retail orders are better sourced locally.',
+              'La temporada alta de aire lavado en Latinoamérica y Norteamérica suele concentrarse de mayo a agosto (y en el sur de Asia desde marzo). Consolidamos pedidos al mayoreo multi-SKU desde Ningbo (bombas, paneles 7090, motores, capacitores CBB61, flotadores, bandas y baleros).',
+              'تبدأ ذروة الطلب مبكرًا في جنوب آسيا (مارس–مايو) وتشتد في الشرق الأوسط وأمريكا الشمالية بين مايو وأغسطس. نخدم المستوردين والموزعين بطلبات جملة مجمّعة من نينغبو تشمل المضخات وخلايا التبريد 7090 والمحركات ومكثفات CBB61 والعوامات والسيور والمحامل.'
+            )}
+          </p>
+        </div>
+        <div class="mt-5 grid gap-3 sm:grid-cols-3 text-xs">
+          <div class="rounded-[4px] border border-[#DCE2E8] bg-white p-4 dark:border-slate-700 dark:bg-[#161E27]">
+            <strong class="block text-sm text-[#1B2430] dark:text-white">{tr('South Asia · Pre-Season', 'Sur de Asia · Preventa', 'جنوب آسيا · ما قبل الموسم')}</strong>
+            <span class="mt-1 block text-[#4E5D6C] dark:text-slate-300">{tr('Target quote lock: Jan–Feb for April–May peak.', 'Cotizar en ene–feb para pico de abr–may.', 'ثبّت التسعير في يناير–فبراير لذروة أبريل–مايو.')}</span>
+          </div>
+          <div class="rounded-[4px] border border-[#DCE2E8] bg-white p-4 dark:border-slate-700 dark:bg-[#161E27]">
+            <strong class="block text-sm text-[#1B2430] dark:text-white">{tr('GCC / Middle East', 'Medio Oriente / CCG', 'السعودية والخليج')}</strong>
+            <span class="mt-1 block text-[#4E5D6C] dark:text-slate-300">{tr('220V / 50Hz & 60Hz checks for May–Aug demand.', 'Confirmar voltaje y frecuencia antes del envío.', 'تأكيد 220 فولت و50/60 هرتز لذروة مايو–أغسطس.')}</span>
+          </div>
+          <div class="rounded-[4px] border border-[#DCE2E8] bg-white p-4 dark:border-slate-700 dark:bg-[#161E27]">
+            <strong class="block text-sm text-[#1B2430] dark:text-white">{tr('Mexico / US Southwest', 'México / Suroeste EUA', 'المكسيك وجنوب غرب أمريكا')}</strong>
+            <span class="mt-1 block text-[#4E5D6C] dark:text-slate-300">{tr('Mixed SKUs: pumps, floats, belts & 3/4″ UCP204-12.', 'Mix de SKUs: bombas, flotadores, bandas y UCP204-12.', 'دمج أصناف: مضخات وعوامات وسيور ومحامل UCP204-12.')}</span>
+          </div>
+        </div>
+      </section>
+    )}
     {!custom && <div class="mt-8 grid gap-4 md:grid-cols-2"><PadToolBanner locale={locale} /><PumpToolBanner locale={locale} /><CapacitorToolBanner locale={locale} /><VBeltToolBanner locale={locale} /></div>}
     {!custom && <section class="mt-10">
       <h2 class="mb-4 text-xl font-bold">{tr('Example catalog references','Ejemplos del catálogo','أمثلة من الكتالوج')}</h2>
@@ -71,7 +108,7 @@ const path = custom ? '/oem' : '/wholesale';
       </div>
     </section>}
     <div class="mt-8 flex flex-wrap gap-6 text-sm font-bold text-[#0B5FA5] underline dark:text-sky-300">
-      <a href={L('/kits')}>{tr('Repair & maintenance sets','Juegos de mantenimiento','مجموعات الصيانة')}</a><a href={L('/find-a-part')}>{t('source.title')}</a><a href={L('/sample-request')}>{t('nav.sample_request')}</a>
+      <a href={L('/tools')}>{tr('All sizing tools','Todas las herramientas','جميع الأدوات')}</a><a href={L('/tools/bearing-shaft-lookup')}>{tr('Bearing lookup','Buscador de rodamientos','مطابقة المحامل')}</a><a href={L('/kits')}>{tr('Repair & maintenance sets','Juegos de mantenimiento','مجموعات الصيانة')}</a><a href={L('/find-a-part')}>{t('source.title')}</a><a href={L('/sample-request')}>{t('nav.sample_request')}</a>
       <a href={L('/shipping')}>{t('nav.shipping')}</a><a href={L(custom?'/wholesale':'/oem')}>{t(custom?'nav.wholesale':'nav.oem')}</a>
     </div>
   </div>
